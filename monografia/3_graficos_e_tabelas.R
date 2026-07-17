@@ -6,8 +6,8 @@
 # Orientador: Prof. Dr. Cristiano da Costa da Silva
 # 
 # Etapa: Geração de Gráficos e Tabelas
-# Data de última edição: 22/05/2026
-# Versão: 1.1
+# Data de última edição: 08/07/2026
+# Versão: 2.0
 ################################################################################
 
 # ==========================================
@@ -63,27 +63,6 @@ tabela1 <- tabela1 %>%
   hline_bottom(border = fp_border_default(width = 1.5), part = "header") %>%
   hline_bottom(border = fp_border_default(width = 1.5), part = "body")
 save_as_docx(tabela1, path = "graficos/Tabela1.docx")
-
-# 2. Estimação da Função de Matching
-#    Juvenil (2012-2025)
-
-tabela2 <- modelsummary(
-  list("Matching Cobb-Douglas (Jovens)" = modelo_matching),
-  estimate = "{estimate}{stars}",
-  statistic = "({std.error})",
-  output = "flextable"
-)
-tabela2 <- tabela2 %>%
-  font(fontname = "Times New Roman", part = "all") %>%
-  fontsize(size = 10, part = "all") %>%
-  autofit() %>%
-  set_caption(caption = "Tabela 2 – Estimação da Função de Matching Juvenil (2012-2025)") %>%
-  add_footer_lines("Fonte: Elaborado pelo autor (2026) com base nos microdados da PNAD Contínua e CAGED.") %>%
-  border_remove() %>%
-  hline_top(border = fp_border_default(width = 1.5), part = "header") %>%
-  hline_bottom(border = fp_border_default(width = 1.5), part = "header") %>%
-  hline_bottom(border = fp_border_default(width = 1.5), part = "body")
-save_as_docx(tabela2, path = "graficos/Tabela2.docx")
 
 # ==========================================
 # GRÁFICOS DE ESTUDO DE EVENTOS
@@ -198,13 +177,13 @@ mtext("pré-choque (t = -1).", side = 1, line = 6.4, adj = 0,
       cex = 0.75, font = 1)
 dev.off()
 
-# 9. Jovens Pretos
-png(filename = "graficos/Grafico9_EventStudy_Pretos.png", width = 16,
+# 5. Jovens Pretos
+png(filename = "graficos/Grafico5_EventStudy_Pretos.png", width = 16,
     height = 11, units = "cm", res = 600)
 par(family = "serif", mar = c(7.5, 4, 4, 2) + 0.1, cex.main = 0.95,
     cex.lab = 0.9, cex.axis = 0.85) 
 iplot(modelo_es_pretos, 
-      main = "Gráfico 9 – Efeito Dinâmico da Pandemia na Transição para o Emprego",
+      main = "Gráfico 5 – Efeito Dinâmico da Pandemia na Transição para o Emprego",
       xlab = "Trimestres em relação ao início da Pandemia (0 = 2020Q2)",
       ylab = "Efeito na Probabilidade (p.p.)",
       pt.pch = 16, col = "black", ci.col = "gray40", ci.width = 0.2, 
@@ -219,13 +198,13 @@ mtext("pré-choque (t = -1).", side = 1, line = 6.4, adj = 0,
       cex = 0.75, font = 1)
 dev.off()
 
-# 10. Mulheres
-png(filename = "graficos/Grafico10_EventStudy_Mulheres.png", width = 16,
+# 6. Mulheres
+png(filename = "graficos/Grafico6_EventStudy_Mulheres.png", width = 16,
     height = 11, units = "cm", res = 600)
 par(family = "serif", mar = c(7.5, 4, 4, 2) + 0.1, cex.main = 0.95,
     cex.lab = 0.9, cex.axis = 0.85) 
 iplot(modelo_es_mulheres, 
-      main = "Gráfico 10 – Efeito Dinâmico da Pandemia na Transição para o Emprego",
+      main = "Gráfico 6 – Efeito Dinâmico da Pandemia na Transição para o Emprego",
       xlab = "Trimestres em relação ao início da Pandemia (0 = 2020Q2)",
       ylab = "Efeito na Probabilidade (p.p.)",
       pt.pch = 16, col = "black", ci.col = "gray40", ci.width = 0.2, 
@@ -240,13 +219,13 @@ mtext("pré-choque (t = -1).", side = 1, line = 6.4, adj = 0,
       cex = 0.75, font = 1)
 dev.off()
 
-# 11. Jovem
-png(filename = "graficos/Grafico11_EventStudy_Jovem.png", width = 16,
+# 7. Jovem
+png(filename = "graficos/Grafico7_EventStudy_Jovem.png", width = 16,
     height = 11, units = "cm", res = 600)
 par(family = "serif", mar = c(7.5, 4, 4, 2) + 0.1, cex.main = 0.95,
     cex.lab = 0.9, cex.axis = 0.85) 
 iplot(modelo_es_jovem, 
-      main = "Gráfico 11 – Efeito Dinâmico da Pandemia na Transição para o Emprego",
+      main = "Gráfico 7 – Efeito Dinâmico da Pandemia na Transição para o Emprego",
       xlab = "Trimestres em relação ao início da Pandemia (0 = 2020Q2)",
       ylab = "Efeito na Probabilidade (p.p.)",
       pt.pch = 16, col = "black", ci.col = "gray40", ci.width = 0.2, 
@@ -260,167 +239,3 @@ mtext("Nota: Os coeficientes representam a evolução da desigualdade de transi�
 mtext("pré-choque (t = -1).", side = 1, line = 6.4, adj = 0,
       cex = 0.75, font = 1)
 dev.off()
-
-# ==========================================
-# GRÁFICOS DO MODELO DMP
-# ==========================================
-library(ggrepel)
-
-# 5. Mercado de Trabalho Juvenil
-dados_pissarides <- dados_calibrados %>%
-  select(Tempo, f, s) %>%
-  pivot_longer(
-    cols = c(f, s), 
-    names_to = "Variavel", 
-    values_to = "Taxa"
-  ) %>%
-  mutate(
-    Painel = case_when(
-      Variavel == "f" ~ "Probabilidade de Contratação",
-      Variavel == "s" ~ "Probabilidade de Demissão"
-    ),
-    Painel = factor(Painel, levels = c(
-      "Probabilidade de Contratação",
-      "Probabilidade de Demissão"
-    ))
-  )
-
-grafico_pissarides_abnt <- ggplot(dados_pissarides, aes(x = Tempo, y = Taxa)) +
-  geom_line(linewidth = 1, color = "black") +
-  geom_point(size = 2, color = "black") +
-  facet_wrap(~ Painel, ncol = 1, scales = "free_y") +
-  geom_vline(xintercept = 2020.25, linetype = "dashed", color = "gray40",
-             linewidth = 0.8) + 
-  scale_x_continuous(breaks = seq(2012, 2024, by = 2)) + 
-  labs(
-    title = "Gráfico 5 – Taxas de Transição de Pissarides: Contratação e Separação",
-    x = "Ano",
-    y = "Taxa Trimestral",
-    caption = "Fonte: Elaborado pelo autor (2026) com base nos microdados da PNADc e CAGED."
-  ) +
-  tema_abnt +
-  theme(
-    legend.position = "none", # Esconde legenda vazia
-    panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.5) 
-  )
-
-ggsave("graficos/Grafico5_Pissarides.png", plot = grafico_pissarides_abnt,
-       width = 16, height = 14, units = "cm", dpi = 600)
-
-
-# 6. Curva de Beveridge
-dados_beveridge_clean <- dados_calibrados %>%
-  mutate(
-    Trimestre_Label = paste0(Ano, "Q", Trimestre),
-    Mostrar_Label = ifelse(
-      Trimestre_Label %in% c("2012Q1", "2015Q1", "2019Q4", "2020Q1", "2020Q2",
-                             "2021Q2", "2022Q4", "2024Q1"),
-      Trimestre_Label, 
-      ""
-    ),
-    Periodo_PT = case_when(
-      Periodo == "1_Pre-Pandemia" ~ "Pré (2012-2019)",
-      Periodo == "2_Pandemia"     ~ "Choque (2020-2021)",
-      Periodo == "3_Pos-Pandemia" ~ "Pós (2022-2025)"
-    )
-  )
-
-grafico_beveridge_definitivo <- ggplot(dados_beveridge_clean,
-                                       aes(x = u, y = v_proxy)) +
-  geom_point(aes(color = Periodo_PT, shape = Periodo_PT), size = 3.5,
-             alpha = 0.85) +
-  geom_text_repel(aes(label = Mostrar_Label), family = "serif", size = 3.2,
-                  max.overlaps = Inf) +
-  scale_color_manual(values = c("#2c3e50", "#c0392b", "#16a085")) +
-  scale_shape_manual(values = c(16, 17, 18)) +
-  scale_x_continuous(labels = scales::percent_format(accuracy = 1)) +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 0.1)) +
-  labs(
-    title = "Gráfico 6 – Curva de Beveridge",
-    x = "Taxa de Desemprego Juvenil (u)",
-    y = "Taxa de Vagas Recrutadas (v)",
-    color = "Período Analisado:", shape = "Período Analisado:",
-    caption = "Fonte: Elaborado pelo autor (2026) com base nos microdados da PNAD Contínua e Novo CAGED.\nNota: Rótulos indicam trimestres específicos de transição macroeconômica."
-  ) +
-  tema_abnt # Apenas isso aplica toda a mágica da ABNT!
-
-ggsave("graficos/Grafico6_Beveridge.png",
-       plot = grafico_beveridge_definitivo, width = 16, height = 12,
-       units = "cm", dpi = 600)
-
-
-# 7. Eficiência de Matching
-dados_grafico_as <- dados_calibrados %>%
-  select(Tempo, A_eff) %>%
-  pivot_longer(
-    cols = c(A_eff), 
-    names_to = "Variavel", 
-    values_to = "Valor"
-  ) %>%
-  mutate(
-    Painel = case_when(
-      Variavel == "A_eff" ~ "Eficiência de Matching (A)"
-    ),
-    Painel = factor(Painel, levels = c(
-      "Eficiência de Matching (A)"
-    ))
-  )
-
-grafico_A_s <- ggplot(dados_grafico_as, aes(x = Tempo, y = Valor)) +
-  geom_line(linewidth = 1, color = "black") +
-  geom_point(size = 2, color = "black") +
-  facet_wrap(~ Painel, ncol = 1, scales = "free_y") +
-  geom_vline(xintercept = 2020.0, linetype = "dashed", color = "gray40", linewidth = 0.8) +
-  geom_text(
-    data = data.frame(Painel = factor(c("Eficiência de Matching (A)"))),
-    aes(x = 2020.1, y = Inf, label = "Choque COVID-19"),
-    vjust = 1.5, hjust = 0, size = 3.5, color = "gray40", family = "serif"
-  ) +
-  labs(
-    title = "Gráfico 7 – Evolução da Eficiência de Matching (A)",
-    x = "Ano",
-    y = "Índice",
-    caption = "Fonte: Elaborado pelo autor (2026) com dados da PNADc e CAGED."
-  ) +
-  tema_abnt
-
-ggsave("graficos/Grafico7_Eficiencia.png", plot = grafico_A_s, 
-       width = 16, height = 14, units = "cm", dpi = 600)
-
-# 8. Desemprego sob diferentes Poderes 
-#    de Barganha
-
-dados_simulacao <- dados_calibrados %>%
-  mutate(
-    u_star_flexivel = ifelse(Periodo == "2_Pandemia", s / (s + (f * 1.3)), u_star),
-    u_star_rigido = ifelse(Periodo == "2_Pandemia", (s * 1.3) / ((s * 1.3) + (f * 0.7)), u_star)
-  )
-
-dados_plot_beta <- dados_simulacao %>%
-  select(Tempo, u_star, u_star_flexivel, u_star_rigido) %>%
-  pivot_longer(cols = starts_with("u_star"), names_to = "Modelo",
-               values_to = "Desemprego_Equilibrio") %>%
-  mutate(Modelo = case_when(
-    Modelo == "u_star" ~ "Observado (Baseline)",
-    Modelo == "u_star_flexivel" ~ "Simulado: Salário Flexível",
-    Modelo == "u_star_rigido" ~ "Simulado: Salário Rígido"
-  ))
-
-grafico_shimer <- ggplot(dados_plot_beta, aes(x = Tempo,
-                                              y = Desemprego_Equilibrio,
-                                              color = Modelo,
-                                              linetype = Modelo)) +
-  geom_line(linewidth = 1.2) +
-  geom_vline(xintercept = 2020.25, linetype = "dotted", color = "black") +
-  scale_x_continuous(breaks = seq(2012, 2024, by = 2)) +
-  scale_color_manual(values = c("black", "#2980b9", "#c0392b")) +
-  labs(
-    title = "Gráfico 8 – Desemprego de Equilíbrio (u*) sob Diferentes Regimes Salariais",
-    x = "Ano", 
-    y = "Desemprego u* (%)",
-    caption = "Fonte: Elaborado pelo autor (2026) com calibração DMP.\nNota: A linha pontilhada indica o choque de 2020Q2."
-  ) +
-  tema_abnt # Aplica a padronização
-
-ggsave("graficos/Grafico8_Shimer.png", plot = grafico_shimer, width = 16,
-       height = 11, units = "cm", dpi = 600)

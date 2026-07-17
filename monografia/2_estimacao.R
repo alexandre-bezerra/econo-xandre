@@ -6,8 +6,8 @@
 # Orientador: Prof. Dr. Cristiano da Costa da Silva
 # 
 # Etapa: Estimação do DiD, Event Study e DMP
-# Data de última edição: 22/05/2026
-# Versão: 1.1
+# Data de última edição: 08/07/2026
+# Versão: 2.0
 ################################################################################
 
 # ==========================================
@@ -161,76 +161,4 @@ modelo_es_jovem <- feols(
   | Trimestre_Ano + UF, 
   data = dados_grafico, weights = ~V1028, cluster = ~UF 
 )
-
-
-# ==================
-# ESTIMAÇÃO DMP
-# ==================
-base_dmp_macro <- readRDS("data/base_macro_dmp.rds")
-dados_caged_trimestral <- readRDS("data/base_caged_matches.rds")
-
-# 1. Construção de Painel Regional
-dic_uf <- data.frame(
-  UF_Sigla = c("RO","AC","AM","RR","PA","AP","TO","MA","PI","CE","RN","PB",
-               "PE","AL","SE","BA","MG","ES","RJ","SP","PR","SC","RS","MS",
-               "MT","GO","DF"),
-  
-  UF = c("Rondônia","Acre","Amazonas","Roraima","Pará","Amapá","Tocantins",
-         "Maranhão","Piauí","Ceará","Rio Grande do Norte","Paraíba",
-         "Pernambuco","Alagoas","Sergipe","Bahia","Minas Gerais",
-         "Espírito Santo","Rio de Janeiro","São Paulo","Paraná",
-         "Santa Catarina","Rio Grande do Sul","Mato Grosso do Sul",
-         "Mato Grosso","Goiás","Distrito Federal"))
-
-dados_painel_regional <- base_dmp_macro %>%
-  left_join(dic_uf, by = "UF") %>% 
-  inner_join(dados_caged_trimestral, by = c("Ano", "Trimestre", "UF_Sigla")) %>%
-  mutate(
-    Trimestre_Ano = paste0(Ano, "Q", Trimestre),
-    ln_M = log(M_Matches_Admissoes),
-    ln_U = log(U_Total),
-    ln_E = log(E_Total)
-  ) %>%
-  filter(is.finite(ln_M), is.finite(ln_U), is.finite(ln_E))
-
-# 2. Estimação do parâmetro alpha (elasticidade do desemprego)
-modelo_matching <- feols(
-  ln_M ~ ln_U + ln_E | Trimestre_Ano + UF_Sigla,
-  data = dados_painel_regional,
-  cluster = ~UF_Sigla
-)
-
-alpha_tcc <- coef(modelo_matching)["ln_U"]
-
-# 3. Agregação e Calibração Estrutural
-dados_dmp_nacional <- dados_painel_regional %>%
-  group_by(Ano, Trimestre) %>%
-  summarise(
-    U_Total = sum(U_Total, na.rm = TRUE),
-    E_Total = sum(E_Total, na.rm = TRUE),
-    PEA_Total = sum(PEA_Total, na.rm = TRUE),
-    M_Admissoes = sum(M_Matches_Admissoes, na.rm = TRUE),
-    S_Desligamentos = sum(Desligamentos_Totais, na.rm = TRUE),
-    .groups = "drop"
-  )
-
-dados_calibrados <- dados_dmp_nacional %>%
-  mutate(
-    Ano_num = as.numeric(as.character(Ano)),
-    Trim_num = as.numeric(as.character(Trimestre)),
-    Tempo = Ano_num + (Trim_num - 1) / 4,
-    Periodo = case_when(
-      Ano < 2020 ~ "1_Pre-Pandemia",
-      Ano %in% c(2020, 2021) ~ "2_Pandemia",
-      Ano > 2021 ~ "3_Pos-Pandemia"
-    ),
-    u = U_Total / PEA_Total,
-    f = M_Admissoes / U_Total,
-    s = S_Desligamentos / E_Total,
-    alpha_real = alpha_tcc,
-    A_eff = M_Admissoes / ((U_Total^alpha_real) * (E_Total^(1 - alpha_real))),
-    v_proxy = M_Admissoes / PEA_Total, 
-    theta_proxy = v_proxy / u,
-    u_star = s / (s + f)
-    )
 

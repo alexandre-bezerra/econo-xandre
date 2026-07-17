@@ -1,0 +1,132 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Pacotes para português e formatação
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+% Informações da Capa
+\title[Fricções e Heterogeneidade]{Fricções e Heterogeneidade: Uma Análise Estrutural e Causal do Choque Pandêmico sobre o Mercado de Trabalho Juvenil Brasileiro}
+\subtitle{Trabalho de Conclusão de Curso}
+\author[Alexandre B. Santos]{Alexandre Bezerra dos Santos \\ \vspace{0.5cm} \footnotesize Orientador: Prof. Dr. Cristiano da Costa da Silva}
+\institute[UFPE]{Departamento de Economia \\ Universidade Federal de Pernambuco (UFPE)}
+\date{Recife, 2026}
+
+\begin{document}
+
+% Capa
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Introdução
+\begin{frame}{Motivação e Problema de Pesquisa}
+    \textbf{Contexto:}
+    \begin{itemize}
+        \item A juventude brasileira é o principal "amortecedor" dos ciclos econômicos.
+        \item O choque da COVID-19 exacerbou o "hiato de experiência" e paralisou redes de proteção.
+    \end{itemize}
+    \vspace{0.5cm}
+    \textbf{Problema de Pesquisa:}
+    \begin{block}{}
+        Em que medida a pandemia provocou uma quebra estrutural na tecnologia de emparelhamento do mercado juvenil e afetou causalmente subgrupos de forma assimétrica?
+    \end{block}
+\end{frame}
+
+% Hipóteses
+\begin{frame}{Hipóteses Centrais}
+    \begin{enumerate}
+        \item \textbf{Fuga para a Qualidade (Micro):} Aversão ao risco forçou firmas a priorizarem credenciais (Ensino Superior) e idade (25-29 anos).
+        \item \textbf{Efeito Cicatriz (Causal):} Aprofundamento da discriminação estatística, gerando penalização persistente para pretos e pardos.
+        \item \textbf{Rigidez Salarial (Macro):} A legislação trabalhista brasileira impediu o ajuste via salários, forçando o mercado a realizar um violento ajuste via quantidades (Paradoxo de Shimer).
+    \end{enumerate}
+\end{frame}
+
+% Metodologia
+\begin{frame}{Estratégia Metodológica}
+    \textbf{Microeconomia (Efeitos Causais):}
+    \begin{itemize}
+        \item Painel Longitudinal da PNAD Contínua (2012-2025).
+        \item Emparelhamento de Ribas e Soares.
+        \item Diferenças-em-Diferenças (DiD) e \textit{Event Studies} com TWFE e tendências lineares específicas.
+    \end{itemize}
+    \vspace{0.3cm}
+    \textbf{Macroeconomia (Fricções Estruturais):}
+    \begin{itemize}
+        \item Modelo de Busca DMP (Diamond-Mortensen-Pissarides).
+        \item Dados de demanda: Novo CAGED.
+        \item Calibração da Função de Matching e simulação de restrições salariais.
+    \end{itemize}
+\end{frame}
+
+% Micro: Fuga para a Qualidade (Idade)
+\begin{frame}{Resultados Micro: Fuga para a Qualidade (Idade)}
+    \begin{center}
+        \includegraphics[height=0.75\textheight]{Grafico3_EventStudy_Adultos.png}
+    \end{center}
+    \vspace{-0.3cm}
+    \footnotesize{\textbf{Conclusão:} Salto no momento do choque (t=0) comprova que firmas utilizaram a maturidade (25-29 anos) como sinalizador de produtividade contra o risco.}
+\end{frame}
+
+% Micro: Fuga para a Qualidade (Escolaridade)
+\begin{frame}{Resultados Micro: Fuga para a Qualidade (Escolaridade)}
+    \begin{center}
+        \includegraphics[height=0.75\textheight]{Grafico4_EventStudy_Superior.png}
+    \end{center}
+    \vspace{-0.3cm}
+    \footnotesize{\textbf{Conclusão:} O diploma de Ensino Superior serviu como escudo absoluto durante os picos de restrição sanitária.}
+\end{frame}
+
+% Macro: Taxas de Transição
+\begin{frame}{Resultados Macro: Congelamento do Mercado}
+    \begin{center}
+        \includegraphics[height=0.75\textheight]{Grafico5_Pissarides.png}
+    \end{center}
+    \vspace{-0.3cm}
+    \footnotesize{\textbf{Conclusão:} Queda simultânea nas taxas de Pissarides (Contratação e Demissão), evidenciando retenção de empregos existentes, mas fechamento de portas para novos entrantes.}
+\end{frame}
+
+% Macro: Curva de Beveridge
+\begin{frame}{Resultados Macro: A Quebra Estrutural (Curva de Beveridge)}
+    \begin{center}
+        \includegraphics[height=0.75\textheight]{Grafico6_Beveridge.png}
+    \end{center}
+    \vspace{-0.3cm}
+    \footnotesize{\textbf{Conclusão:} Deslocamento ortogonal para a direita após 2020. O mercado passou a coexistir com alta ineficiência crônica e severo desalinhamento de competências.}
+\end{frame}
+
+% Paradoxo de Shimer
+\begin{frame}{A Rigidez Institucional: Paradoxo de Shimer}
+    \begin{center}
+        \includegraphics[height=0.70\textheight]{Grafico8_Shimer.png}
+    \end{center}
+    \vspace{-0.3cm}
+    \footnotesize{\textbf{Conclusão:} Sem flexibilidade salarial (linha tracejada azul), o mercado brasileiro (linha sólida preta acompanhando a simulação vermelha) precisou ajustar-se quase que inteiramente via demissões e interrupção de vagas.}
+\end{frame}
+
+% Conclusão
+\begin{frame}{Considerações Finais e Políticas Públicas}
+    \textbf{A Eficiência da Exclusão:}
+    \begin{itemize}
+        \item As firmas otimizaram seus processos seletivos (digitalização/IA), porém focados apenas numa elite escolarizada.
+        \item A base vulnerável foi empurrada para a inatividade, cristalizando o \textbf{Efeito Cicatriz}.
+    \end{itemize}
+    \vspace{0.5cm}
+    \textbf{Implicações Normativas:}
+    \begin{itemize}
+        \item Estímulos genéricos de demanda são insuficientes para reabsorver os excluídos.
+        \item Necessidade de \textbf{Políticas Ativas (ALMPs)} desenhadas para reduzir os custos informacionais e reparar o capital humano perdido.
+    \end{itemize}
+    \vspace{0.5cm}
+    \begin{center}
+        \textbf{Obrigado!} \\
+        alexandre.bezerras@ufpe.br
+    \end{center}
+\end{frame}
+
+\end{document}
