@@ -1,0 +1,686 @@
+[
+  {
+    "id": "qual_d1_01",
+    "lessonId": "d1_l1",
+    "departmentId": "d1",
+    "departmentArea": "Fundamentos & Escolha Intertemporal",
+    "referenceBib": "Varian · Mankiw · Mas-Colell (Cap. 1–2)",
+    "difficulty": "INTERMEDIARIO",
+    "conceptTag": "opportunity_cost",
+    "everydayAnchor": "Do seu salário e boleto do mês à Equação de Euler intertemporal.",
+    "stem": "Sobre custo econômico, escolha intertemporal e juros reais, julgue as assertivas (V, F ou Pular):",
+    "assertions": [
+      { "index": 0, "statement": "Um agente que é poupador líquido necessariamente permanece poupador e eleva seu bem-estar quando a taxa de juros real sobe.", "isTrue": true, "guruDebrief": "VERDADEIRO! Pela preferência revelada, sua cesta original segue acessível e sobra mais consumo futuro.", "formulaNote": "c₁ + c₂/(1+r) = m₁ + m₂/(1+r)" },
+      { "index": 1, "statement": "Lucro contábil positivo garante que o capital investido remunera acima do seu melhor uso alternativo.", "isTrue": false, "guruDebrief": "FALSO! Lucro contábil ignora custos implícitos; apenas o lucro ECONÔMICO positivo indica criação líquida de valor.", "formulaNote": "π_econ = RT − (Explícito + Implícito)" },
+      { "index": 2, "statement": "Custos irrecuperáveis (sunk costs) não alteram a condição de primeira ordem de uma decisão prospectiva racional.", "isTrue": true, "guruDebrief": "VERDADEIRO! Constantes aditivas têm derivada nula na otimização marginal." },
+      { "index": 3, "statement": "Em mercados perfeitos, no ótimo interior todos os consumidores igualam sua TMS intertemporal a (1 + r), independentemente de suas taxas subjetivas de impaciência.", "isTrue": true, "guruDebrief": "VERDADEIRO! A impaciência β muda a cesta escolhida, mas na margem todos igualam TMS = 1 + r.", "formulaNote": "u'(c₁)/[β·u'(c₂)] = 1 + r" },
+      { "index": 4, "statement": "Inflação perfeitamente antecipada e incorporada nos juros nominais transfere riqueza real de credores para devedores.", "isTrue": false, "guruDebrief": "FALSO! Apenas inflação NÃO-ANTECIPADA transfere riqueza em contratos prefixados." }
+    ]
+  },
+  {
+    "id": "qual_d2_01",
+    "lessonId": "d2_l3",
+    "departmentId": "d2",
+    "departmentArea": "Mercados, Tributação Ótima & Peso Morto",
+    "referenceBib": "Varian · Mas-Colell (Cap. 10) · Ramsey (1927)",
+    "difficulty": "AVANCADO",
+    "conceptTag": "welfare_taxes",
+    "everydayAnchor": "Do imposto na gasolina e aluguel congelado ao Triângulo de Harberger e Regra de Ramsey.",
+    "stem": "Acerca de incidência tributária, peso morto e tributação ótima, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "A fração de um imposto unitário que recai sobre os compradores é dada por ε_s / (ε_s + |ε_d|).", "isTrue": true, "guruDebrief": "VERDADEIRO! Quanto mais inelástica a demanda (menor |ε_d|), maior o repasse ao consumidor.", "formulaNote": "dP_b/dt = ε_s / (ε_s + |ε_d|)" },
+      { "index": 1, "statement": "Dobrar a alíquota de um imposto específico sobre um mercado competitivo dobra aproximadamente o peso morto.", "isTrue": false, "guruDebrief": "FALSO! O Triângulo de Harberger cresce com o QUADRADO da alíquota (t²): dobrar t quadruplica o peso morto!", "formulaNote": "DWL ≈ ½·t·ΔQ ∝ t²" },
+      { "index": 2, "statement": "Pela Regra de Ramsey (com demandas independentes), alíquotas ótimas para minimizar distorção são inversamente proporcionais às elasticidades-preço.", "isTrue": true, "guruDebrief": "VERDADEIRO! Tributar mais bens inelásticos reduz distorções nas quantidades.", "formulaNote": "t_i/P_i ∝ 1/|ε_i|" },
+      { "index": 3, "statement": "A incidência econômica final depende de quem a lei obriga a recolher a guia do imposto.", "isTrue": false, "guruDebrief": "FALSO! Teorema da Invariância da Incidência: a cunha de equilíbrio independe da obrigação legal." },
+      { "index": 4, "statement": "Um preço-teto fixado acima do preço de equilíbrio competitivo cria escassez crônica.", "isTrue": false, "guruDebrief": "FALSO! Acima do equilíbrio o teto é não-vinculante e não altera preço nem quantidade." }
+    ]
+  },
+  {
+    "id": "qual_d3_01",
+    "lessonId": "d3_l1",
+    "departmentId": "d3",
+    "departmentArea": "Microeconomia Avançada · Consumidor & Dualidade",
+    "referenceBib": "Mas-Colell, Whinston & Green (Cap. 1–3)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "consumer_theory",
+    "everydayAnchor": "Do café na padaria ao Teorema de Debreu, Roy, Shephard e Matriz de Slutsky.",
+    "stem": "Sobre Teoria do Consumidor e Dualidade em Mas-Colell, Whinston & Green, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Preferências lexicográficas em ℝ²₊ são racionais (completas e transitivas), mas não admitem representação por função utilidade real por violarem continuidade.", "isTrue": true, "guruDebrief": "VERDADEIRO! Teorema de Debreu (MWG Cap. 3): continuidade é indispensável para representação contínua em ℝ." },
+      { "index": 1, "statement": "Pelo Lema de Shephard, ∂e(p,u)/∂p_i fornece a demanda marshalliana x_i(p,w).", "isTrue": false, "guruDebrief": "FALSO! Fornece a demanda HICKSIANA h_i(p,u); a marshalliana vem da Identidade de Roy!", "formulaNote": "Shephard: ∂e/∂p_i = h_i(p,u) | Roy: x_i = −(∂V/∂p_i)/(∂V/∂w)" },
+      { "index": 2, "statement": "A concavidade da função dispêndio e(p,u) em p garante que a Matriz de Slutsky seja negativa semidefinida (∂h_i/∂p_i ≤ 0).", "isTrue": true, "guruDebrief": "VERDADEIRO! A substituição dobra e(p,u) para baixo, tornando sua Hessiana D²_p e(p,u) negativa semidefinida!", "formulaNote": "D²_p e(p,u) = D_p h(p,u) ≼ 0" },
+      { "index": 3, "statement": "Em preferências quase-lineares U(x,y) = v(x) + y (solução interior), o efeito renda em x é zero e o Excedente do Consumidor coincide com VC e VE.", "isTrue": true, "guruDebrief": "VERDADEIRO! Como ∂x/∂w = 0, marshalliana e hicksiana coincidem perfeitamente!" },
+      { "index": 4, "statement": "A satisfação do Axioma Fraco da Preferência Revelada (WARP) com 3 ou mais bens garante racionalizabilidade transitiva.", "isTrue": false, "guruDebrief": "FALSO! Com L ≥ 3 bens exige-se SARP / GARP (Teorema de Afriat)!" }
+    ]
+  },
+  {
+    "id": "qual_d3_02",
+    "lessonId": "d3_l2",
+    "departmentId": "d3",
+    "departmentArea": "Microeconomia Avançada · Firma, Oligopólio & Screening",
+    "referenceBib": "Mas-Colell (Cap. 5, 12) · Tirole",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "market_structures",
+    "everydayAnchor": "De postos rivais e clube de compras ao Lema de Hotelling e autosseleção.",
+    "stem": "Sobre Dualidade da Produção, Oligopólio e Precificação Não-Linear, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "A função lucro competitiva π(p) é convexa em p, garantindo pelo Lema de Hotelling ∂y_j/∂p_j ≥ 0 (ausência de 'bem de Giffen' na oferta).", "isTrue": true, "guruDebrief": "VERDADEIRO! Sem restrição orçamentária fixa não há efeito renda na produção.", "formulaNote": "∂y_j/∂p_j = ∂²π/∂p_j² ≥ 0" },
+      { "index": 1, "statement": "Em Stackelberg (demanda linear e custos idênticos), a líder produz mais e lucra mais do que em Cournot simultâneo.", "isTrue": true, "guruDebrief": "VERDADEIRO! Vantagem estratégica do primeiro movimento.", "formulaNote": "q_L = (a−c)/2b > q_C = (a−c)/3b" },
+      { "index": 2, "statement": "Na discriminação de 2º grau (Mussa-Rosen), o contrato ótimo distorce o cliente de ALTA disposição e dá eficiência ao tipo baixo.", "isTrue": false, "guruDebrief": "FALSO! É 'no distortion at the top': o tipo alto recebe quantidade eficiente e renda informacional; o tipo baixo sofre distorção!" },
+      { "index": 3, "statement": "Numa tarifa em duas partes com clientes idênticos, fixar p = CMg maximiza o excedente total e permite capturá-lo via taxa fixa F.", "isTrue": true, "guruDebrief": "VERDADEIRO! Zera o peso morto e maximiza o lucro simultaneamente." },
+      { "index": 4, "statement": "Na discriminação de 3º grau, o monopolista cobra preço mais elevado no mercado mais elástico.", "isTrue": false, "guruDebrief": "FALSO! Cobra preço MENOR onde |ε| é maior e MAIOR onde a demanda é mais inelástica." }
+    ]
+  },
+  {
+    "id": "qual_d3_03",
+    "lessonId": "d3_l3",
+    "departmentId": "d3",
+    "departmentArea": "Microeconomia Avançada · Equilíbrio Geral & Informação",
+    "referenceBib": "Mas-Colell, Whinston & Green (Cap. 13–17)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "market_failures",
+    "everydayAnchor": "Do mercado de seguros e bônus do CEO a Arrow-Debreu e SMD.",
+    "stem": "Sobre Equilíbrio Geral Arrow-Debreu, Bem-Estar e Informação Assimétrica, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "O Primeiro Teorema do Bem-Estar requer apenas não-saciação local (além de mercados completos e tomada de preços), NÃO exigindo convexidade.", "isTrue": true, "guruDebrief": "VERDADEIRO! Convexidade (Hiperplano Separador) só é exigida no SEGUNDO Teorema!" },
+      { "index": 1, "statement": "Pelo Teorema SMD, a soma das demandas racionais individuais herda WARP e garante unicidade do equilíbrio.", "isTrue": false, "guruDebrief": "FALSO! SMD mostra que a demanda agregada herda apenas continuidade, homogeneidade grau 0 e Lei de Walras." },
+      { "index": 2, "statement": "Pelo Princípio da Informatividade de Holmström, um contrato ótimo deve usar sinais externos (ex: rivais) que informem sobre o esforço oculto.", "isTrue": true, "guruDebrief": "VERDADEIRO! Avaliação relativa filtra choques comuns do setor." },
+      { "index": 3, "statement": "Na sinalização de Spence, a condição de cruzamento único permite equilíbrios separadores mesmo se a educação não elevar produtividade.", "isTrue": true, "guruDebrief": "VERDADEIRO! Menor custo marginal para tipos produtivos torna o diploma um sinal crível." },
+      { "index": 4, "statement": "Em seguros competitivos com seleção adversa (Rothschild-Stiglitz), existe sempre um equilíbrio pooling estável.", "isTrue": false, "guruDebrief": "FALSO! Nunca existe equilíbrio pooling em Rothschild-Stiglitz devido ao cream-skimming!" }
+    ]
+  },
+  {
+    "id": "qual_d4_01",
+    "lessonId": "d4_l2",
+    "departmentId": "d4",
+    "departmentArea": "Jogos, Leilões & Desenho de Mecanismos",
+    "referenceBib": "Mas-Colell (Cap. 7–9, 23) · Fudenberg-Tirole · Myerson",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "mechanism_design",
+    "everydayAnchor": "Do pênalti no futebol e leilão 5G ao Teorema da Equivalência de Receita.",
+    "stem": "Sobre Teoria dos Jogos, Leilões e Desenho de Mecanismos, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "No leilão de Vickrey (2º preço lacrado), dar lance igual à valoração verdadeira (b_i = v_i) é estratégia fracamente dominante.", "isTrue": true, "guruDebrief": "VERDADEIRO! Seu lance nunca define o preço pago — apenas decide se vence quando vale a pena." },
+      { "index": 1, "statement": "Pelo Teorema da Equivalência de Receita (valores privados independentes, simetria e neutralidade ao risco), leilões de 1º preço, 2º preço, inglês e holandês geram a mesma receita esperada.", "isTrue": true, "guruDebrief": "VERDADEIRO! O bid shading no 1º preço converge exatamente à expectativa do 2º maior valor." },
+      { "index": 2, "statement": "Em leilões de valor comum, ignorar a Maldição do Vencedor leva a lances excessivamente baixos.", "isTrue": false, "guruDebrief": "FALSO! Leva a lances excessivamente ALTOS e prejuízo ao vencer com a estimativa mais otimista!" },
+      { "index": 3, "statement": "Pelo Teorema Folk, num Dilema dos Prisioneiros repetido exatamente 20 vezes com fim conhecido, a cooperação é ENPS se δ → 1.", "isTrue": false, "guruDebrief": "FALSO! Com horizonte FINITO conhecido, a indução retroativa derruba a cooperação desde a 1ª rodada!" },
+      { "index": 4, "statement": "Pelo Teorema da Revelação, basta restringir a busca a mecanismos diretos compatíveis em incentivos.", "isTrue": true, "guruDebrief": "VERDADEIRO! Base da engenharia de mecanismos (Myerson, Maskin, Hurwicz)." }
+    ]
+  },
+  {
+    "id": "qual_d4_02",
+    "lessonId": "d4_l3",
+    "departmentId": "d4",
+    "departmentArea": "Escolha sob Incerteza & Economia Comportamental",
+    "referenceBib": "Mas-Colell (Cap. 6) · Kahneman & Tversky",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "behavioral_uncertainty",
+    "everydayAnchor": "De seguros e alocação de carteira a Arrow-Pratt, SOSD e Teoria do Prospecto.",
+    "stem": "Sobre Utilidade Esperada (vNM), Arrow-Pratt e Economia Comportamental, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "O coeficiente de aversão absoluta ao risco A(w) = −u''(w)/u'(w) é invariante a transformações afins positivas.", "isTrue": true, "guruDebrief": "VERDADEIRO! O fator multiplicativo positivo cancela no quociente u''/u'.", "formulaNote": "A(w) = −u''(w)/u'(w)" },
+      { "index": 1, "statement": "Com utilidade CRRA, o investidor aplica uma fração percentual CONSTANTE da riqueza no ativo de risco.", "isTrue": true, "guruDebrief": "VERDADEIRO! Aversão relativa constante implica elasticidade-riqueza unitária." },
+      { "index": 2, "statement": "Se F domina G em Segunda Ordem Estocástica (SOSD) com mesma média, todo agente avesso ao risco prefere F a G.", "isTrue": true, "guruDebrief": "VERDADEIRO! Teorema de Rothschild-Stiglitz." },
+      { "index": 3, "statement": "Na Teoria do Prospecto, indivíduos são avessos ao risco tanto nos ganhos quanto nas perdas.", "isTrue": false, "guruDebrief": "FALSO! A função valor é côncava nos ganhos, mas CONVEXA nas perdas (propensão ao risco para tentar evitar perda certa!)." },
+      { "index": 4, "statement": "O Paradoxo de Allais ilustra violação empírica do Axioma da Independência de vNM.", "isTrue": true, "guruDebrief": "VERDADEIRO! O efeito certeza viola a linearidade nas probabilidades." }
+    ]
+  },
+  {
+    "id": "qual_d5_01",
+    "lessonId": "d5_l1",
+    "departmentId": "d5",
+    "departmentArea": "Macroeconomia Avançada · Crescimento (Solow, RCK & OLG)",
+    "referenceBib": "David Romer, Advanced Macroeconomics (Cap. 1–3)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "solow_growth",
+    "everydayAnchor": "Do escritório com 10 notebooks ao Ponto de Sela de Ramsey e Diamond OLG.",
+    "stem": "Sobre Solow, Ramsey-Cass-Koopmans (RCK), Diamond (OLG) e Romer (P&D), julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Em Solow, subir permanentemente a poupança gera efeito de nível positivo sobre Y/L, sem mudar a taxa de crescimento de estado estacionário.", "isTrue": true, "guruDebrief": "VERDADEIRO! No longo prazo Y/L cresce à taxa g do progresso tecnológico.", "formulaNote": "g_{Y/L} = g" },
+      { "index": 1, "statement": "Em Ramsey-Cass-Koopmans, a Regra de Ouro Modificada f'(k*) = δ + ρ + θg implica k* < k_ouro, excluindo ineficiência dinâmica.", "isTrue": true, "guruDebrief": "VERDADEIRO! Impaciência ρ > 0 e transversalidade impedem superacumulação.", "formulaNote": "f'(k*) = δ + ρ + θg" },
+      { "index": 2, "statement": "Em Diamond OLG, o equilíbrio competitivo é sempre dinamicamente eficiente, como em Ramsey.", "isTrue": false, "guruDebrief": "FALSO! Em OLG a dupla infinidade permite k* > k_ouro (r < n + g) — falha do 1º Teorema do Bem-Estar!" },
+      { "index": 3, "statement": "Em RCK, o estado estacionário é globalmente estável a partir de qualquer par arbitrário (k₀, c₀).", "isTrue": false, "guruDebrief": "FALSO! É estabilidade de PONTO DE SELA: existe um único c₀ ótimo para cada k₀!" },
+      { "index": 4, "statement": "No modelo de Romer, a não-rivalidade das ideias gera retornos crescentes em (K, L, A), exigindo concorrência imperfeita em P&D.", "isTrue": true, "guruDebrief": "VERDADEIRO! Preço igual a custo marginal de cópia (zero) não remuneraria a pesquisa." }
+    ]
+  },
+  {
+    "id": "qual_d5_02",
+    "lessonId": "d5_l2",
+    "departmentId": "d5",
+    "departmentArea": "Macroeconomia Avançada · Consumo, Investimento & Fiscal",
+    "referenceBib": "David Romer (Cap. 8, 9 & 12) · Cochrane (FTPL)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "is_lm_model",
+    "everydayAnchor": "Do 13º salário, valor da fábrica na bolsa e bola de neve da dívida pública.",
+    "stem": "Sobre Consumo Intertemporal, Teoria q de Tobin, Dívida Pública e FTPL, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Poupança precaucional requer convexidade da utilidade marginal (u'''(c) > 0, prudência), não apenas u'' < 0.", "isTrue": true, "guruDebrief": "VERDADEIRO! Na utilidade quadrática (u''' = 0) vale equivalência à certeza!" },
+      { "index": 1, "statement": "Pelo Teorema de Hayashi (1982), q médio iguala q marginal sob homogeneidade de grau 1 em produção e custos de ajustamento.", "isTrue": true, "guruDebrief": "VERDADEIRO! Permite usar dados de bolsa para testar a Teoria q." },
+      { "index": 2, "statement": "Quando r > g, estabilizar a Dívida/PIB requer superávit primário s ≥ (r − g)·b.", "isTrue": true, "guruDebrief": "VERDADEIRO! Pela identidade Δb ≈ (r − g)b − s.", "formulaNote": "Δb ≈ (r − g)b − s" },
+      { "index": 3, "statement": "Sob Dominância Fiscal (Sargent & Wallace), um aperto monetário hoje pode gerar ainda mais inflação futura ou presente.", "isTrue": true, "guruDebrief": "VERDADEIRO! Juros mais altos sem ajuste fiscal ampliam a necessidade futura de senhoriagem." },
+      { "index": 4, "statement": "Pelo Passeio Aleatório de Hall, um aumento salarial já anunciado 6 meses antes gera salto no consumo no dia do pagamento.", "isTrue": false, "guruDebrief": "FALSO! O salto ocorre no dia do ANÚNCIO, não no pagamento!" }
+    ]
+  },
+  {
+    "id": "qual_d6_01",
+    "lessonId": "d6_l1",
+    "departmentId": "d6",
+    "departmentArea": "Macroeconomia Recursiva · Bellman, SDF & Heterogeneidade",
+    "referenceBib": "Ljungqvist & Sargent (Cap. 3, 13, 18 & 29)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "bellman_dynamic_programming",
+    "everydayAnchor": "Do planejamento passo a passo e seguro contra crises à distribuição de riqueza.",
+    "stem": "Sobre Programação Dinâmica, Lucas Tree, DMP e Aiyagari, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "As condições de Blackwell (monotonicidade e desconto β < 1) garantem que o Operador de Bellman seja uma contração com ponto fixo único V*.", "isTrue": true, "guruDebrief": "VERDADEIRO! Pelo Teorema do Ponto Fixo de Banach, V_{n+1} = T(V_n) converge globalmente.", "formulaNote": "V(k) = max { u(c) + βE[V(k')] }" },
+      { "index": 1, "statement": "No Modelo da Árvore de Lucas, um ativo com Cov(m, R) > 0 exige prêmio de risco positivo acima de Rf.", "isTrue": false, "guruDebrief": "FALSO! E[R] − Rf = −Rf·Cov(m, R)! Cov(m, R) > 0 significa ativo-seguro com retorno esperado MENOR que Rf!", "formulaNote": "E[R] − Rf = −Rf·Cov(m, R)" },
+      { "index": 2, "statement": "O Equity Premium Puzzle mostra que a baixa volatilidade do consumo exige aversão ao risco γ irrealisticamente alta no modelo CRRA básico.", "isTrue": true, "guruDebrief": "VERDADEIRO! Mehra & Prescott (1985)." },
+      { "index": 3, "statement": "Em Aiyagari (mercados incompletos), a poupança precaucional faz o juro real de equilíbrio estacionário ficar abaixo da taxa de impaciência (r* < ρ).", "isTrue": true, "guruDebrief": "VERDADEIRO! Se r* = ρ, a riqueza precaucional divergiria ao infinito." },
+      { "index": 4, "statement": "No modelo DMP, a eficiência requer a Condição de Hosios (poder de barganha do trabalhador = elasticidade do matching ao desemprego).", "isTrue": true, "guruDebrief": "VERDADEIRO! Equilibra externalidades de congestionamento e de mercado fino." }
+    ]
+  },
+  {
+    "id": "qual_d6_02",
+    "lessonId": "d6_l2",
+    "departmentId": "d6",
+    "departmentArea": "Teoria Monetária Moderna & Economia Aberta",
+    "referenceBib": "Michael Woodford (Interest and Prices) · Galí · Dornbusch",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "monetary_policy_taylor",
+    "everydayAnchor": "Da sala do Comitê de Política Monetária, juros zero e dólar disparando ao NKM.",
+    "stem": "Sobre o Modelo Novo-Keynesiano de Woodford/Galí, ZLB e Dornbusch, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Na Curva IS Dinâmica de Woodford, o hiato hoje depende de toda a trajetória esperada futura dos juros reais frente à taxa natural r_t^n.", "isTrue": true, "guruDebrief": "VERDADEIRO! Base formal do Forward Guidance.", "formulaNote": "x_t = E[x_{t+1}] − σ⁻¹(i_t − E[π_{t+1}] − r_t^n)" },
+      { "index": 1, "statement": "Determinância do equilíbrio no NKM requer o Princípio de Taylor generalizado: φ_π + ((1−β)/κ)φ_x > 1.", "isTrue": true, "guruDebrief": "VERDADEIRO! Evita equilíbrios indeterminados (sunspots)." },
+      { "index": 2, "statement": "Sob choques de custo u_t > 0 na NKPC, a Divine Coincidence continua valendo sem trade-off.", "isTrue": false, "guruDebrief": "FALSO! Choques de custo (cost-push) quebram a Divine Coincidence criando dilema entre inflação e hiato!" },
+      { "index": 3, "statement": "No Zero Lower Bound (ZLB), comprometer-se a manter juros baixos após a recuperação reduz o juro real hoje via expectativas de inflação.", "isTrue": true, "guruDebrief": "VERDADEIRO! Eggertsson & Woodford (2003)." },
+      { "index": 4, "statement": "No overshooting de Dornbusch, uma expansão monetária faz o câmbio depreciar no curto prazo ALÉM do novo equilíbrio de longo prazo.", "isTrue": true, "guruDebrief": "VERDADEIRO! Necessário para gerar expectativa de apreciação futura compatível com UIP." }
+    ]
+  },
+  {
+    "id": "qual_d7_01",
+    "lessonId": "d7_l1",
+    "departmentId": "d7",
+    "departmentArea": "Administração Financeira · Valuation, CAPM & Eficiência",
+    "referenceBib": "Brealey, Myers & Allen (Cap. 5–8, 13) · Damodaran · Berk & DeMarzo",
+    "difficulty": "AVANCADO",
+    "conceptTag": "capm_markowitz",
+    "everydayAnchor": "De avaliar uma empresa por DCF à construção da carteira tangente.",
+    "stem": "Sobre VPL/TIR, Valuation DCF, Markowitz, CAPM e Mercados Eficientes, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "No DCF, FCFF deve ser descontado pelo WACC e FCFE pelo Ke.", "isTrue": true, "guruDebrief": "VERDADEIRO! Consistência estrita entre numerador e denominador (Damodaran)." },
+      { "index": 1, "statement": "Em projetos mutuamente exclusivos de escalas distintas, o de maior TIR sempre tem maior VPL.", "isTrue": false, "guruDebrief": "FALSO! A TIR ignora escala e assume reinvestimento à própria TIR." },
+      { "index": 2, "statement": "No CAPM, uma ação muito volátil com correlação zero com o mercado tem Beta zero e retorno esperado igual a Rf.", "isTrue": true, "guruDebrief": "VERDADEIRO! Apenas risco sistemático é precificado.", "formulaNote": "β = Cov(R_i, R_m)/Var(R_m) = 0 ⇒ E[R] = Rf" },
+      { "index": 3, "statement": "Pelo Teorema da Separação de Dois Fundos, todos os investidores combinam Rf com a mesma Carteira Tangente (máximo Sharpe).", "isTrue": true, "guruDebrief": "VERDADEIRO! A aversão ao risco altera apenas o peso entre Rf e a carteira tangente." },
+      { "index": 4, "statement": "A forma fraca da eficiência de mercados afirma que nem informações privilegiadas geram retornos anormais.", "isTrue": false, "guruDebrief": "FALSO! Isso é a forma FORTE; forma fraca refere-se apenas a preços históricos." }
+    ]
+  },
+  {
+    "id": "qual_d7_02",
+    "lessonId": "d7_l3",
+    "departmentId": "d7",
+    "departmentArea": "Administração Financeira · Modigliani-Miller, Black-Scholes & Opções Reais",
+    "referenceBib": "Brealey-Myers (Cap. 17–22) · John Hull · Dixit & Pindyck",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "black_scholes_derivatives",
+    "everydayAnchor": "De estrutura de capital ótima a Calls, Puts e Opções Reais.",
+    "stem": "Sobre Modigliani-Miller, Pecking Order, Black-Scholes e Opções Reais, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Em Modigliani-Miller II sem impostos, substituir equity por dívida mais barata reduz o WACC da empresa.", "isTrue": false, "guruDebrief": "FALSO! Sem impostos o WACC é constante: o aumento de Ke compensa exatamente a dívida mais barata!" },
+      { "index": 1, "statement": "Pela Equação de Hamada com impostos, β_L = β_U·[1 + (1−T)(D/E)].", "isTrue": true, "guruDebrief": "VERDADEIRO! Alavancagem amplifica o risco sistemático do equity.", "formulaNote": "β_L = β_U·[1 + (1−T)(D/E)]" },
+      { "index": 2, "statement": "No Pecking Order (Myers & Majluf), emitir ações novas tende a derrubar a cotação por seleção adversa.", "isTrue": true, "guruDebrief": "VERDADEIRO! O mercado infere que gestores informados julgam a ação sobreavaliada." },
+      { "index": 3, "statement": "Na fórmula de Black-Scholes-Merton, maior retorno esperado μ da ação eleva diretamente o preço da Call europeia.", "isTrue": false, "guruDebrief": "FALSO! Por replicação livre de arbitragem (Delta-hedge), μ NÃO entra em Black-Scholes!" },
+      { "index": 4, "statement": "Maior volatilidade σ eleva tanto Calls quanto Puts europeias e o valor da opção real de adiar investimentos irreversíveis.", "isTrue": true, "guruDebrief": "VERDADEIRO! Payoff convexo (Vega > 0) transforma incerteza em valor de opção." }
+    ]
+  },
+  {
+    "id": "qual_d8_01",
+    "lessonId": "d8_l1",
+    "departmentId": "d8",
+    "departmentArea": "Econometria Avançada · Causalidade, Painel, GMM & Séries Temporais",
+    "referenceBib": "Wooldridge · Angrist & Pischke · Hansen · Hamilton",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "econometrics_causal",
+    "everydayAnchor": "Do efeito causal do diploma aos choques em SVAR e séries cointegradas.",
+    "stem": "Sobre MQO, Inferência Causal (LATE), Painel, GMM e Séries Temporais, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Sob heterocedasticidade (com exogeneidade mantida), MQO segue não-viesado e consistente, perdendo apenas eficiência (corrigido com White HC).", "isTrue": true, "guruDebrief": "VERDADEIRO! Heterocedasticidade afeta variância/inferência, não viés nem consistência." },
+      { "index": 1, "statement": "Com efeitos heterogêneos, MQ2E identifica o LATE — efeito causal médio sobre os compliers, sob monotonicidade.", "isTrue": true, "guruDebrief": "VERDADEIRO! Imbens & Angrist (1994).", "formulaNote": "LATE = E[Y(1)−Y(0) | Complier]" },
+      { "index": 2, "statement": "Erro de medida clássico na variável dependente Y gera viés de atenuação igual ao erro em X.", "isTrue": false, "guruDebrief": "FALSO! Erro clássico em Y não gera viés; apenas erro em X gera atenuação!" },
+      { "index": 3, "statement": "Rejeitar H₀ no Teste de Hausman indica que Efeitos Aleatórios (RE) é inconsistente, favorecendo Efeitos Fixos (FE).", "isTrue": true, "guruDebrief": "VERDADEIRO! Indica correlação entre efeito individual α_i e regressores X_it." },
+      { "index": 4, "statement": "Com duas séries I(1) cointegradas, um VAR apenas em primeiras diferenças é mal especificado por omitir o termo de correção de erros (VECM).", "isTrue": true, "guruDebrief": "VERDADEIRO! Teorema da Representação de Granger (Hamilton Cap. 19).", "formulaNote": "Δy_t = α(β'y_{t-1}) + ΓΔy_{t-1} + ε_t" }
+    ]
+  },
+  {
+    "id": "qual_d9_01",
+    "lessonId": "d9_l1",
+    "departmentId": "d9",
+    "departmentArea": "Contabilidade Gerencial · Três Demonstrações Integradas (BP, DRE & DFC)",
+    "referenceBib": "Iudícibus · Stickney & Weil · IFRS / CPC 03 (IAS 7)",
+    "difficulty": "INTERMEDIARIO",
+    "conceptTag": "three_statements_dfc",
+    "everydayAnchor": "Da venda a prazo, depreciação não-caixa e receita diferida ao fechamento perfeito da DFC.",
+    "stem": "Sobre a integração entre Balanço Patrimonial, DRE e DFC (Método Indireto), julgue:",
+    "assertions": [
+      { "index": 0, "statement": "No Método Indireto da DFC, um aumento na conta Contas a Receber de um período para outro deve ser SUBTRAÍDO do Lucro Líquido ao calcular o FCO.", "isTrue": true, "guruDebrief": "VERDADEIRO! Receita reconhecida na DRE que ainda não entrou no banco eleva Contas a Receber (Ativo) e consome caixa em relação ao lucro!", "formulaNote": "FCO = LL + Depr. − ΔReceber − ΔEstoque + ΔFornec." },
+      { "index": 1, "statement": "A despesa de Depreciação reduz o Lucro Líquido na DRE e gera saída efetiva de dinheiro na linha de Fluxo de Caixa Operacional (FCO).", "isTrue": false, "guruDebrief": "FALSO! Depreciação é despesa NÃO-CAIXA (o desembolso ocorreu no CapEx em FCI): na DFC indireta, somamos a depreciação de volta (+Depr.) — seu único efeito positivo de caixa é o escudo fiscal (Depr. × T)!" },
+      { "index": 2, "statement": "Quando uma empresa de software recebe hoje R$ 1.200 por uma assinatura anual adiantada, a Receita Diferida (Passivo) aumenta, gerando entrada imediata no FCO antes do reconhecimento integral na DRE.", "isTrue": true, "guruDebrief": "VERDADEIRO! Assinaturas pré-pagas são Passivo Operacional (adiantamento de clientes): aumentam o caixa operacional hoje enquanto a receita é apropriada mês a mês na DRE!" },
+      { "index": 3, "statement": "A amortização do principal de um empréstimo bancário é registrada como saída no Fluxo de Caixa de Financiamento (FCF) e NÃO transita pela DRE.", "isTrue": true, "guruDebrief": "VERDADEIRO! Apenas os JUROS transitam pela DRE (Despesa Financeira); a amortização de principal reduz Caixa (Ativo) e Dívida (Passivo) direto no BP e aparece em FCF!" },
+      { "index": 4, "statement": "Constituir uma provisão contingente (ex: processo trabalhista) reduz o Lucro Líquido na DRE e reduz imediatamente o saldo de Caixa no Balanço Patrimonial.", "isTrue": false, "guruDebrief": "FALSO! Provisão é despesa não-caixa no momento da constituição (reduz PL via DRE e aumenta Passivo de Provisões): o caixa só sai no futuro se e quando o pagamento ocorrer!" }
+    ]
+  },
+  {
+    "id": "qual_d9_02",
+    "lessonId": "d9_l4",
+    "departmentId": "d9",
+    "departmentArea": "Gestão de Capital de Giro · Modelo Fleuriet, NCG & Efeito Tesoura",
+    "referenceBib": "Fleuriet (Modelo Dinâmico) · Assaf Neto · Ross-Westerfield-Jaffe",
+    "difficulty": "AVANCADO",
+    "conceptTag": "working_capital_ncg",
+    "everydayAnchor": "Do supermercado com ciclo financeiro negativo à indústria que quebra crescendo no Efeito Tesoura.",
+    "stem": "Sobre Ciclo Operacional, Ciclo Financeiro, NCG, CDG e Efeito Tesoura, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Um Ciclo Financeiro (PME + PMR − PMP) negativo significa que a empresa recebe dos clientes ANTES de precisar pagar os fornecedores, gerando fonte espontânea de caixa ao crescer.", "isTrue": true, "guruDebrief": "VERDADEIRO! Modelo clássico de supermercados, assinaturas SaaS anuais e marketplaces com recebimento rápido e prazo longo de fornecedores!", "formulaNote": "CCC = PME + PMR − PMP < 0" },
+      { "index": 1, "statement": "O Efeito Tesoura ocorre quando uma empresa com NCG positiva cresce vendas rapidamente sem que seu Capital de Giro Permanente (CDG) acompanhe, tornando o Saldo de Tesouraria (T = CDG − NCG) crescentemente negativo.", "isTrue": true, "guruDebrief": "VERDADEIRO! A empresa passa a financiar necessidade permanente de giro com dívidas caras de curto prazo (cheque especial/desconto de duplicatas), podendo quebrar mesmo com lucro na DRE!", "formulaNote": "T = CDG − NCG < 0 crescente" },
+      { "index": 2, "statement": "Aumentar o prazo de pagamento dado aos clientes (↑PMR) reduz a Necessidade de Capital de Giro (NCG) e melhora o caixa imediato.", "isTrue": false, "guruDebrief": "FALSO! Dar mais prazo ao cliente AUMENTA Contas a Receber, eleva a NCG e CONSOME caixa operacional!" },
+      { "index": 3, "statement": "Pela Decomposição DuPont, duas empresas com o mesmo ROE podem ter qualidades operacionais muito distintas se uma obtém o retorno via margem/giro altos e a outra via alavancagem excessiva (Ativo/PL).", "isTrue": true, "guruDebrief": "VERDADEIRO! ROE = Margem Líquida × Giro do Ativo × Multiplicador de Alavancagem.", "formulaNote": "ROE = (LL/Rec) × (Rec/Ativo) × (Ativo/PL)" },
+      { "index": 4, "statement": "Para calcular corretamente o ROIC de uma empresa, devemos somar o Caixa disponível ao Capital Investido no denominador para penalizar empresas com reservas líquidas.", "isTrue": false, "guruDebrief": "FALSO! Caixa e aplicações financeiras NÃO são ativos operacionais (seus rendimentos não entram no EBIT/NOPAT): no Capital Investido usamos Dívida LÍQUIDA (Dívida Bruta − Caixa) + PL!" }
+    ]
+  },
+  {
+    "id": "qual_d9_03",
+    "lessonId": "d9_l5",
+    "departmentId": "d9",
+    "departmentArea": "FP&A · Ponto de Equilíbrio, Alavancagem Operacional & EBITDA Bridge",
+    "referenceBib": "Horngren · Padoveze · Prática de FP&A Corporativo",
+    "difficulty": "AVANCADO",
+    "conceptTag": "breakeven_ebitda_bridge",
+    "everydayAnchor": "Da sala do Conselho explicando desvios Budget vs. Actual à sensibilidade de empresas com alto custo fixo.",
+    "stem": "Sobre Margem de Contribuição, Ponto de Equilíbrio, Alavancagem Operacional e EBITDA Bridge, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "O Grau de Alavancagem Operacional (GAO = Margem de Contribuição / EBIT) é mais alto em empresas com elevada proporção de custos fixos, amplificando tanto ganhos quanto perdas de EBIT quando a receita varia.", "isTrue": true, "guruDebrief": "VERDADEIRO! Se GAO = 3, uma alta de 10% no volume eleva o EBIT em +30% — mas uma queda de 10% derruba o EBIT em −30%!", "formulaNote": "GAO = MC / EBIT = %ΔEBIT / %ΔVolume" },
+      { "index": 1, "statement": "O Ponto de Equilíbrio Financeiro (caixa) é sempre MENOR ou igual ao Ponto de Equilíbrio Contábil quando existem despesas fixas não-desembolsáveis como a depreciação.", "isTrue": true, "guruDebrief": "VERDADEIRO! Ao subtrair a depreciação dos custos fixos (sem amortizações extras), a quantidade necessária para empatar o caixa operacional cai!", "formulaNote": "PE_fin = (Custos Fixos − Depreciação) / MC_u" },
+      { "index": 2, "statement": "Na Ponte de EBITDA (Budget vs. Actual), se a empresa vendeu o mesmo volume orçado mas concedeu desconto médio de 5% no preço mantendo custos constantes, o impacto integral do desconto vai diretamente para o EBITDA (efeito Preço = 100% margem).", "isTrue": true, "guruDebrief": "VERDADEIRO! Diferente do efeito Volume (que carrega custo variável), cada R$ 1 perdido ou ganho em Preço cai 100% na linha de EBITDA!" },
+      { "index": 3, "statement": "Reduzir o custo variável unitário (CV_u) aumenta a Margem de Contribuição unitária e REDUZ a quantidade necessária para atingir o Ponto de Equilíbrio.", "isTrue": true, "guruDebrief": "VERDADEIRO! Como MC_u = P − CV_u fica no denominador de PE = CF / MC_u, maior MC_u derruba o ponto de equilíbrio." },
+      { "index": 4, "statement": "Um aumento de 10% nas despesas fixas de SG&A sem mudança em preços ou custos variáveis altera a Margem de Contribuição unitária do produto.", "isTrue": false, "guruDebrief": "FALSO! SG&A fixo eleva o numerador (Custos Fixos) e sobe o Ponto de Equilíbrio, mas NÃO muda a Margem de Contribuição unitária (P − CV_u)!" }
+    ]
+  },
+  {
+    "id": "qual_d10_01",
+    "lessonId": "d10_l2",
+    "departmentId": "d10",
+    "departmentArea": "Orçamento de CapEx & Custo de Capital Aplicado (WACC)",
+    "referenceBib": "Brealey, Myers & Allen (Cap. 5–6, 19) · Damodaran",
+    "difficulty": "AVANCADO",
+    "conceptTag": "wacc_applied",
+    "everydayAnchor": "De aprovar uma nova fábrica no Comitê de CapEx a calcular o WACC com pesos de mercado.",
+    "stem": "Sobre Avaliação de Projetos (CapEx), Fluxos Incrementais e WACC, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Ao avaliar um projeto de CapEx descontando os fluxos pelo WACC, as despesas de juros do financiamento devem ser subtraídas dos fluxos de caixa do projeto.", "isTrue": false, "guruDebrief": "FALSO! Erro clássico de dupla contagem: o custo do financiamento (juros líquidos de imposto) JÁ está dentro do WACC — os fluxos do projeto devem ser desalavancados (FCFF do projeto)!" },
+      { "index": 1, "statement": "Os pesos de Dívida (D/V) e Equity (E/V) no cálculo do WACC devem refletir valores DE MERCADO (e não valores contábeis históricos do Balanço Patrimonial).", "isTrue": true, "guruDebrief": "VERDADEIRO! Investidores exigem retorno sobre quanto o capital vale HOJE no mercado (custo de oportunidade corrente), não sobre o custo histórico contábil!", "formulaNote": "WACC = (E_mkt/V)·Ke + (D_mkt/V)·Kd(1−T)" },
+      { "index": 2, "statement": "O Payback Descontado corrige a omissão do valor do dinheiro no tempo do Payback Simples, mas ainda ignora os fluxos de caixa que ocorrem APÓS o prazo de recuperação.", "isTrue": true, "guruDebrief": "VERDADEIRO! Por isso o Payback Descontado serve como métrica complementar de liquidez/risco, jamais substituindo o VPL!" },
+      { "index": 3, "statement": "Em um projeto de expansão, a Necessidade de Capital de Giro (NCG) investida no início costuma ser recuperada como entrada de caixa no encerramento do projeto.", "isTrue": true, "guruDebrief": "VERDADEIRO! Ao fim da vida útil do projeto, estoques são vendidos e contas a receber são liquidadas, liberando o capital de giro empatado." },
+      { "index": 4, "statement": "Em juros compostos, uma taxa efetiva de 2% ao mês equivale exatamente a 24% ao ano.", "isTrue": false, "guruDebrief": "FALSO! (1,02)¹² − 1 = 26,82% ao ano (24% seria apenas taxa nominal/simples)!" }
+    ]
+  },
+  {
+    "id": "qual_d10_02",
+    "lessonId": "d10_l4",
+    "departmentId": "d10",
+    "departmentArea": "Valuation Prático · FCFF, Ponte EV→Equity & Múltiplos",
+    "referenceBib": "Aswath Damodaran · Koller/McKinsey (Valuation) · Rosenbaum & Pearl",
+    "difficulty": "AVANCADO",
+    "conceptTag": "valuation_fcff_multiples",
+    "everydayAnchor": "Da fórmula EBIT→FCFF à comparação justa entre EV/EBITDA e P/L de duas rivais.",
+    "stem": "Sobre Fluxo de Caixa Livre da Firma (FCFF), Enterprise Value e Múltiplos de Mercado, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "A ponte de Enterprise Value (EV) para Equity Value (Valor dos Acionistas) é dada por: Equity Value = EV − Dívida Bruta + Caixa e Equivalentes.", "isTrue": true, "guruDebrief": "VERDADEIRO! Quem compra 100% da empresa assume a dívida (subtrai) mas herda o caixa no cofre (soma) — logo Equity = EV − Dívida Líquida!", "formulaNote": "Equity = EV − (Dívida Bruta − Caixa)" },
+      { "index": 1, "statement": "O múltiplo EV/EBITDA é geralmente superior ao P/L para comparar empresas com estruturas de capital (alavancagem) e taxas de depreciação muito diferentes.", "isTrue": true, "guruDebrief": "VERDADEIRO! EV e EBITDA são ambos pré-dívida e pré-depreciação (consistentes para a Firma inteira), enquanto o Lucro Líquido no P/L sofre distorção de juros e alavancagem!" },
+      { "index": 2, "statement": "No cálculo do FCFF = EBIT(1−T) + Depreciação − CapEx − ΔNCG, um AUMENTO de Capital de Giro (ΔNCG > 0) eleva o FCFF disponível.", "isTrue": false, "guruDebrief": "FALSO! Aumento de NCG (mais estoque ou clientes devendo) CONSOME caixa — entra com sinal NEGATIVO (−ΔNCG) na fórmula do FCFF!" },
+      { "index": 3, "statement": "No Modelo de Perpetuidade de Gordon (TV = FCFF_{N+1}/(WACC − g)), assumir crescimento perpétuo g maior que o crescimento nominal de longo prazo da economia tende a superestimar absurdamente o Valuation.", "isTrue": true, "guruDebrief": "VERDADEIRO! Nenhuma empresa cresce perpetuamente acima do PIB para sempre (caso contrário engoliria 100% da economia mundial)!" },
+      { "index": 4, "statement": "Empresas com idêntico EBITDA mas exigências muito diferentes de CapEx de manutenção merecem exatamente o mesmo múltiplo EV/EBITDA.", "isTrue": false, "guruDebrief": "FALSO! EBITDA ignora CapEx! Uma empresa de capital intensivo (alta necessidade de reinvestimento) converte muito menos EBITDA em FCFF e merece EV/EBITDA MENOR!" }
+    ]
+  },
+  {
+    "id": "qual_d10_03",
+    "lessonId": "d10_l5",
+    "departmentId": "d10",
+    "departmentArea": "Síntese Estratégica · Criação vs. Destruição de Valor (ROIC vs. WACC & EVA)",
+    "referenceBib": "Koller, Goedhart & Wessels (McKinsey · Valuation) · Stern Stewart",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "roic_vs_wacc_eva",
+    "everydayAnchor": "O dilema final do Conselho: por que crescer com ROIC < WACC empobrece os acionistas.",
+    "stem": "Sobre Criação de Valor, Spread Econômico (ROIC − WACC), EVA e Estratégia Corporativa, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Se uma empresa possui ROIC consistentemente INFERIOR ao seu WACC (ROIC < WACC), acelerar o crescimento das vendas exigindo novos investimentos em capital DESTRÓI valor para os acionistas.", "isTrue": true, "guruDebrief": "VERDADEIRO! Pela fórmula de Value Driver da McKinsey, quando ROIC < WACC cada novo real reinvestido rende menos do que custa — crescer amplia o EVA negativo!", "formulaNote": "EVA = (ROIC − WACC) × Capital Investido < 0" },
+      { "index": 1, "statement": "Pela equação de Value Driver (EV = NOPAT₁·(1 − g/ROIC)/(WACC − g)), manter a mesma taxa de crescimento g elevando o ROIC exige MENOR taxa de reinvestimento (g/ROIC) e aumenta diretamente o Enterprise Value.", "isTrue": true, "guruDebrief": "VERDADEIRO! Maior eficiência de capital (ROIC alto) libera mais caixa livre para cada ponto percentual de crescimento!", "formulaNote": "Taxa de Reinvestimento = g / ROIC" },
+      { "index": 2, "statement": "Uma empresa com Lucro Líquido contábil positivo na DRE está necessariamente criando valor econômico (EVA > 0).", "isTrue": false, "guruDebrief": "FALSO! O Lucro Contábil desconta o custo da dívida (juros), mas IGNORA o custo de oportunidade do capital próprio (Ke)! Se ROIC < WACC, há lucro contábil com destruição de valor (EVA < 0)!" },
+      { "index": 3, "statement": "Reduzir o Ciclo Financeiro (diminuir estoques e recebíveis ou alongar fornecedores sem perder margem) reduz o Capital Investido e ELEVA o ROIC mesmo com EBIT constante.", "isTrue": true, "guruDebrief": "VERDADEIRO! Menor NCG enxuga o denominador do ROIC (Capital Investido = NCG + Imobilizado), disparando o retorno sobre o capital!" },
+      { "index": 4, "statement": "Quando ROIC = WACC exatamente, aumentar a taxa de crescimento g de 3% para 8% ao ano eleva substancialmente o múltiplo EV/NOPAT da companhia.", "isTrue": false, "guruDebrief": "FALSO! Substitua ROIC = WACC em (1 − g/WACC)/(WACC − g): o termo (WACC − g) CANCELA e EV/NOPAT = 1/WACC, totalmente INDEPENDENTE de g! Crescer só cria valor se ROIC > WACC!" }
+    ]
+  },
+  {
+    "id": "qual_d5_03",
+    "lessonId": "d5_l3",
+    "departmentId": "d5",
+    "departmentArea": "Macroeconomia Avançada · RBC, Acelerador Financeiro (BGG) & Tributação Ótima",
+    "referenceBib": "Kydland-Prescott · BGG (1999) · Chamley-Judd · Mirrlees",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "rbc_financial_accelerator",
+    "everydayAnchor": "Da queda nos imóveis que seca o crédito das empresas às regras de imposto ótimo sobre capital.",
+    "stem": "Sobre Ciclos Reais (RBC), Acelerador Financeiro (BGG) e Tributação Dinâmica Ótima, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "No modelo do Acelerador Financeiro (Bernanke-Gertler-Gilchrist), uma queda no patrimônio líquido dos tomadores eleva o Prêmio de Financiamento Externo, amplificando e prolongando a queda do investimento.", "isTrue": true, "guruDebrief": "VERDADEIRO! Com informação assimétrica (Costly State Verification), menor colateral eleva o spread de crédito e amplifica choques iniciais.", "formulaNote": "E[R^k] = s(N / QK)·R, com s'(·) < 0" },
+      { "index": 1, "statement": "Uma limitação empírica clássica dos modelos RBC puros é exigir uma elasticidade de oferta intertemporal do trabalho (elasticidade de Frisch) muito maior do que a encontrada em dados microeconômicos.", "isTrue": true, "guruDebrief": "VERDADEIRO! Sem rigidez nominal ou trabalho indivisível, o RBC depende de respostas muito elásticas das horas trabalhadas a pequenas mudanças no salário real." },
+      { "index": 2, "statement": "Sob o resultado clássico de Chamley-Judd (agentes representativos de horizonte infinito sem fricções), a alíquota ótima de imposto sobre a renda do capital no longo prazo converge para zero.", "isTrue": true, "guruDebrief": "VERDADEIRO! Tributar capital acumula distorção exponencial sobre o consumo futuro — resultado que se modifica quando há mercados incompletos e heterogeneidade (Aiyagari / Straub-Werning)!" },
+      { "index": 3, "statement": "No modelo de Kiyotaki & Moore (1997), restrições de colateral tornam o preço dos ativos completamente independente do nível de investimento agregado.", "isTrue": false, "guruDebrief": "FALSO! É o oposto: uma queda no valor do colateral corta o crédito e o investimento, reduzindo ainda mais a demanda e o preço do próprio colateral (feedback loop)!" },
+      { "index": 4, "statement": "Pela Equivalência Ricardiana (Barro 1974), um corte de impostos financiado por dívida eleva fortemente o consumo agregado mesmo quando famílias são altruístas de horizonte infinito sem restrições de crédito.", "isTrue": false, "guruDebrief": "FALSO! Sob essas hipóteses perfeitas, as famílias poupam integralmente o corte tributário prevendo impostos futuros mais altos — o consumo não muda!" }
+    ]
+  },
+  {
+    "id": "qual_d6_03",
+    "lessonId": "d6_l4",
+    "departmentId": "d6",
+    "departmentArea": "Macro Recursiva · HANK, Quantitative Easing (QE) & Dívida Soberana",
+    "referenceBib": "Kaplan-Moll-Violante (HANK, 2018) · Eggertsson-Woodford · Arellano (2008)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "hank_qe_sovereign_debt",
+    "everydayAnchor": "Das famílias 'ricas sem liquidez' às compras de títulos do Fed e ao spread de CDS soberano.",
+    "stem": "Sobre modelos HANK, Quantitative Easing (QE), Forward Guidance Puzzle e Default Soberano, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "No modelo HANK de dois ativos (Kaplan, Moll & Violante), a maior parte da transmissão da política monetária sobre o consumo ocorre pelo canal INDIRETO de equilíbrio geral (efeito sobre emprego e renda do trabalho de agentes com alta MPC), e não pela substituição intertemporal direta.", "isTrue": true, "guruDebrief": "VERDADEIRO! A presença de famílias 'Wealthy Hand-to-Mouth' (ativos ilíquidos altos, pouca liquidez) reduz o peso do canal direto da taxa de juros e amplifica o canal da renda!" },
+      { "index": 1, "statement": "Sob mercados financeiros perfeitos e sem segmentação (irrelevância de Wallace), compras de títulos públicos de longo prazo pelo Banco Central (QE) alteram fortemente os prêmios de prazo.", "isTrue": false, "guruDebrief": "FALSO! Pela Irrelevância de Wallace (1981), sem fricções/segmentação de mercados, trocar títulos por reservas não muda nada! O QE funciona na prática justamente por causa de fricções de balanço, habitat preferido e canal de sinalização!" },
+      { "index": 2, "statement": "O 'Forward Guidance Puzzle' refere-se ao fato de que o modelo Novo-Keynesiano padrão (RANK) prevê efeitos irrealisticamente grandes de promessas de juros muito distantes no futuro.", "isTrue": true, "guruDebrief": "VERDADEIRO! Del Negro, Giannoni & Patterson (2015): no RANK sem desconto de expectativas, uma promessa para daqui a 10 anos tem o mesmo poder de um corte hoje!" },
+      { "index": 3, "statement": "No modelo de dívida soberana de Arellano (2008), a probabilidade de default e os spreads soberanos aumentam em recessões, incentivando empréstimos pró-cíclicos (crédito abundante na bonança e escasso na crise).", "isTrue": true, "guruDebrief": "VERDADEIRO! Como o incentivo ao calote sobe quando a renda cai, os credores elevam o spread justamente na recessão — explicando a pró-ciclicidade fiscal em emergentes!" },
+      { "index": 4, "statement": "Preferências recursivas de Epstein-Zin permitem separar o coeficiente de aversão ao risco (γ) da Elasticidade de Substituição Intertemporal (ψ), ao contrário da utilidade CRRA padrão onde ψ = 1/γ.", "isTrue": true, "guruDebrief": "VERDADEIRO! Essa separação ajuda a conciliar prêmios de risco mais altos sem gerar taxas livres de risco absurdas (Risk-Free Rate Puzzle)." }
+    ]
+  },
+  {
+    "id": "qual_d7_03",
+    "lessonId": "d7_l3",
+    "departmentId": "d7",
+    "departmentArea": "Administração Financeira · Factor Investing, Agência & Volatility Skew",
+    "referenceBib": "Fama & French (2015) · Cochrane · Myers (1977) · John Hull",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "factor_investing_greeks",
+    "everydayAnchor": "Da decomposição do alfa de Warren Buffett ao Volatility Skew pós-1987 e às Gregas da mesa.",
+    "stem": "Sobre Factor Investing, Conflitos Acionista-Credor, Gregas e Volatility Skew, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "O modelo de 5 Fatores de Fama & French (2015) acrescenta aos fatores Mercado (MKT), Tamanho (SMB) e Valor (HML) os fatores de Lucratividade (RMW) e Investimento Conservador (CMA).", "isTrue": true, "guruDebrief": "VERDADEIRO! E a extensão de Carhart inclui ainda o fator Momentum (UMD)." },
+      { "index": 1, "statement": "O problema de Debt Overhang (Myers 1977) ocorre quando acionistas de uma empresa superendividada recusam projetos de VPL POSITIVO porque a maior parte do ganho iria beneficiar os credores.", "isTrue": true, "guruDebrief": "VERDADEIRO! Já o Asset Substitution (Risk Shifting) é o inverso: apostar em projetos arriscados de VPL NEGATIVO às custas dos credores!" },
+      { "index": 2, "statement": "No mercado de opções sobre índices de ações (ex: S&P 500), o Volatility Skew típico implica que Puts fora do dinheiro (OTM) negociam com volatilidade implícita MAIOR do que Calls OTM de mesmo vencimento.", "isTrue": true, "guruDebrief": "VERDADEIRO! Reflete aversão a quedas bruscas (crash risk / cauda esquerda gorda) e demanda institucional por proteção de carteira!" },
+      { "index": 3, "statement": "Uma posição comprada (Long) em uma Call ou Put europeia possui Gamma NEGATIVO e Theta POSITIVO.", "isTrue": false, "guruDebrief": "FALSO! Compradores de opções têm Gamma POSITIVO (convexidade favorável) e pagam por isso com Theta NEGATIVO (perda de valor temporal dia após dia)!" },
+      { "index": 4, "statement": "Segundo Harvey, Liu & Zhu (2016) sobre o 'Factor Zoo', devido ao problema de múltiplos testes (data mining), um novo fator de ações descoberto hoje deve exigir estatística t > 3,0 (e não apenas 1,96).", "isTrue": true, "guruDebrief": "VERDADEIRO! Com centenas de pesquisadores testando milhares de sinais, o limiar clássico de 5% (t = 1,96) produz enxurradas de falsos positivos!" }
+    ]
+  },
+  {
+    "id": "qual_d8_02",
+    "lessonId": "d8_l2",
+    "departmentId": "d8",
+    "departmentArea": "Econometria · Inferência Causal Moderna (Staggered DiD, RDD & Controle Sintético)",
+    "referenceBib": "Goodman-Bacon (2021) · Callaway & Sant'Anna (2021) · Abadie (2021) · Angrist & Pischke",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "modern_causal_inference",
+    "everydayAnchor": "Do colapso do TWFE em leis estaduais escalonadas ao teste de densidade em RDD e Controle Sintético.",
+    "stem": "Sobre Diferenças-em-Diferenças Escalonado, RDD, Weak IV e Controle Sintético, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Pela decomposição de Goodman-Bacon (2021), o estimador TWFE padrão em DiD com adoção escalonada pode produzir pesos negativos quando efeitos do tratamento evoluem no tempo, pois usa unidades já tratadas como grupo de controle.", "isTrue": true, "guruDebrief": "VERDADEIRO! Por isso estimadores modernos como Callaway-Sant'Anna e Sun-Abraham evitam comparações 'proibidas' usando apenas nunca-tratados ou ainda-não-tratados!", "formulaNote": "ATT(g, t) sem comparações already-treated" },
+      { "index": 1, "statement": "Em uma Regressão Descontínua (RDD), evidência estatística de manipulação precisa da variável de atribuição ao redor do ponto de corte (teste de densidade de McCrary) invalida a identificação causal limpa.", "isTrue": true, "guruDebrief": "VERDADEIRO! Se os agentes escolhem de qual lado da nota de corte ficar, as unidades logo acima e logo abaixo deixam de ser comparáveis!" },
+      { "index": 2, "statement": "Na presença de Instrumentos Fracos (Weak IV, 1º estágio próximo de zero), o estimador MQ2E continua não-viesado em amostras finitas, perdendo apenas precisão.", "isTrue": false, "guruDebrief": "FALSO! Com instrumentos fracos, MQ2E é severamente VIESADO em direção ao MQO e os erros-padrão assintóticos/testes t colapsam (Bound-Jaeger-Baker / Stock-Yogo / Lee et al. tF)!" },
+      { "index": 3, "statement": "No Controle Sintético (Abadie), o contrafactual de uma unidade tratada é construído como combinação convexa (pesos não-negativos que somam 1) de unidades doadoras para replicar a trajetória pré-tratamento, evitando extrapolação extrema.", "isTrue": true, "guruDebrief": "VERDADEIRO! Diferente de regressões lineares irrestritas (que podem usar pesos negativos e extrapolar), a combinação convexa mantém o contrafactual dentro do suporte dos dados!" },
+      { "index": 4, "statement": "Incluir em uma regressão um controle que é ele próprio afetado pelo tratamento ('Bad Control' / Colisor) melhora sempre a identificação do efeito causal total.", "isTrue": false, "guruDebrief": "FALSO! Controlar por variáveis pós-tratamento bloqueia mecanismos causais e introduz viés de seleção (Bad Control — Angrist & Pischke Cap. 3)!" }
+    ]
+  },
+  {
+    "id": "qual_d8_03",
+    "lessonId": "d8_l4",
+    "departmentId": "d8",
+    "departmentArea": "Econometria de Fronteira · Causal ML (DML), BLP, GMM & Macroeconometria (SVAR/Jordà)",
+    "referenceBib": "Chernozhukov et al. (2018) · Athey & Wager (2018) · BLP (1995) · Jordà (2005)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "causal_ml_svar_lp",
+    "everydayAnchor": "De algoritmos de cupom personalizado e simulações de fusão a choques monetários de alta frequência.",
+    "stem": "Sobre Double/Debiased ML, Causal Forests, BLP, Painel Dinâmico, SVAR e Projeções Locais, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "O Double/Debiased Machine Learning (Chernozhukov et al.) combina escores ortogonais de Neyman e Cross-Fitting para eliminar o viés de regularização e o sobreajuste ao estimar parâmetros causais com controles de alta dimensão.", "isTrue": true, "guruDebrief": "VERDADEIRO! Recupera normalidade assintótica √N-consistente mesmo usando Random Forests, LASSO ou Redes Neurais nos estágios auxiliares!" },
+      { "index": 1, "statement": "As Causal Forests (Athey & Wager) usam partição 'honesta' (separando a amostra que constrói as divisões da árvore da amostra que estima o efeito nas folhas) para fazer inferência válida sobre efeitos heterogêneos CATE τ(x).", "isTrue": true, "guruDebrief": "VERDADEIRO! Sem honestidade, escolher cortes e estimar médias na mesma amostra gera sobreajuste e intervalos de confiança inválidos!" },
+      { "index": 2, "statement": "O modelo estrutural de demanda BLP (Berry-Levinsohn-Pakes) supera a propriedade irrealista de IIA do Logit simples ao incorporar coeficientes aleatórios (preferências heterogêneas) e instrumentos para endogeneidade de preço.", "isTrue": true, "guruDebrief": "VERDADEIRO! Padrão-ouro em Organização Industrial e simulações de fusões em autoridades antitruste!" },
+      { "index": 3, "statement": "Em um painel dinâmico com T pequeno e N muito grande, o estimador de Efeitos Fixos (within) é consistente graças a N → ∞.", "isTrue": false, "guruDebrief": "FALSO! Sofre do Viés de Nickell (O(1/T)), que NÃO desaparece quando N → ∞ com T fixo — exigindo GMM dinâmico (Arellano-Bond)!" },
+      { "index": 4, "statement": "As Projeções Locais de Jordà (Local Projections) estimam funções impulso-resposta diretamente por regressões separadas para cada horizonte h, exigindo correção HAC (Newey-West) pela autocorrelação dos resíduos u_{t+h}.", "isTrue": true, "guruDebrief": "VERDADEIRO! São mais flexíveis para não-linearidades dependentes de estado e equivalentes em população a SVARs de ordem infinita (Plagborg-Møller & Wolf 2021)!" }
+    ]
+  },
+  {
+    "id": "qual_d11_01",
+    "lessonId": "d11_l1",
+    "departmentId": "d11",
+    "departmentArea": "Bancos, Crises Financeiras & Regulação Prudencial (Basileia III)",
+    "referenceBib": "Diamond & Dybvig (1983) · Freixas & Rochet · BIS Basileia III",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "banking_diamond_dybvig_svb",
+    "everydayAnchor": "Da corrida digital de US$ 42 bilhões no Silicon Valley Bank às travas de liquidez LCR e NSFR.",
+    "stem": "Sobre Corridas Bancárias (Diamond-Dybvig), o caso Silicon Valley Bank (2023) e Basileia III, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "No modelo de Diamond & Dybvig (1983), mesmo um banco fundamentalmente solvente pode sofrer uma corrida bancária como equilíbrio de Nash autorrealizável devido à regra de saque sequencial e ativos ilíquidos.", "isTrue": true, "guruDebrief": "VERDADEIRO! Se depositantes pacientes acreditam que outros vão sacar, correr antes que a liquidez acabe torna-se resposta ótima!" },
+      { "index": 1, "statement": "No colapso do Silicon Valley Bank (2023), a perda econômica central veio de default (calote) de empréstimos subprime, e não de risco de taxa de juros (Duration).", "isTrue": false, "guruDebrief": "FALSO! O SVB tinha títulos de baixíssimo risco de crédito (Treasuries e MBS de agências), mas de longa Duration sem hedge, classificados como HTM — a alta dos juros do Fed destruiu seu valor de mercado!" },
+      { "index": 2, "statement": "No arcabouço de Basileia III, o LCR (Liquidity Coverage Ratio) exige ativos líquidos de alta qualidade suficientes para cobrir saídas líquidas em um cenário de estresse de 30 dias.", "isTrue": true, "guruDebrief": "VERDADEIRO! Enquanto o NSFR garante estabilidade estrutural de funding no horizonte de 1 ano!", "formulaNote": "LCR = HQLA / Saídas Líquidas 30d ≥ 100%" },
+      { "index": 3, "statement": "O seguro de depósitos (FDIC/FGC) reduz drasticamente o risco de corridas de varejo, mas gera Risco Moral (Moral Hazard) ao reduzir o incentivo dos depositantes a monitorarem o risco do banco.", "isTrue": true, "guruDebrief": "VERDADEIRO! Por isso o seguro de depósitos precisa ser acompanhado de requerimentos de capital (CET1) e supervisão bancária rigorosa!" },
+      { "index": 4, "statement": "Segundo a Regra Clássica de Bagehot, o Emprestador de Última Instância deve emprestar a juros subsidiados abaixo do mercado para bancos insolventes sem exigir garantias.", "isTrue": false, "guruDebrief": "FALSO! Bagehot recomenda emprestar livremente a bancos SOLVENTES com crise de liquidez, contra BOM colateral e a taxa PENALIZADORA!" }
+    ]
+  },
+  {
+    "id": "qual_d11_02",
+    "lessonId": "d11_l3",
+    "departmentId": "d11",
+    "departmentArea": "Renda Fixa Avançada, Risco de Crédito (Merton) & Crises Sistêmicas",
+    "referenceBib": "Fabozzi · Tuckman & Serrat · Robert Merton (1974) · Brunnermeier (2009)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "credit_risk_merton_crises",
+    "everydayAnchor": "Da convexidade de títulos longos à dívida corporativa como opção e às espirais de liquidez de 2008.",
+    "stem": "Sobre Duration, Convexidade, Curva de Juros, Modelo Estrutural de Merton e Risco Sistêmico, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Para títulos prefixados sem opções embutidas, a Convexidade positiva faz com que a queda percentual de preço quando os juros sobem seja MENOR do que a prevista apenas pela Duration Modificada linear.", "isTrue": true, "guruDebrief": "VERDADEIRO! O termo +½·C·(Δy)² é sempre positivo tanto para Δy > 0 quanto para Δy < 0!", "formulaNote": "ΔP/P ≈ −D_mod·Δy + ½·C·(Δy)²" },
+      { "index": 1, "statement": "Um título resgatável antecipadamente pelo emissor (Callable Bond) pode exibir Convexidade NEGATIVA quando as taxas de juros caem, pois a valorização do título fica limitada pelo preço de resgate.", "isTrue": true, "guruDebrief": "VERDADEIRO! O emissor exerce a opção de refinanciar mais barato, truncando o ganho do investidor!" },
+      { "index": 2, "statement": "No Modelo Estrutural de Merton (1974), o patrimônio líquido (Equity) da firma equivale a uma Call sobre os ativos com strike igual à dívida D, e a dívida arriscada equivale a um título livre de risco MENOS uma Put vendida aos acionistas.", "isTrue": true, "guruDebrief": "VERDADEIRO! Equity = max(V_T − D, 0) e Dívida = D − max(D − V_T, 0)!" },
+      { "index": 3, "statement": "No Modelo de Merton (1974), um aumento na volatilidade dos ativos da empresa (σ_V) reduz o spread de crédito e eleva o valor de mercado da dívida corporativa.", "isTrue": false, "guruDebrief": "FALSO! Maior σ_V aumenta o valor da Put de default (beneficiando o Equity/Call) e REDUZ o valor da dívida arriscada, elevando o credit spread e o CDS!" },
+      { "index": 4, "statement": "Nas espirais de liquidez de 2008 (Brunnermeier 2009), o aumento de haircuts no mercado de Repo forçou vendas liquidadoras (fire sales), conectando risco de liquidez de funding com liquidez de mercado.", "isTrue": true, "guruDebrief": "VERDADEIRO! A retroalimentação entre queda de preços, perda de margem e vendas forçadas transformou perdas localizadas em crise sistêmica global!" }
+    ]
+  },
+  {
+    "id": "qual_d12_01",
+    "lessonId": "d12_l2",
+    "departmentId": "d12",
+    "departmentArea": "Plataformas Digitais (Rochet-Tirole) & Fusões e Aquisições (M&A)",
+    "referenceBib": "Rochet & Tirole (2003, 2006) · Rosenbaum & Pearl · Koller/McKinsey",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "ma_platforms_strategy",
+    "everydayAnchor": "Do cashback do cartão de crédito e App Store às fusões acretivas que destroem valor.",
+    "stem": "Sobre Mercados de Dois Lados, Antitruste Digital e M&A (Sinergias e Accretion/Dilution), julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Em Mercados de Dois Lados (Rochet & Tirole), cobrar preço zero ou negativo (subsídio) de um dos lados pode ser o equilíbrio ótimo competitivo devido às externalidades cruzadas de rede, sem implicar necessariamente prática predatória.", "isTrue": true, "guruDebrief": "VERDADEIRO! A plataforma internaliza o valor que usuários de um lado geram para o outro (ex: cartões de pagamento, buscadores, marketplaces)." },
+      { "index": 1, "statement": "Quando usuários fazem single-homing em uma plataforma dominante e empresas precisam alcançá-los, forma-se um 'Gargalo Competitivo' (Competitive Bottleneck) com forte poder de precificação sobre o lado multi-homing.", "isTrue": true, "guruDebrief": "VERDADEIRO! Mark Armstrong (2006) — caso clássico de lojas de aplicativos móveis." },
+      { "index": 2, "statement": "Se uma empresa com P/L de 25x adquire 100% em ações uma empresa com P/L de 12x sem nenhuma sinergia, a operação é imediatamente Acretiva em Lucro por Ação (LPA) e garante criação líquida de valor econômico (VPL > 0).", "isTrue": false, "guruDebrief": "FALSO! É acretiva em LPA contábil (Bootstrap Game), mas SEM sinergias reais (VPL = VP(Sinergias) − Prêmio) não cria valor econômico algum — o mercado comprime o P/L combinado!" },
+      { "index": 3, "statement": "Em M&A pago 100% em AÇÕES, os acionistas da empresa vendedora compartilham tanto o potencial de ganho quanto o risco de frustração das sinergias pós-fusão.", "isTrue": true, "guruDebrief": "VERDADEIRO! Já no pagamento 100% em CAIXA, o comprador absorve integralmente o risco (e o ganho) das sinergias." },
+      { "index": 4, "statement": "Empiricamente, sinergias de RECEITA (cross-selling) são muito mais fáceis e previsíveis de capturar do que sinergias de CUSTO.", "isTrue": false, "guruDebrief": "FALSO! Sinergias de CUSTO (corte de duplicidades e compras) são muito mais confiáveis; sinergias de receita frequentemente frustram ou geram perda de clientes!" }
+    ]
+  },
+  {
+    "id": "qual_d12_02",
+    "lessonId": "d12_l4",
+    "departmentId": "d12",
+    "departmentArea": "Private Equity (LBO) & Economia Climática (Nordhaus & Weitzman)",
+    "referenceBib": "Kaplan & Strömberg · Rosenbaum & Pearl · Nordhaus (DICE) · Weitzman (1974)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "lbo_climate_weitzman",
+    "everydayAnchor": "Dos 3 motores de retorno de um LBO ao duelo Imposto de Carbono vs. Cap-and-Trade.",
+    "stem": "Sobre Leveraged Buyouts (LBO), Governança de Private Equity e Economia Climática, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Os três motores clássicos de criação de retorno ao Equity em um LBO são: desalavancagem via geração de FCF da própria empresa, crescimento de EBITDA e expansão do múltiplo de saída.", "isTrue": true, "guruDebrief": "VERDADEIRO! Equity_saída = (EBITDA_T × Múltiplo_T) − Dívida Líquida_T." },
+      { "index": 1, "statement": "Empresas altamente cíclicas, sem fluxo de caixa livre previsível e com altíssimo CapEx de manutenção são as candidatas ideais para alavancagem pesada em LBO.", "isTrue": false, "guruDebrief": "FALSO! LBOs exigem FCF estável e previsível e baixo CapEx de manutenção para suportar o serviço da dívida sem quebrar Covenants!" },
+      { "index": 2, "statement": "Pelo Teorema de Weitzman (1974, Prices vs. Quantities), sob incerteza nos custos de abatimento, um Imposto (Preço) é superior a uma Cota/Cap-and-Trade (Quantidade) quando a curva de Custo Marginal de Abatimento é mais íngreme do que a curva de Dano Marginal (C'' > D'').", "isTrue": true, "guruDebrief": "VERDADEIRO! Para poluentes de estoque como CO₂ (dano marginal anual quase plano longe de limiares), o imposto evita choques extremos de custo industrial!", "formulaNote": "Δ_PQ = [σ² / 2(C'')²] · (C'' − D'')" },
+      { "index": 3, "statement": "Na Regra de Ramsey aplicada à Economia Climática (r = ρ + ηg), adotar uma taxa de desconto social MENOR (como no Relatório Stern vs. Nordhaus) aumenta fortemente o Custo Social do Carbono (SCC) hoje.", "isTrue": true, "guruDebrief": "VERDADEIRO! Juros menores elevam drasticamente o Valor Presente de danos climáticos que ocorrerão daqui a 50–100 anos!" },
+      { "index": 4, "statement": "Sob certeza perfeita nos custos de abatimento e danos marginais (sem custos de transação), um Imposto de Carbono ótimo e um mercado de Cap-and-Trade com licenças leiloadas atingem a mesma alocação eficiente e arrecadação equivalente.", "isTrue": true, "guruDebrief": "VERDADEIRO! A divergência de Weitzman surge exclusivamente na presença de INCERTEZA sobre as curvas de custo marginal!" }
+    ]
+  },
+  {
+    "id": "qual_d13_01",
+    "lessonId": "d13_l3",
+    "departmentId": "d13",
+    "departmentArea": "Economia do Desenvolvimento · Instituições (AJR), RCTs & Harris-Todaro",
+    "referenceBib": "Acemoglu-Robinson (Nobel 2024) · Banerjee-Duflo (Nobel 2019) · Sen · Harris-Todaro",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "development_institutions_rcts",
+    "everydayAnchor": "Da cerca de Nogales e vermifugação no Quênia ao Paradoxo de Harris-Todaro.",
+    "stem": "Sobre Instituições, RCTs de Campo, Armadilhas de Pobreza, Harris-Todaro e Doença Holandesa, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "No estudo de Acemoglu, Johnson & Robinson (2001), a mortalidade histórica de colonizadores europeus serve como variável instrumental para isolar o efeito causal das instituições atuais sobre o PIB per capita.", "isTrue": true, "guruDebrief": "VERDADEIRO! Quebra a causalidade reversa entre renda atual e qualidade institucional, mostrando que a geografia atua historicamente via estratégia colonial." },
+      { "index": 1, "statement": "No experimento de vermifugação no Quênia (Miguel & Kremer 2004), aleatorizar no nível da escola (e não do aluno individual) foi essencial para capturar externalidades epidemiológicas positivas e evitar violação de SUTVA dentro da sala.", "isTrue": true, "guruDebrief": "VERDADEIRO! Alunos não tratados em escolas tratadas também se beneficiaram pela menor transmissão de parasitas." },
+      { "index": 2, "statement": "No modelo de migração rural-urbana de Harris-Todaro (1970) com salário urbano rígido acima do rural, criar empregos formais na cidade sempre reduz o número absoluto de desempregados urbanos.", "isTrue": false, "guruDebrief": "FALSO! Paradoxo de Harris-Todaro: cada novo emprego urbano atrai w̄_M/w_A > 1 migrantes do campo, AUMENTANDO o número absoluto de desempregados urbanos!", "formulaNote": "w_A = (1 − u)·w̄_M" },
+      { "index": 3, "statement": "Na presença de uma Armadilha de Pobreza (curva em S com múltiplos equilíbrios), pequenas transferências insuficientes para cruzar o limiar crítico tendem a se dissipar, enquanto um empurrão maior ('Big Push') pode gerar escape permanente.", "isTrue": true, "guruDebrief": "VERDADEIRO! Não-convexidades (custos fixos, restrição de crédito) criam limiares de escape." },
+      { "index": 4, "statement": "A Doença Holandesa refere-se à apreciação real do câmbio causada por um boom exportador de recursos naturais, que reduz a competitividade do setor manufatureiro comercializável.", "isTrue": true, "guruDebrief": "VERDADEIRO! Modelo de Corden & Neary (1982): efeito gasto e efeito realocação de fatores comprimem a indústria tradicional." }
+    ]
+  },
+  {
+    "id": "qual_d14_01",
+    "lessonId": "d14_l3",
+    "departmentId": "d14",
+    "departmentArea": "História do Pensamento Econômico (HPE) & Metodologia Científica",
+    "referenceBib": "Smith · Ricardo · Marx · Marshall · Keynes · Hayek · Lucas · Friedman (1953) · Lakatos",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "hpe_methodology",
+    "everydayAnchor": "Do Paradoxo da Água e do Diamante ao duelo Keynes vs. Hayek e ao jogador de sinuca de Friedman.",
+    "stem": "Sobre Clássicos, Revolução Marginalista, Keynes vs. Hayek, Crítica de Lucas e Metodologia Econômica, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "A Revolução Marginalista (Jevons, Menger e Walras, 1871–74) resolveu o Paradoxo da Água e do Diamante ao mostrar que preços refletem a utilidade MARGINAL, e não a utilidade total.", "isTrue": true, "guruDebrief": "VERDADEIRO! A água tem altíssima utilidade total mas baixíssima utilidade marginal pela abundância; o diamante tem o oposto." },
+      { "index": 1, "statement": "Para Friedrich Hayek (1945), o problema econômico fundamental da sociedade é a alocação de recursos com informação dada, e não o uso de conhecimento disperso que nenhum planejador central possui.", "isTrue": false, "guruDebrief": "FALSO! É exatamente o oposto: Hayek argumentou que o conhecimento é disperso e tácito, e o sistema de preços atua como mecanismo insubstituível de telecomunicação!" },
+      { "index": 2, "statement": "A Crítica de Lucas (1976) demonstra que parâmetros estimados em equações macroeconômicas de forma reduzida não são invariantes a mudanças no regime de política econômica, exigindo modelos com microfundamentos profundos.", "isTrue": true, "guruDebrief": "VERDADEIRO! Agentes racionais ajustam regras de decisão quando a política muda." },
+      { "index": 3, "statement": "Na Hipótese de Instabilidade Financeira de Hyman Minsky, períodos prolongados de estabilidade induzem agentes a migrar de estruturas financeiras Hedge para Especulativas e Ponzi.", "isTrue": true, "guruDebrief": "VERDADEIRO! 'A estabilidade é desestabilizadora' — gerando fragilidade endógena." },
+      { "index": 4, "statement": "No ensaio metodológico de Milton Friedman (1953), uma teoria econômica deve ser rejeitada imediatamente se suas hipóteses forem descritivamente irrealistas, mesmo que gere previsões precisas.", "isTrue": false, "guruDebrief": "FALSO! Friedman defendeu o instrumentalismo ('as if'): o teste decisivo de uma teoria é seu poder preditivo, não o realismo literal de suas premissas." }
+    ]
+  },
+  {
+    "id": "qual_d15_01",
+    "lessonId": "d15_l3",
+    "departmentId": "d15",
+    "departmentArea": "Economia Regional, Urbana & Geografia Econômica",
+    "referenceBib": "Alonso-Muth-Mills · Roback · Krugman (1991) · Glaeser · Tiebout (1956)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "urban_regional_krugman",
+    "everydayAnchor": "Do preço do m² perto do centro aos clusters de inovação, escolha de município e pedágio urbano.",
+    "stem": "Sobre Modelo Monocêntrico, Rosen-Roback, Nova Geografia Econômica, Tiebout e Congestionamento, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Pela Condição de Muth no modelo monocêntrico (∂p/∂x = −t/q), o aluguel por m² diminui com a distância ao centro para compensar o custo marginal de deslocamento, tornando os edifícios mais altos no centro por substituição capital-terra.", "isTrue": true, "guruDebrief": "VERDADEIRO! Terra cara no CBD induz maior razão capital/terra (verticalização).", "formulaNote": "∂p(x)/∂x = −t / q(x)" },
+      { "index": 1, "statement": "No modelo Core-Periphery de Paul Krugman (1991), retornos crescentes de escala combinados com queda nos custos de transporte podem causar aglomeração espontânea da indústria em uma única região (quebra de simetria).", "isTrue": true, "guruDebrief": "VERDADEIRO! Forças centrípetas (efeito mercado doméstico + retornos crescentes) superam forças centrífugas abaixo de um limiar de custo de transporte." },
+      { "index": 2, "statement": "No modelo de Charles Tiebout (1956), a mobilidade das famílias entre jurisdições locais ('votar com os pés') revela preferências por bens públicos locais, tendendo a capitalizar a qualidade dos serviços no valor dos imóveis.", "isTrue": true, "guruDebrief": "VERDADEIRO! Oates (1969) confirmou empiricamente a capitalização de escolas e impostos locais no preço das casas." },
+      { "index": 3, "statement": "Pela Lei Fundamental do Congestionamento (Duranton & Turner 2011), ampliar a capacidade viária em 10% sem precificação de uso reduz permanentemente o tempo de congestionamento em igual proporção.", "isTrue": false, "guruDebrief": "FALSO! A elasticidade do tráfego em relação a novas faixas é próxima de +1,0 (demanda induzida) — apenas o pedágio urbano (Pigou/Vickrey) precifica a externalidade!" },
+      { "index": 4, "statement": "No modelo espacial de Rosen-Roback, restrições severas de zoneamento habitacional em cidades muito produtivas impedem a migração de trabalhadores e convertem ganhos de produtividade em inflação de aluguéis.", "isTrue": true, "guruDebrief": "VERDADEIRO! Hsieh & Moretti (2019) mostraram perdas macroeconômicas bilionárias de alocação espacial por restrições de oferta imobiliária." }
+    ]
+  },
+  {
+    "id": "qual_d16_01",
+    "lessonId": "d16_l2",
+    "departmentId": "d16",
+    "departmentArea": "Economia da Educação & do Trabalho",
+    "referenceBib": "Becker · Mincer · Heckman · Card & Krueger (Nobel 2021) · Acemoglu & Autor",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "labor_education_econ",
+    "everydayAnchor": "Da equação salarial de Mincer e primeira infância ao salário mínimo em fast-foods e impacto da IA.",
+    "stem": "Sobre Capital Humano, Curva de Heckman, Monopsônio, Salário Mínimo e Automação/IA, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Na Equação de Mincer (ln w = β₀ + ρS + β₁Exp + β₂Exp²), estimar ρ por MQO simples tende a sofrer viés de habilidade omitida se indivíduos mais capazes escolhem mais anos de estudo.", "isTrue": true, "guruDebrief": "VERDADEIRO! Exige Variáveis Instrumentais (ex: Card 1995, Angrist-Krueger) ou gêmeos para isolar o retorno causal." },
+      { "index": 1, "statement": "Segundo Gary Becker (1964), em um mercado de trabalho competitivo, as firmas financiam integralmente o Treinamento GERAL (útil em qualquer concorrente), enquanto o trabalhador paga pelo Treinamento Específico.", "isTrue": false, "guruDebrief": "FALSO! É o oposto: o trabalhador arca com o Treinamento GERAL (pois pode levar a habilidade para outra firma), enquanto firma e trabalhador dividem o Específico!" },
+      { "index": 2, "statement": "Pela Curva de Heckman, a taxa de retorno social por real investido em capital humano é mais elevada na primeira infância (0–5 anos) devido à complementaridade dinâmica de habilidades ('skills beget skills').", "isTrue": true, "guruDebrief": "VERDADEIRO! Investir cedo concilia máxima eficiência econômica com máxima equidade." },
+      { "index": 3, "statement": "Em um mercado de trabalho com poder de Monopsônio (w < PMgL), a imposição de um salário mínimo moderado pode elevar simultaneamente o salário E o nível de emprego.", "isTrue": true, "guruDebrief": "VERDADEIRO! Achata a curva de custo marginal do trabalho até o salário mínimo, eliminando o markdown monopsonista (base teórica de Card & Krueger 1994).", "formulaNote": "PMgL = w(1 + 1/ε_Ls)" },
+      { "index": 4, "statement": "Na discriminação estatística (Arrow/Phelps), o uso de médias de grupo sob informação imperfeita pode persistir em equilíbrio competitivo mesmo na ausência de preconceito explícito (preferências) dos empregadores.", "isTrue": true, "guruDebrief": "VERDADEIRO! Diferente da discriminação por preferência de Becker (que tende a ser erodida pela competição), a estatística pode ser autossustentável." }
+    ]
+  },
+  {
+    "id": "qual_d16_02",
+    "lessonId": "d16_l4",
+    "departmentId": "d16",
+    "departmentArea": "Economia da Saúde · Arrow (1963), Grossman, RAND & QALYs",
+    "referenceBib": "Kenneth Arrow (AER, 1963) · Grossman (1972) · Newhouse (RAND) · Drummond",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "health_economics_qaly",
+    "everydayAnchor": "Da assimetria médico-paciente e planos em espiral da morte ao cálculo de ICER no SUS/NICE.",
+    "stem": "Sobre Economia da Saúde (Arrow, Grossman, Experimento RAND, Pagamentos e QALY/ICER), julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Segundo Kenneth Arrow (1963), o mercado de cuidados médicos diverge do modelo competitivo padrão devido a incerteza irregular/catastrófica, severa assimetria de informação médico-paciente e externalidades.", "isTrue": true, "guruDebrief": "VERDADEIRO! O artigo de 1963 inaugurou a Economia da Saúde moderna." },
+      { "index": 1, "statement": "No Modelo de Grossman (1972), a saúde é modelada exclusivamente como um bem de consumo imediato, sem efeito sobre o tempo produtivo ou a renda do indivíduo.", "isTrue": false, "guruDebrief": "FALSO! Em Grossman, saúde é um estoque de capital durável que atua TANTO como bem de consumo (utilidade direta) QUANTO como bem de investimento (mais dias saudáveis para trabalhar)!" },
+      { "index": 2, "statement": "O Experimento RAND demonstrou que a demanda por cuidados médicos é perfeitamente inelástica ao preço (elasticidade zero), inexistindo qualquer risco moral em planos sem coparticipação.", "isTrue": false, "guruDebrief": "FALSO! A elasticidade-preço estimada no RAND foi de cerca de −0,20: planos 100% gratuitos aumentaram o gasto médico em ~30–40% (risco moral significativo)!" },
+      { "index": 3, "statement": "O pagamento prospectivo por diagnóstico (DRG) reduz o incentivo à sobreutilização típico do fee-for-service, mas introduz risco de subtratamento ou seleção de pacientes menos graves se não houver monitoramento de qualidade.", "isTrue": true, "guruDebrief": "VERDADEIRO! Trade-off clássico de desenho de contratos em hospitais." },
+      { "index": 4, "statement": "Na avaliação de tecnologias em saúde, o ICER (ΔCusto / ΔQALY) compara o custo adicional por ano de vida ajustado pela qualidade ganho frente a um limiar social de disposição a pagar.", "isTrue": true, "guruDebrief": "VERDADEIRO! Critério padrão em agências como NICE (Reino Unido) e CONITEC (Brasil).", "formulaNote": "ICER = (C_novo − C_atual) / (QALY_novo − QALY_atual)" }
+    ]
+  },
+  {
+    "id": "qual_d17_01",
+    "lessonId": "d17_l2",
+    "departmentId": "d17",
+    "departmentArea": "Ciências Atuariais · Precificação, Ruína (Cramér-Lundberg), Resseguro & Solvência",
+    "referenceBib": "Bowers et al. · Klugman-Panjer-Willmot · Artzner et al. (1999) · Solvency II",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "actuarial_science_ruin",
+    "everydayAnchor": "Do cálculo do prêmio puro e risco de longevidade à probabilidade de ruína e Expected Shortfall.",
+    "stem": "Sobre Matemática Atuarial, Teoria da Ruína, Resseguro e Medidas Coerentes de Risco, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "No modelo clássico de Cramér-Lundberg, se uma seguradora cobrar exatamente o Prêmio Puro (carregamento de segurança θ = 0), sua probabilidade de ruína em horizonte infinito é igual a 1 (100%).", "isTrue": true, "guruDebrief": "VERDADEIRO! Sem carregamento positivo θ > 0, o excedente segue um passeio aleatório sem deriva positiva que inevitavelmente cruza zero em algum momento!", "formulaNote": "ψ(u) ≤ e^{−Ru} exige θ > 0" },
+      { "index": 1, "statement": "O Risco de Longevidade em fundos de pensão de Benefício Definido é facilmente eliminado pela Lei dos Grandes Números apenas aumentando o número de participantes.", "isTrue": false, "guruDebrief": "FALSO! Avanços médicos elevam a longevidade de TODA a coorte simultaneamente — é risco sistemático não-diversificável entre participantes!" },
+      { "index": 2, "statement": "O Value at Risk (VaR) é uma medida coerente de risco no sentido de Artzner et al. (1999) porque satisfaz sempre a propriedade da subaditividade para quaisquer distribuições de perda.", "isTrue": false, "guruDebrief": "FALSO! O VaR VIOLA a subaditividade (pode punir diversificação em caudas pesadas) e ignora a severidade além do quantil — quem é coerente é o Expected Shortfall (CVaR/TVaR)!" },
+      { "index": 3, "statement": "Um contrato de resseguro não-proporcional Excess-of-Loss (XL) com prioridade M faz o ressegurador pagar max(X − M, 0), protegendo a seguradora contra eventos extremos de cauda.", "isTrue": true, "guruDebrief": "VERDADEIRO! Limita a retenção máxima da seguradora por sinistro ou evento catastrófico." },
+      { "index": 4, "statement": "Pelo Princípio da Equivalência Atuarial, o prêmio nivelado puro de um seguro de vida iguala o valor presente atuarial dos prêmios futuros ao valor presente atuarial dos benefícios prometidos.", "isTrue": true, "guruDebrief": "VERDADEIRO! Base da precificação de seguros de vida (A_x) e anuidades vitalícias (ä_x)." }
+    ]
+  },
+  {
+    "id": "qual_d17_02",
+    "lessonId": "d17_l4",
+    "departmentId": "d17",
+    "departmentArea": "Economia da Informação Avançada · Einav-Finkelstein, Cheap Talk & Bayesian Persuasion",
+    "referenceBib": "Einav & Finkelstein (2011) · Crawford & Sobel (1982) · Kamenica & Gentzkow (2011) · Sims (2003)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "advanced_info_economics",
+    "everydayAnchor": "Da seleção vantajosa em seguros à precisão limitada dos ratings e ao desenho de testes ótimos.",
+    "stem": "Sobre Seleção Vantajosa, Cheap Talk, Persuasão Bayesiana e Desatenção Racional, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "No arcabouço de Einav & Finkelstein (2011), sob Seleção Adversa em competição perfeita (P = AC), o Custo Médio fica ACIMA do Custo Marginal do cliente marginal (AC > MC), gerando sub-provisão de seguro.", "isTrue": true, "guruDebrief": "VERDADEIRO! Já na Seleção Vantajosa (clientes mais prudentes compram mais seguro), MC > AC e pode haver sobre-provisão!" },
+      { "index": 1, "statement": "No modelo de Cheap Talk de Crawford & Sobel (1982), sempre que o emissor informado tiver um pequeno conflito de interesse (viés b > 0), ainda existe um equilíbrio perfeitamente revelador contínuo.", "isTrue": false, "guruDebrief": "FALSO! Com qualquer viés b > 0 sem custo de sinalização, todos os equilíbrios de Cheap Talk são PARTICIONAIS (intervalos discretos e grosseiros) — e para b grande só resta o equilíbrio de tagarelice (babbling)!" },
+      { "index": 2, "statement": "Em Persuasão Bayesiana (Kamenica & Gentzkow 2011), um emissor que se compromete publicamente com um experimento informativo antes de observar o estado pode elevar seu payoff esperado acima de 'nenhuma informação' ou 'informação total' via concavificação.", "isTrue": true, "guruDebrief": "VERDADEIRO! A distribuição ótima de crenças posteriores deve satisfazer Bayes-plausibilidade (média igual ao prior μ₀) e atinge cav(v̂)(μ₀)." },
+      { "index": 3, "statement": "Na Desatenção Racional de Christopher Sims (2003), os agentes têm capacidade limitada de processamento de informação (medida por Entropia de Shannon), gerando inércia e respostas atrasadas a choques macroeconômicos mesmo sem rigidez física de preços.", "isTrue": true, "guruDebrief": "VERDADEIRO! Fundamenta microeconomicamente a rigidez informacional em macro e finanças." },
+      { "index": 4, "statement": "No equilíbrio de 'Seleção Vantajosa' em seguros, indivíduos mais avessos ao risco compram mais seguro E simultaneamente adotam comportamentos mais cautelosos (menor sinistralidade esperada).", "isTrue": true, "guruDebrief": "VERDADEIRO! Documentado empiricamente por Finkelstein & McGarry (2006) em seguros de cuidados de longo prazo e vida." }
+    ]
+  },
+  {
+    "id": "qual_d18_01",
+    "lessonId": "d18_l2",
+    "departmentId": "d18",
+    "departmentArea": "Econometria de Séries Temporais · ARIMA, Raiz Unitária, Perron & ARCH/GARCH",
+    "referenceBib": "James Hamilton · Ruey Tsay · Perron (1989) · Engle (1982) · Bollerslev (1986)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "time_series_garch_unit_root",
+    "everydayAnchor": "De identificar um MA(2) pelo correlograma ao Volatility Clustering e Leverage Effect na Bolsa.",
+    "stem": "Sobre Box-Jenkins (ARMA), Testes de Raiz Unitária (ADF/KPSS/Perron) e Modelos ARCH/GARCH, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "Em um processo estacionário e invertível MA(q), a Função de Autocorrelação (FAC) anula-se abruptamente para defasagens k > q, enquanto a FACP decai gradualmente.", "isTrue": true, "guruDebrief": "VERDADEIRO! Em um AR(p), ocorre o padrão espelhado: FACP corta após p e FAC decai!" },
+      { "index": 1, "statement": "No teste KPSS, a hipótese nula H₀ é a presença de raiz unitária (I(1)), exatamente igual ao teste ADF.", "isTrue": false, "guruDebrief": "FALSO! No ADF, H₀ é raiz unitária; no KPSS, H₀ é ESTACIONARIEDADE (I(0)) — por isso são complementares!" },
+      { "index": 2, "statement": "Pierre Perron (1989) demonstrou que ignorar uma quebra estrutural em uma série estacionária ao redor de tendência enviesa o teste ADF padrão em direção à NÃO rejeição de raiz unitária.", "isTrue": true, "guruDebrief": "VERDADEIRO! Levou aos testes endógenos de quebra estrutural como Zivot-Andrews (1992)." },
+      { "index": 3, "statement": "Em um modelo GARCH(1,1) (σ²_t = ω + αε²_{t-1} + βσ²_{t-1}), a estacionariedade em covariância requer α + β < 1, sendo a variância incondicional igual a ω / (1 − α − β).", "isTrue": true, "guruDebrief": "VERDADEIRO! Se α + β = 1 (IGARCH), a variância incondicional não existe e choques de volatilidade são permanentes.", "formulaNote": "σ̄² = ω / (1 − α − β)" },
+      { "index": 4, "statement": "O GARCH(1,1) simétrico padrão captura diretamente o Leverage Effect (choques negativos elevando mais a volatilidade do que choques positivos de mesma magnitude).", "isTrue": false, "guruDebrief": "FALSO! Como usa ε²_{t-1}, o GARCH padrão trata +5% e −5% de forma idêntica — capturar assimetria exige EGARCH ou GJR-GARCH!" }
+    ]
+  },
+  {
+    "id": "qual_d18_02",
+    "lessonId": "d18_l4",
+    "departmentId": "d18",
+    "departmentArea": "Econometria de Séries Temporais · Kalman, Markov-Switching, Johansen, BVAR & Previsão",
+    "referenceBib": "James Hamilton (Cap. 13, 19, 22) · Johansen (1991) · Litterman · Diebold & Mariano (1995)",
+    "difficulty": "POS_GRADUACAO",
+    "conceptTag": "time_series_kalman_johansen_bvar",
+    "everydayAnchor": "De extrair o juro neutro r* com Filtro de Kalman a prever inflação com BVAR e testar modelos.",
+    "stem": "Sobre Filtro de Kalman, Markov-Switching, Johansen, BVAR (Minnesota Prior) e Diebold-Mariano, julgue:",
+    "assertions": [
+      { "index": 0, "statement": "No modelo de Espaço de Estados, o Filtro de Kalman estima o estado latente ξ_t usando apenas informações até t (I_t), enquanto o Suavizador de Kalman utiliza toda a amostra disponível (I_T).", "isTrue": true, "guruDebrief": "VERDADEIRO! Em tempo real (política monetária ou trading), apenas o filtro evita vazamento de informação futura (look-ahead bias)!" },
+      { "index": 1, "statement": "O modelo Markov-Switching de Hamilton (1989) permite modelar alternâncias recorrentes entre regimes não observados (como expansões e recessões) governados por uma cadeia de Markov latente.", "isTrue": true, "guruDebrief": "VERDADEIRO! Entrega probabilidades filtradas e suavizadas de recessão em cada trimestre." },
+      { "index": 2, "statement": "No procedimento de Johansen para k séries I(1) em um VECM (Δy_t = Πy_{t-1} + ...), encontrar posto cheio rank(Π) = k indica ausência total de cointegração e que todas as séries são passeios aleatórios puros.", "isTrue": false, "guruDebrief": "FALSO! rank(Π) = 0 indica ausência de cointegração (todas I(1)); rank(Π) = k (posto cheio) indica que TODAS as séries já são estacionárias I(0)! Cointegração ocorre quando 0 < r < k!" },
+      { "index": 3, "statement": "Em um VAR Bayesiano (BVAR) com Prior de Minnesota, os coeficientes são encolhidos (shrinkage) em direção a um passeio aleatório com variância menor para defasagens mais distantes, mitigando o overfitting de VARs grandes.", "isTrue": true, "guruDebrief": "VERDADEIRO! Doan, Litterman & Sims (1984): padrão-ouro em previsão macroeconômica multivariada." },
+      { "index": 4, "statement": "O Teste de Diebold-Mariano (1995) compara a precisão preditiva fora da amostra de dois modelos concorrentes testando se o diferencial médio de perda E[L(e₁) − L(e₂)] é zero, usando variância HAC para horizontes h > 1.", "isTrue": true, "guruDebrief": "VERDADEIRO! Erros de previsão h passos à frente têm estrutura MA(h−1) autocorrelacionada, exigindo estimador HAC (Newey-West).", "formulaNote": "DM = d̄ / √V̂_HAC(d̄)" }
+    ]
+  }
+]

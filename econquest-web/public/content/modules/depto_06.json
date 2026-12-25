@@ -1,0 +1,346 @@
+{
+  "id": "d6",
+  "order": 6,
+  "code": "DEPTO VI",
+  "shortName": "Recurs. & Moeda",
+  "title": "Macro Recursiva & Teoria Monetária",
+  "subtitle": "Ljungqvist-Sargent, Kaplan-Moll-Violante (HANK) & Michael Woodford",
+  "canonicalBib": "Ljungqvist & Sargent · Michael Woodford · Jordi Galí · Kaplan-Moll-Violante · Arellano",
+  "description": "Programação Dinâmica (Bellman, Blackwell & Envelope), Lucas Tree & SDF (Epstein-Zin), Busca no Trabalho (DMP/Hosios), Aiyagari & HANK (Wealthy Hand-to-Mouth), Modelo Novo-Keynesiano de Woodford, ZLB, QE, Dornbusch e Dívida Soberana.",
+  "accentHex": "#DC2626",
+  "secondaryHex": "#991B1B",
+  "lessons": [
+    {
+      "id": "d6_l1",
+      "departmentId": "d6",
+      "orderInDepartment": 1,
+      "title": "Programação Dinâmica (Bellman) & Teorema do Envelope",
+      "subtitle": "Princípio da Otimalidade, Condições de Blackwell e Benveniste-Scheinkman",
+      "everydayTheme": "Planejar carreira e patrimônio passo a passo sem resolver infinitos futuros",
+      "canonicalBook": "Ljungqvist & Sargent (Cap. 3) · Stokey, Lucas & Prescott (1989)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 115,
+      "conceptKey": "bellman_dynamic_programming",
+      "guruGreeting": "Bem-vindo a **Ljungqvist & Sargent — Recursive Macroeconomic Theory** e **Stokey, Lucas & Prescott**! Vamos dominar a máquina matemática que resolve quase toda a macroeconomia moderna: a Equação de Bellman!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d6_l1_b1",
+          "everydayTag": "♟️ Xadrez Intertemporal: Dividir para Conquistar",
+          "guruMessage": "Em vez de tentar escolher hoje toda uma sequência infinita (c₀, c₁, c₂, ..., c_∞) de uma vez, Richard Bellman provou um truque genial: se o seu estado atual é k, basta escolher o melhor passo HOJE (k') somado ao valor ótimo de continuar a partir de k' amanhã: V(k) = max { u(c) + β·E[V(k')] }!",
+          "quickReplies": ["Como sabemos que essa função V(k) existe e é única?", "O que faz o Teorema de Benveniste-Scheinkman?"],
+          "extraAnalogy": "É exatamente a mesma arquitetura da Inteligência Artificial por Aprendizado por Reforço (Reinforcement Learning / Q-Learning): a função valor V(s) resume todo o futuro ótimo numa única pontuação do estado atual!",
+          "mathProof": "Operador de Bellman (Tv)(k) = max_{k'} {u(f(k)−k') + βv(k')}. Condições de Blackwell: (1) Monotonicidade (v≤w ⇒ Tv≤Tw) + (2) Desconto (T(v+a) ≤ Tv + βa, β<1) ⇒ Contração de módulo β ⇒ Ponto Fixo único V* (Banach)."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d6_l1_b2",
+          "guruQuestion": "Na Equação de Bellman V(k) = max_{k'} { u(f(k) − k') + β·V(k') }, queremos derivar V'(k) para achar a Equação de Euler — mas k' ótimo depende de k! Como o Teorema do Envelope (Benveniste-Scheinkman) resolve isso?",
+          "conceptTag": "benveniste_scheinkman",
+          "options": [
+            {
+              "text": "Na margem ótima, o efeito indireto via ∂k'/∂k se anula pela CPO: logo V'(k) = u'(c)·f'(k)!",
+              "isOptimal": true,
+              "guruReaction": "Elegância pura! 🎯 Como a CPO exige −u'(c) + βV'(k') = 0, o termo [−u'(c) + βV'(k')]·(∂k'/∂k) ZERA! Substituindo V'(k') = u'(c')·f'(k') de volta na CPO, surge instantaneamente a Equação de Euler: u'(c) = β·u'(c')·f'(k')!"
+            },
+            {
+              "text": "Assume-se que k' é constante e não depende de k",
+              "isOptimal": false,
+              "guruReaction": "Não! k' = g(k) depende sim de k (função política), mas na trajetória ótima a derivada total em relação à escolha interna é zero pela CPO!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d6_l1_b3",
+          "guruIntro": "O kit completo da Programação Dinâmica em 3 linhas:",
+          "title": "Bellman, Contração de Blackwell & Euler Recursiva",
+          "formula": "V(k) = max_{k'} { u(f(k)−k') + β·E[V(k')] }\nCPO: u'(c) = β·E[V'(k')]   |   Envelope: V'(k) = u'(c)·f'(k)\n⇒ Euler: u'(c_t) = β·E_t[ u'(c_{t+1}) · f'(k_{t+1}) ]",
+          "intuitionBridge": "Iteração de Função Valor (V_{n+1} = TV_n) garante convergência geométrica à taxa β a partir de QUALQUER chute inicial V₀ — é a base numérica dos modelos DSGE e de agentes heterogêneos!",
+          "canonicalReference": "Ljungqvist & Sargent (Cap. 3–4) · Stokey, Lucas & Prescott (Cap. 3–4)",
+          "continuePrompt": "Partir para Lucas Tree, SDF & Equity Premium! 📈"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d6_l1_b4_proof",
+          "title": "Demonstração: Euler Recursiva via Bellman + Benveniste-Scheinkman",
+          "theoremStatement": "Dada V(k) = max_{k'} { u(f(k) − k') + β·V(k') }, derive a Equação de Euler u'(c_t) = β·u'(c_{t+1})·f'(k_{t+1}).",
+          "canonicalReference": "Ljungqvist & Sargent (Cap. 3) · Stokey, Lucas & Prescott (Cap. 4)",
+          "conceptTag": "bellman_euler_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Derive o lado direito da Equação de Bellman em relação à variável de controle k' e iguale a zero (CPO):",
+              "givenExpression": "V(k) = max_{k'} { u(f(k) − k') + β·V(k') }",
+              "options": [
+                {
+                  "label": "−u'(f(k) − k') + β·V'(k') = 0   ⇒   u'(c_t) = β·V'(k_{t+1})",
+                  "isCorrect": true,
+                  "explanation": "Exato! A derivada de u(f(k) − k') em k' puxa o sinal negativo −u'(c_t)!"
+                },
+                {
+                  "label": "u'(c_t)·f'(k) + β·V'(k') = 0",
+                  "isCorrect": false,
+                  "explanation": "Estamos derivando em relação a k' (não k!), e k' não entra dentro de f(k)!"
+                }
+              ],
+              "revealedLine": "CPO em k': u'(c_t) = β·V'(k_{t+1})"
+            },
+            {
+              "prompt": "Passo 2: Aplique o Teorema do Envelope (Benveniste-Scheinkman) derivando V(k) em relação ao estado k:",
+              "options": [
+                {
+                  "label": "V'(k) = u'(f(k) − k') · f'(k) = u'(c_t)·f'(k_t)",
+                  "isCorrect": true,
+                  "explanation": "Perfeito! O efeito indireto via dk'/dk zera pela CPO!"
+                },
+                {
+                  "label": "V'(k) = β·V'(k')·f'(k)",
+                  "isCorrect": false,
+                  "explanation": "Derivando u(f(k)−k') em k pela regra da cadeia surge u'(c_t)·f'(k_t)!"
+                }
+              ],
+              "revealedLine": "Envelope: V'(k_t) = u'(c_t)·f'(k_t)  ⇒  V'(k_{t+1}) = u'(c_{t+1})·f'(k_{t+1})"
+            },
+            {
+              "prompt": "Passo 3: Substitua V'(k_{t+1}) na CPO do Passo 1:",
+              "options": [
+                {
+                  "label": "u'(c_t) = β · u'(c_{t+1}) · f'(k_{t+1})   (Equação de Euler!)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Eliminamos a função valor desconhecida V'(·) e recuperamos a dinâmica exata do consumo ótimo!"
+                },
+                {
+                  "label": "u'(c_t) = β · u'(c_{t+1}) / f'(k_{t+1})",
+                  "isCorrect": false,
+                  "explanation": "f'(k_{t+1}) multiplica u'(c_{t+1})!"
+                }
+              ],
+              "revealedLine": "u'(c_t) = β·u'(c_{t+1})·f'(k_{t+1}) ∎"
+            }
+          ],
+          "qedConclusion": "Bellman + Teorema do Envelope formam o motor universal para derivar equações de Euler em modelos DSGE, Aiyagari, HANK e precificação de ativos!"
+        }
+      ]
+    },
+    {
+      "id": "d6_l2",
+      "departmentId": "d6",
+      "orderInDepartment": 2,
+      "title": "Lucas Tree, SDF (p = E[m·x]) & Equity Premium Puzzle",
+      "subtitle": "Fator de Desconto Estocástico, Hansen-Jagannathan & Preferências Epstein-Zin",
+      "everydayTheme": "Por que seguros contra recessão são caros e ações pagam prêmio tão alto",
+      "canonicalBook": "Ljungqvist & Sargent (Cap. 13) · John Cochrane (Asset Pricing) · Mehra-Prescott (1985)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "conceptKey": "lucas_tree_sdf",
+      "guruGreeting": "Se existe UMA equação que unifica toda a Macroeconomia e todas as Finanças (CAPM, Black-Scholes, Renda Fixa e Ciclos), é **p = E[m·x]**! Vamos ver como ela derruba mitos sobre risco!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d6_l2_b1",
+          "everydayTag": "☂️ O Guarda-Chuva que Só Abre na Tempestade",
+          "guruMessage": "Imagine dois ativos com a MESMA volatilidade: o Ativo A sobe na bonança e despenca quando você perde o emprego na recessão; o Ativo B (como dólar ou ouro numa crise doméstica) DISPARA justamente quando o consumo desaba. Qual deles precisa oferecer retorno médio MUITO maior para você aceitar comprá-lo?",
+          "quickReplies": ["O Ativo A! Ele me abandona quando mais preciso!", "Mostra o SDF e o Equity Premium Puzzle! 📐"],
+          "extraAnalogy": "O Fator de Desconto Estocástico m_{t+1} = β·u'(c_{t+1})/u'(c_t) é alto nos dias RUINS (quando o consumo é baixo e cada real extra vale ouro). Por isso, ativos com Cov(m, R) > 0 funcionam como SEGURO e podem ter retorno esperado MENOR que a taxa livre de risco!",
+          "mathProof": "De 1 = E[m·R_i] = E[m]E[R_i] + Cov(m, R_i) e R_f = 1/E[m], obtemos: E[R_i] − R_f = −R_f·Cov(m, R_i). Fronteira de Hansen-Jagannathan: σ(m)/E[m] ≥ |E[R_i] − R_f| / σ(R_i) (Sharpe máximo!)."
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d6_l2_b2",
+          "guruIntro": "A equação-mãe de precificação de ativos e o enigma de Mehra-Prescott (1985):",
+          "title": "SDF, Fronteira de Hansen-Jagannathan & Epstein-Zin",
+          "formula": "p_t = E_t[m_{t+1}·x_{t+1}]   |   E[R_i] − R_f = −R_f·Cov(m, R_i)\nHansen-Jagannathan: σ(m)/E[m] ≥ max_i Sharpe_i",
+          "intuitionBridge": "O Equity Premium Puzzle surgiu porque o consumo agregado varia muito pouco (~1–2%/ano), exigindo aversão ao risco γ > 30 no modelo CRRA simples (o que também criaria o Risk-Free Rate Puzzle!). As saídas modernas incluem preferências recursivas de **Epstein-Zin** (que separam aversão ao risco γ da Elasticidade de Substituição Intertemporal ψ), **Riscos de Desastres Raros** (Barro/Rietz) e formação de hábitos (Campbell-Cochrane)!",
+          "canonicalReference": "Ljungqvist & Sargent (Cap. 13) · Cochrane (Asset Pricing, Cap. 1) · Epstein & Zin (1989)",
+          "continuePrompt": "Seguir para Busca no Trabalho (DMP) e HANK! 👥"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d6_l2_b2_proof",
+          "title": "Demonstração: Prêmio de Risco no SDF (p = E[m·x])",
+          "theoremStatement": "Partindo da equação fundamental 1 = E[m·R_i] e R_f = 1/E[m], prove que E[R_i] − R_f = −R_f·Cov(m, R_i).",
+          "canonicalReference": "John Cochrane (Asset Pricing, Cap. 1) · Ljungqvist & Sargent (Cap. 13)",
+          "conceptTag": "sdf_risk_premium_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Expanda E[m·R_i] usando a definição de covariância Cov(A, B) = E[AB] − E[A]E[B]:",
+              "givenExpression": "1 = E[m · R_i]",
+              "options": [
+                {
+                  "label": "1 = E[m]·E[R_i] + Cov(m, R_i)",
+                  "isCorrect": true,
+                  "explanation": "Exato! E[m·R_i] = E[m]E[R_i] + Cov(m, R_i)."
+                },
+                {
+                  "label": "1 = E[m]·E[R_i] − Cov(m, R_i)",
+                  "isCorrect": false,
+                  "explanation": "Como Cov = E[AB] − E[A]E[B], passando E[A]E[B] para o outro lado temos +Cov!"
+                }
+              ],
+              "revealedLine": "1 = E[m]·E[R_i] + Cov(m, R_i)"
+            },
+            {
+              "prompt": "Passo 2: Divida ambos os lados por E[m] e substitua 1/E[m] = R_f:",
+              "options": [
+                {
+                  "label": "R_f = E[R_i] + R_f·Cov(m, R_i)   ⇒   E[R_i] − R_f = −R_f·Cov(m, R_i)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! O sinal NEGATIVO prova que ativos que pagam bem na recessão (m alto ⇒ Cov(m,R) > 0) têm retorno esperado ABAIXO de R_f!"
+                },
+                {
+                  "label": "E[R_i] − R_f = +R_f·Cov(m, R_i)",
+                  "isCorrect": false,
+                  "explanation": "Ao isolar E[R_i] − R_f, o termo R_f·Cov(m, R_i) muda de lado com sinal NEGATIVO!"
+                }
+              ],
+              "revealedLine": "E[R_i] − R_f = −R_f·Cov(m, R_i) ∎"
+            }
+          ],
+          "qedConclusion": "Toda teoria de precificação de ativos (CAPM, CCAPM, Fama-French, Black-Scholes) é um caso particular dessa única identidade de duas linhas!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d6_l2_b2_hj",
+          "guruPrompt": "CÁLCULO NA MÃO (Fronteira de Hansen-Jagannathan): Num mercado onde o prêmio médio das ações é E[R_m] − R_f = 8% a.a. e a volatilidade é σ(R_m) = 16% a.a., qual é o limite INFERIOR mínimo para a razão σ(m)/E[m] do Fator de Desconto Estocástico?",
+          "unit": "σ(m)/E[m]",
+          "minVal": 0.1,
+          "maxVal": 1.2,
+          "step": 0.05,
+          "correctAnswer": 0.5,
+          "tolerance": 0.02,
+          "hint": "Pela desigualdade de Cauchy-Schwarz (|ρ(m,R)| ≤ 1), σ(m)/E[m] ≥ |E[R_m] − R_f| / σ(R_m) (o Índice de Sharpe!).",
+          "resolutionSteps": "σ(m)/E[m] ≥ (E[R_m] − R_f) / σ(R_m) = 8% / 16% = 0,50! (No modelo CRRA com volatilidade do consumo de 1,5%, isso exige γ ≥ 0,50 / 0,015 ≈ 33 — o Equity Premium Puzzle!).",
+          "successReaction": "Brilhante! 🏆 Você acabou de quantificar o Equity Premium Puzzle pela Fronteira de Hansen-Jagannathan (0,50)!",
+          "errorReaction": "Divida o prêmio de risco (8%) pela volatilidade (16%): 8 / 16 = 0,50!",
+          "conceptTag": "hansen_jagannathan_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d6_l2_b3",
+          "guruIntro": "Exame de Qualificação — Bellman, Lucas Tree, Equity Premium Puzzle, DMP & Aiyagari!",
+          "blockId": "qual_d6_01"
+        }
+      ]
+    },
+    {
+      "id": "d6_l3",
+      "departmentId": "d6",
+      "orderInDepartment": 3,
+      "title": "Fricções de Trabalho (DMP), Aiyagari & Fronteira HANK",
+      "subtitle": "Curva de Beveridge, Condição de Hosios, Mercados Incompletos & Wealthy Hand-to-Mouth",
+      "everydayTheme": "Por que existem vagas abertas e desempregados ao mesmo tempo — e quem reage aos juros",
+      "canonicalBook": "Ljungqvist & Sargent (Cap. 18 & 29) · Aiyagari (1994) · Kaplan, Moll & Violante (AER, 2018)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 125,
+      "conceptKey": "hank_dmp_heterogeneity",
+      "guruGreeting": "Chegamos à fronteira absoluta da macroeconomia nos bancos centrais (Fed, BCE, Banco da Inglaterra) e em Princeton/MIT: **DMP**, **Aiyagari** e os modelos **HANK (Heterogeneous Agent New Keynesian)** de Kaplan, Moll & Violante!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d6_l3_b1",
+          "everydayTag": "🏠 O Paradoxo do 'Rico sem Liquidez' (Wealthy Hand-to-Mouth)",
+          "guruMessage": "Nos modelos macro antigos com 1 agente representativo (RANK), cortar juros estimula o consumo quase inteiramente por substituição intertemporal direta. Mas olhe o mundo real: milhões de famílias da classe média têm um apartamento de R$ 600 mil (ativo ilíquido) e apenas R$ 1.500 na conta corrente (ativo líquido)! Elas são **Wealthy Hand-to-Mouth** — e têm altíssima propensão marginal a consumir (MPC) quando a renda do trabalho sobe!",
+          "quickReplies": ["Como isso muda a transmissão da Política Monetária?", "E como funciona a Condição de Hosios no DMP?"],
+          "extraAnalogy": "No HANK de dois ativos (líquido vs. ilíquido), o canal DIRETO de juros responde por uma minoria do efeito monetário — a maior parte vem do canal INDIRETO de equilíbrio geral: juros mais baixos elevam demanda, emprego e salários, que caem no bolso de quem tem MPC alta!",
+          "mathProof": "DMP Matching: M(u, v) com retornos constantes; tensão do mercado θ = v/u; taxa de encontro q(θ) = M/v. Condição de Hosios para eficiência: β_barganha = −θ·q'(θ)/q(θ) = η (elasticidade do matching ao desemprego)."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d6_l3_b2",
+          "guruQuestion": "Em **Aiyagari (1994)** (choques idiossincráticos de renda não seguráveis + restrição de endividamento), por que a taxa de juros real de equilíbrio estacionário r* fica ESTRITAMENTE ABAIXO da taxa de impaciência ρ (isto é, β(1 + r*) < 1)?",
+          "conceptTag": "aiyagari_r_below_rho",
+          "options": [
+            {
+              "text": "Porque se β(1 + r) ≥ 1, o motivo precaucional faria a demanda por poupança dos agentes divergir ao infinito!",
+              "isOptimal": true,
+              "guruReaction": "Perfeito! 🎯 Quando r → ρ por baixo, as famílias acumulam ativos ilimitadamente para se auto-segurar contra sequências ruins de choques — derrubando o juro real de equilíbrio abaixo de ρ!"
+            },
+            {
+              "text": "Porque o governo tabela a taxa de juros abaixo de ρ no modelo",
+              "isOptimal": false,
+              "guruReaction": "Não! O juro é 100% endógeno no equilíbrio de mercado (oferta de poupança = demanda de capital das firmas): é o excesso de poupança precaucional que empurra r* para baixo de ρ!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d6_l3_b3",
+          "guruIntro": "A ponte de Bewley-Huggett-Aiyagari até a fronteira HANK:",
+          "title": "DMP (Hosios), Aiyagari & Transmissão Monetária em HANK",
+          "formula": "Aiyagari: β(1 + r*) < 1   |   Hosios (DMP): β_trabalhador = η_matching\nHANK: ΔC = Efeito Direto (EIS) + Efeito Indireto (MPC × ΔRenda_trabalho)",
+          "intuitionBridge": "Diferente do RANK (onde política fiscal financiada por dívida é neutra por Equivalência Ricardiana), em HANK a política fiscal e a distribuição de liquidez interagem poderosamente com a política monetária!",
+          "canonicalReference": "Kaplan, Moll & Violante (AER, 2018) · Aiyagari (QJE, 1994) · Mortensen & Pissarides (1994)",
+          "continuePrompt": "Encarar Woodford (NKM), ZLB, QE & Dívida Soberana! 🏛️"
+        }
+      ]
+    },
+    {
+      "id": "d6_l4",
+      "departmentId": "d6",
+      "orderInDepartment": 4,
+      "title": "Exame Depto VI: Woodford (NKM), ZLB, QE, Dornbusch & Dívida Soberana",
+      "subtitle": "3 Equações NKM, Forward Guidance, Quantitative Easing & Default Soberano (Arellano)",
+      "everydayTheme": "Ata do Copom/Fed, juros zero, compra de títulos (QE), dólar disparando e calote soberano",
+      "canonicalBook": "Michael Woodford (Interest and Prices) · Galí · Dornbusch (1976) · Arellano (AER, 2008)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 135,
+      "isBossExam": true,
+      "conceptKey": "monetary_policy_taylor",
+      "guruGreeting": "Na obra-prima **Interest and Prices**, Michael Woodford mostrou que bancos centrais modernos governam a economia via **gestão de expectativas** sobre toda a trajetória futura dos juros. Vamos fechar o Depto VI unindo Woodford, ZLB, QE, Dornbusch e o modelo moderno de Risco Soberano (Arellano)!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d6_l4_b0",
+          "everydayTag": "🏛️ Quando o Juro Bate em Zero (ZLB) & Calote Soberano",
+          "guruMessage": "Em 2008 e 2020, o Fed derrubou os juros para 0% (Zero Lower Bound) — acabou a munição? Woodford mostrou que NÃO: via **Forward Guidance** (prometer manter juros baixos mesmo após a retomada) e **QE** (comprar títulos longos comprimindo prêmios de prazo quando há segmentação de mercados), o BC ainda consegue baixar juros reais longos! Já em mercados emergentes, o dilema é o oposto: como modelado por **Cristina Arellano (2008)**, o prêmio de risco soberano (CDS) dispara em recessões justamente quando o país mais precisa se financiar, tornando a política fiscal pró-cíclica!",
+          "quickReplies": ["Quero operar o simulador Woodford/Taylor! 📈", "Quais as pegadinhas do ZLB e de Dornbusch?"],
+          "mathProof": "NKM 3 Equações: (1) IS Dinâmica: x_t = E[x_{t+1}] − σ⁻¹(i_t − E[π_{t+1}] − r_t^n); (2) NKPC (Calvo): π_t = βE[π_{t+1}] + κx_t + u_t; (3) Taylor: i_t = r_t^n + φ_π π_t + φ_x x_t. Determinância: φ_π + ((1−β)/κ)φ_x > 1.",
+          "nuanceTrap": "O 'Forward Guidance Puzzle' (Del Negro, Giannoni & Patterson) mostrou que o NKM padrão exagera o poder de promessas muito distantes — corrigido em modelos HANK ou com atenção limitada (Gabaix)!"
+        },
+        {
+          "type": "graph_experiment",
+          "id": "d6_l4_b1",
+          "guruPrompt": "Simule um choque de custos ou desancoragem de expectativas no painel Woodford/Taylor levando a taxa nominal recomendada ≥ 11%!",
+          "graphType": "PHILLIPS_TAYLOR",
+          "initialParams": { "expectedInflation": 4.0, "outputGap": 0.0, "supplyShock": 0.0 },
+          "target": {
+            "targetInflationHigher": true,
+            "targetPolicyRateMin": 11.0,
+            "targetDescription": "Aplique choque de oferta ou expectativas levando a taxa de Taylor ≥ 11%."
+          },
+          "successReaction": "Princípio de Taylor cumprido! O juro nominal subiu mais que 1-para-1 com a inflação, elevando o juro real ex-ante!",
+          "retryReaction": "Aumente Choque de Oferta (ε) ou Expectativa de Inflação (π^e) até a Taxa de Taylor ≥ 11%!",
+          "conceptTag": "phillips_supply_shock"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d6_l4_b1_taylor_num",
+          "guruPrompt": "CÁLCULO NA MÃO (Regra de Taylor): Um Banco Central segue i = r^n + π + 0,5(π − π*) + 0,5·x, com taxa natural r^n = 3,0%, meta π* = 3,0%, inflação corrente π = 5,0% e hiato do produto x = +2,0%. Qual é a taxa básica nominal recomendada (em % a.a.)?",
+          "unit": "%",
+          "minVal": 4,
+          "maxVal": 14,
+          "step": 0.5,
+          "correctAnswer": 10,
+          "tolerance": 0.1,
+          "hint": "Substitua direto: i = 3 + 5 + 0,5×(5 − 3) + 0,5×(2)!",
+          "resolutionSteps": "i = 3,0 + 5,0 + 0,5(2,0) + 0,5(2,0) = 8,0 + 1,0 + 1,0 = 10,0% a.a. (juro real ex-post ≈ 5% > r^n = 3%, postura contracionista!).",
+          "successReaction": "Precisão de Diretor de Política Monetária! 🎯 Como φ_π = 1,5 > 1, a subida de +2 p.p. na inflação elevou o juro nominal em +3 p.p. (+1 p.p. real)!",
+          "errorReaction": "Some: 3 + 5 + 0,5×(2) + 0,5×(2) = 10,0%!",
+          "conceptTag": "taylor_rule_numeric_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d6_l4_b2",
+          "guruIntro": "Exame de Qualificação — Woodford (NKM), Divine Coincidence, ZLB & Dornbusch!",
+          "blockId": "qual_d6_02"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d6_l4_b3",
+          "guruIntro": "Exame de Fronteira do Depto VI — HANK, Quantitative Easing (QE), Forward Guidance Puzzle & Dívida Soberana (Arellano)!",
+          "blockId": "qual_d6_03"
+        }
+      ]
+    }
+  ]
+}

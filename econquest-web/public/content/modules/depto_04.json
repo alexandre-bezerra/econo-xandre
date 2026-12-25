@@ -1,0 +1,215 @@
+{
+  "id": "d4",
+  "order": 4,
+  "code": "DEPTO IV",
+  "shortName": "Jogos & Risco",
+  "title": "Jogos, Mecanismos & Incerteza",
+  "subtitle": "Fudenberg-Tirole, Myerson & MWG · Nash, Leilões, Matching & Arrow-Pratt",
+  "canonicalBib": "Mas-Colell (Cap. 6–9, 23) · Fudenberg & Tirole · Myerson · Alvin Roth",
+  "description": "Padrão Stanford/Harvard: Nash em estratégias mistas, ENPS, Equilíbrio Bayesiano Perfeito, Teorema Folk, Desenho de Mecanismos (Revelação, VCG, Myerson), Market Design (Gale-Shapley — Roth/Shapley), Arrow-Pratt, Dominância Estocástica e Teoria do Prospecto.",
+  "accentHex": "#9333EA",
+  "secondaryHex": "#6B21A8",
+  "lessons": [
+    {
+      "id": "d4_l1",
+      "departmentId": "d4",
+      "orderInDepartment": 1,
+      "title": "Nash, Estratégias Mistas, ENPS & Teorema Folk",
+      "subtitle": "Teorema da Indiferença, Guerra de Preços Repetida & Ameaças Críveis",
+      "everydayTheme": "Cobrança de pênalti, cartel de postos e entrada de concorrente",
+      "canonicalBook": "Fudenberg & Tirole (Cap. 1 & 5) · Mas-Colell (Cap. 7–9)",
+      "difficulty": "AVANCADO",
+      "xpReward": 95,
+      "conceptKey": "game_theory_nash",
+      "guruGreeting": "Do pênalti na final da Copa às guerras de preços em oligopólios: vamos dominar Nash em mistas, ENPS e o Teorema Folk com precisão cirúrgica!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d4_l1_b1",
+          "everydayTag": "⚽ Pênalti & Cartel Repetido",
+          "guruMessage": "Em estratégias mistas (pênalti), o jogador 1 escolhe suas probabilidades para deixar o JOGADOR 2 indiferente! Resultado contraintuitivo: se o batedor melhora o chute no canto direito, quem muda de frequência em equilíbrio é o GOLEIRO, não o batedor!\n\nJá em mercados repetidos (OPEP, companhias aéreas), o **Teorema Folk** prova que a ameaça de retaliação futura (Grim Trigger) sustenta cooperação — MAS somente sob horizonte infinito (ou incerto) e fator de desconto δ alto!",
+          "quickReplies": ["Vamos calcular o δ* mínimo do Teorema Folk! 🧮", "Por que horizonte finito quebra a cooperação?"],
+          "nuanceTrap": "No Dilema dos Prisioneiros repetido um número FINITO conhecido (ex: 100 rodadas), por indução retroativa todos traem na 100ª, logo na 99ª... até a 1ª rodada!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d4_l1_b2",
+          "guruQuestion": "Jogo de Entrada (Selten): uma startup avalia entrar no mercado de uma gigante incumbente. A gigante anuncia na imprensa: 'Se você entrar, farei guerra de preços suicida!' Porém, se a startup entrar, guerrear dá prejuízo de −50 à gigante enquanto acomodar dá lucro de +40. Pelo Equilíbrio de Nash Perfeito em Subjogos (ENPS), a startup deve:",
+          "conceptTag": "subgame_perfect_entry",
+          "options": [
+            {
+              "text": "ENTRAR! A ameaça da gigante não é crível (no subjogo após entrada, acomodar domina guerrear) — a menos que a gigante crie um compromisso irreversível prévio!",
+              "isOptimal": true,
+              "guruReaction": "Perfeito! 🏆 O ENPS elimina ameaças vazias! Na vida real, incumbentes tornam ameaças críveis queimando pontes: construindo capacidade excedente irreversível ou contratos de 'cobrimos qualquer oferta'!"
+            },
+            {
+              "text": "Não entrar, pois (Não Entrar, Guerrear) é um Equilíbrio de Nash válido",
+              "isOptimal": false,
+              "guruReaction": "(Não Entrar, Guerrear) até é Equilíbrio de Nash, mas NÃO é Perfeito em Subjogos (ENPS) porque repousa numa ameaça irracional fora do caminho de equilíbrio!"
+            }
+          ]
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d4_l1_b3",
+          "guruPrompt": "Teorema Folk (Grim Trigger): cooperar paga 10, trair paga 15 hoje e 5 para sempre depois. Qual o fator de desconto MÍNIMO δ* que sustenta a cooperação?",
+          "unit": "δ*",
+          "minVal": 0.1,
+          "maxVal": 0.9,
+          "step": 0.05,
+          "correctAnswer": 0.5,
+          "tolerance": 0.03,
+          "resolutionSteps": "δ* = (π_trair − π_coop) / (π_trair − π_punição) = (15 − 10) / (15 − 5) = 0,50.",
+          "successReaction": "Exato! Com δ ≥ 0,50, o valor presente das perdas futuras bloqueia a trapaça hoje!",
+          "errorReaction": "Use δ* = (15 − 10) ÷ (15 − 5) = 0,50!",
+          "conceptTag": "folk_theorem_delta"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d4_l1_b4_mixed",
+          "guruPrompt": "CÁLCULO NA MÃO (Nash em Estratégias Mistas): Num jogo 2×2 de auditoria, se a Empresa sonega, o Auditor ganha +9 auditando e −9 não auditando; se a Empresa cumpre, o Auditor ganha −2 auditando (custo) e 0 não auditando. Qual a probabilidade p* de a Empresa SONEGAR que deixa o Auditor indiferente?",
+          "unit": "p*",
+          "minVal": 0.05,
+          "maxVal": 0.5,
+          "step": 0.05,
+          "correctAnswer": 0.1,
+          "tolerance": 0.01,
+          "hint": "Iguale o payoff esperado do Auditor: E[Auditar] = 9p + (−2)(1−p) = E[Não Auditar] = −9p + 0(1−p)!",
+          "resolutionSteps": "9p − 2 + 2p = −9p ⇒ 20p = 2 ⇒ p* = 2/20 = 0,10 (exatamente 10%!).",
+          "successReaction": "Excelente! 🎯 Pelo Teorema da Indiferença, a Empresa escolhe p* = 0,10 (10%) para neutralizar o incentivo puro do Auditor — e observe que elevar a multa reduz p*!",
+          "errorReaction": "Iguale E[Auditar] = 9p − 2(1−p) com E[Não Auditar] = −9p ⇒ 20p = 2 ⇒ p* = 0,10!",
+          "conceptTag": "mixed_nash_indifference_calc"
+        }
+      ]
+    },
+    {
+      "id": "d4_l2",
+      "departmentId": "d4",
+      "orderInDepartment": 2,
+      "title": "Desenho de Mecanismos, Leilões & Market Design (Gale-Shapley)",
+      "subtitle": "Revelação, Vickrey, VCG, Myerson, Maldição do Vencedor & Emparelhamento Estável",
+      "everydayTheme": "Leilão 5G, Google Ads, residência médica e troca de rins (Nobel Roth & Shapley)",
+      "canonicalBook": "Mas-Colell (Cap. 23) · Myerson · Milgrom · Alvin Roth (Market Design)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 110,
+      "conceptKey": "mechanism_design",
+      "guruGreeting": "Bem-vindo à engenharia econômica moderna (Prêmios Nobel 2007, 2012 e 2020): **Leilões Ótimos (Myerson/Milgrom/Wilson)** e **Market Design (Gale-Shapley)**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d4_l2_b1",
+          "everydayTag": "📡 5G, Google Ads & Residência Médica",
+          "guruMessage": "A Economia moderna não só analisa mercados — ela PROJETA mercados que não existiam!\n1️⃣ **Leilões (Vickrey, VCG, Myerson):** no 2º preço lacrado dizer a verdade é dominante; no leilão ótimo de Myerson, um preço de reserva ótimo acima do custo aumenta a receita esperada!\n2️⃣ **Matching sem preços (Gale-Shapley — Nobel Roth & Shapley 2012):** o algoritmo de Aceitação Diferida (usado em residências médicas, universidades e escolas públicas) sempre gera um emparelhamento **ESTÁVEL** (nenhum par prefere abandonar seus pares para ficarem juntos!) e é **à prova de estratégia (strategy-proof)** para o lado que propõe!",
+          "quickReplies": ["Market Design é pura engenharia aplicada! 🤯", "Quero fazer o Exame de Mecanismos & Leilões!"],
+          "mathProof": "Valoração Virtual de Myerson: ψ_i(v_i) = v_i − [1 − F_i(v_i)]/f_i(v_i). Preço de reserva ótimo r* resolve ψ(r*) = c_vendedor!",
+          "nuanceTrap": "No algoritmo Gale-Shapley, o lado que PROPÕE obtém o melhor emparelhamento estável possível E tem estratégia dominante em revelar suas preferências verdadeiras — mas o lado que RECEBE propostas pode ter incentivo a manipular!"
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d4_l2_b2",
+          "guruIntro": "Os 4 pilares do Desenho de Mecanismos e Market Design:",
+          "title": "Revelação, Equivalência de Receita, Myerson & Gale-Shapley",
+          "formula": "Myerson (Valoração Virtual): ψ(v) = v − [1 − F(v)] / f(v)\nVCG: pagamento t_i = externalidade imposta aos demais jogadores\nGale-Shapley: Aceitação Diferida ⇒ Estabilidade garantida + Strategy-proof p/ proponentes",
+          "intuitionBridge": "Em mercados com dinheiro (espectro, anúncios), usamos VCG/Myerson; em mercados onde preço é proibido (rins, vagas escolares), usamos Gale-Shapley!",
+          "canonicalReference": "Mas-Colell (Cap. 23) · Milgrom · Roth & Sotomayor",
+          "continuePrompt": "Encarar o Exame de Jogos & Mecanismos! 🏆"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d4_l2_b2_proof",
+          "title": "Derivação: Preço de Reserva Ótimo no Leilão de Myerson",
+          "theoremStatement": "Com compradores de valoração privada v ~ Uniforme[0, 100] e custo do vendedor c = 20, derive o preço de reserva ótimo r* via Valoração Virtual ψ(v).",
+          "canonicalReference": "Roger Myerson (Math. OR, 1981 · Nobel 2007) · Mas-Colell (Cap. 23)",
+          "conceptTag": "myerson_reserve_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Para v ~ Uniforme[0, 100], temos F(v) = v/100 e f(v) = 1/100. Substitua na Valoração Virtual ψ(v) = v − [1 − F(v)] / f(v):",
+              "options": [
+                {
+                  "label": "ψ(v) = v − (100 − v) = 2v − 100",
+                  "isCorrect": true,
+                  "explanation": "Exato! [1 − v/100] / (1/100) = 100 − v. Logo ψ(v) = v − (100 − v) = 2v − 100!"
+                },
+                {
+                  "label": "ψ(v) = v − 100",
+                  "isCorrect": false,
+                  "explanation": "Cuidado com o sinal ao distribuir −(100 − v): v − 100 + v = 2v − 100!"
+                }
+              ],
+              "revealedLine": "F(v)=v/100, f(v)=1/100  ⇒  ψ(v) = 2v − 100"
+            },
+            {
+              "prompt": "Passo 2: No leilão ótimo de Myerson, o vendedor só aloca o bem se ψ(v) ≥ c (= 20). Resolva ψ(r*) = c para encontrar o preço de reserva ótimo r*:",
+              "options": [
+                {
+                  "label": "2r* − 100 = 20  ⇒  r* = 60  (estritamente acima do custo c = 20!)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Fixar r* = 60 arrisca não vender quando v ∈ [20, 60), mas extrai muito mais receita dos tipos altos — idêntico à regra de monopólio!"
+                },
+                {
+                  "label": "r* = c = 20  (vender sempre que houver ganho de troca)",
+                  "isCorrect": false,
+                  "explanation": "r* = c maximiza eficiência social, NÃO a receita esperada do vendedor! Para maximizar receita, iguala-se a Valoração Virtual ψ(r*) ao custo c!"
+                }
+              ],
+              "revealedLine": "ψ(r*) = c  ⇒  2r* − 100 = 20  ⇒  r* = 60 > c ∎"
+            }
+          ],
+          "qedConclusion": "O Teorema de Myerson mostra que o leilão ótimo de receita age como um monopolista discriminador: estabelece um preço de reserva r* > c que independe do número N de licitantes!"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d4_l2_b3",
+          "guruIntro": "Exame de Qualificação — Jogos, Leilões, Myerson & Desenho de Mecanismos!",
+          "blockId": "qual_d4_01"
+        }
+      ]
+    },
+    {
+      "id": "d4_l3",
+      "departmentId": "d4",
+      "orderInDepartment": 3,
+      "title": "Exame Depto IV: Incerteza, Arrow-Pratt, SOSD & Prospecto",
+      "subtitle": "vNM, CARA vs. CRRA, Dominância Estocástica, Allais & Kahneman-Tversky",
+      "everydayTheme": "Por que investidores realizam lucro cedo mas seguram prejuízo na bolsa",
+      "canonicalBook": "Mas-Colell (Cap. 6) · Kahneman & Tversky · Epstein-Zin",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 115,
+      "isBossExam": true,
+      "conceptKey": "behavioral_uncertainty",
+      "guruGreeting": "Do axioma da independência de von Neumann-Morgenstern às anomalias comportamentais de Kahneman & Tversky!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d4_l3_b1",
+          "everydayTag": "📉 Efeito Disposição na Bolsa",
+          "guruMessage": "Estudos empíricos de milhões de contas de corretoras (Odean, 1998) provam o **Efeito Disposição**: investidores vendem rápido ações vencedoras (+15%) e seguram teimosamente ações perdedoras (−30%)!\n\nA **Teoria do Prospecto** explica exatamente por quê: a função valor é **côncava nos ganhos** (queremos garantir o lucro!) e **convexa nas perdas** (aceitamos correr risco extra para tentar escapar de realizar a perda) — além da dor da perda pesar ~2,2x mais que o prazer de um ganho igual!",
+          "quickReplies": ["Quero testar o Exame de Incerteza & Prospecto! 🎓"],
+          "mathProof": "Prêmio de Risco de Arrow-Pratt: π ≈ ½·σ²·A(w). Em CRRA, R(w) = γ constante ⇒ fração ótima em ativo arriscado w* = (E[R]−Rf)/(γ·σ²) independe da riqueza!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d4_l3_b1_num",
+          "guruPrompt": "CÁLCULO NA MÃO (Equivalente Certo & Prêmio de Risco): Um agente tem utilidade u(w) = √w e enfrenta uma loteria que paga R$ 100 com 50% de chance e R$ 400 com 50% de chance (Valor Esperado = R$ 250). Calcule o PRÊMIO DE RISCO exato π = E[w] − CE (em R$):",
+          "unit": "R$",
+          "minVal": 0,
+          "maxVal": 60,
+          "step": 5,
+          "correctAnswer": 25,
+          "tolerance": 1,
+          "hint": "Calcule E[u] = 0,5·√100 + 0,5·√400 = 15. Ache o Equivalente Certo CE resolvendo √CE = 15 ⇒ CE = 225. Depois faça 250 − CE!",
+          "resolutionSteps": "E[u] = 0,5(10) + 0,5(20) = 15. Equivalente Certo: √CE = 15 ⇒ CE = R$ 225. Prêmio de Risco = E[w] − CE = 250 − 225 = R$ 25!",
+          "successReaction": "Impecável! 🎯 O agente aceita pagar até R$ 25 de prêmio acima do custo atuarial para eliminar a incerteza dessa loteria!",
+          "errorReaction": "E[u] = 0,5×10 + 0,5×20 = 15 ⇒ CE = 15² = 225. Prêmio de risco = 250 − 225 = R$ 25!",
+          "conceptTag": "certainty_equivalent_risk_premium_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d4_l3_b2",
+          "guruIntro": "Exame Final do Depto IV — Arrow-Pratt, CRRA, SOSD, Allais & Teoria do Prospecto!",
+          "blockId": "qual_d4_02"
+        }
+      ]
+    }
+  ]
+}

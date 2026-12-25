@@ -1,0 +1,242 @@
+{
+  "id": "d16",
+  "order": 16,
+  "code": "DEPTO XVI",
+  "shortName": "Trab, Educ, Saúde",
+  "title": "Economia do Trabalho, da Educação & da Saúde",
+  "subtitle": "Becker, Mincer, Heckman, Card-Krueger, Autor, Kenneth Arrow (1963), Grossman & QALYs",
+  "canonicalBib": "Becker · Borjas · Card & Krueger · Acemoglu & Autor · Arrow (1963) · Grossman (1972) · Bhattacharya",
+  "description": "Capital Humano (Becker/Mincer) vs. Sinalização, Curva de Heckman, Salário Mínimo sob Monopsônio (Card & Krueger), Automação/IA (Autor), Incerteza e Economia da Saúde (Arrow 1963), Modelo de Grossman, Experimento RAND, Espiral da Morte em Planos e Custo-Efetividade (QALY/ICER).",
+  "accentHex": "#E11D48",
+  "secondaryHex": "#9F1239",
+  "lessons": [
+    {
+      "id": "d16_l1",
+      "departmentId": "d16",
+      "orderInDepartment": 1,
+      "title": "Economia da Educação: Capital Humano (Becker/Mincer) & Curva de Heckman",
+      "subtitle": "Equação de Mincer, Viés de Habilidade, Sinalização vs. Produtividade & Primeira Infância",
+      "everydayTheme": "Quanto rende 1 ano extra de faculdade e por que investir na creche supera qualquer política tardia",
+      "canonicalBook": "Gary Becker (1964) · Jacob Mincer (1974) · James Heckman (Nobel 2000) · Chetty et al. (2014)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 115,
+      "conceptKey": "education_human_capital_heckman",
+      "guruGreeting": "Bem-vindo ao **Depto XVI**! Vamos começar pela **Economia da Educação**: por que graduados ganham muito mais — é produtividade real (**Gary Becker**) ou apenas um filtro de sinalização (**Michael Spence**)? E por que **James Heckman (Nobel 2000)** provou que o maior ROI econômico de um país está entre 0 e 5 anos de idade?",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d16_l1_b1",
+          "everydayTag": "🎓 Equação de Mincer & a Curva de Heckman",
+          "guruMessage": "**Jacob Mincer (1974)** derivou a regressão mais famosa da economia aplicada: `ln(w) = β₀ + ρ·S + β₁·Exp + β₂·Exp²`, onde `ρ` mede o retorno percentual de cada ano adicional de escolaridade (~8%–12%/ano no mundo). Mas cuidado: se pessoas mais talentosas estudam mais, MQO sofre **Viés de Habilidade** (superestima `ρ`). **Angrist & Krueger (1991)** (trimestre de nascimento) e **David Card (1995)** (proximidade de faculdades) usaram Variáveis Instrumentais e confirmaram retornos causais altíssimos!\n\nMais impressionante ainda: **James Heckman** mostrou que habilidades são **autoescaláveis e complementares** (*'skills beget skills'*): investir US$ 1 na **primeira infância (0–5 anos)** gera retorno social de 7%–13% reais ao ano — muito superior a tentar remediar déficits cognitivos e socioemocionais no ensino médio ou na vida adulta!",
+          "quickReplies": ["Qual o teste clássico entre Capital Humano (Becker) vs. Sinalização (Spence)?", "E qual o impacto comprovado de um bom professor (Chetty)?"],
+          "extraAnalogy": "O **'Efeito Pele de Carneiro' (Sheepskin Effect)** — o fato de o 4º ano da faculdade (que dá o diploma) pagar salto salarial muito maior do que o 3º ano — mostra que há sim componente de sinalização! Já **Chetty, Friedman & Rockoff (AER, 2014)** provaram em 2,5 milhões de alunos que substituir um professor no bottom 5% por um mediano eleva a renda futura acumulada daquela única turma em mais de US$ 250 mil!",
+          "mathProof": "Equação de Mincer: ∂ln(w)/∂S = ρ (taxa interna de retorno da educação sob custo direto ≈ 0 e custo de oportunidade = salário perdido). Perfil idade-salário é côncavo (β₁ > 0, β₂ < 0)."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d16_l1_b2",
+          "guruQuestion": "Segundo **Gary Becker (1964)**, qual a diferença crucial entre **Treinamento Geral** (ex: aprender Python ou contabilidade IFRS, útil em qualquer empresa) e **Treinamento Específico** (ex: software proprietário interno da firma) quanto a quem financia o custo?",
+          "conceptTag": "becker_general_vs_specific_training",
+          "options": [
+            {
+              "text": "Em mercados competitivos, o TRABALHADOR arca com o Treinamento Geral (via salário menor durante o aprendizado), pois pode levar a habilidade para rivais; no Específico, firma e trabalhador dividem custos e ganhos!",
+              "isOptimal": true,
+              "guruReaction": "Clássico absoluto de Becker! 🎯 Se uma firma pagasse sozinha por treinamento geral, concorrentes roubariam o funcionário oferecendo salário maior logo depois (a menos que haja fricções/monopsônio — Acemoglu & Pischke 1999)!"
+            },
+            {
+              "text": "A empresa sempre paga 100% do Treinamento Geral porque ele aumenta a produtividade do mercado inteiro",
+              "isOptimal": false,
+              "guruReaction": "Sem poder de monopsônio ou cláusula de retenção, a empresa não captura o retorno do treinamento geral porque o trabalhador pode pedir demissão no dia seguinte!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d16_l1_b3",
+          "guruIntro": "Síntese de Capital Humano e Políticas Educacionais:",
+          "title": "Mincer, Becker (Geral vs. Específico) & Curva de Heckman",
+          "formula": "Mincer: ln(w_i) = β₀ + ρ·S_i + β₁·Exp_i + β₂·Exp_i² + ε_i\nHeckman: ROI(0–5 anos) > ROI(Ensino Fundamental) > ROI(Treinamento Tardio)",
+          "intuitionBridge": "A Curva de Heckman derruba o dilema tradicional entre eficiência e equidade: investir cedo em crianças vulneráveis é simultaneamente a política mais justa E a de maior retorno econômico!",
+          "canonicalReference": "Becker (1964) · Mincer (1974) · Cunha & Heckman (AER, 2007) · Chetty et al. (2014)",
+          "continuePrompt": "Seguir para Salário Mínimo, Monopsônio & IA no Trabalho! 🤖"
+        }
+      ]
+    },
+    {
+      "id": "d16_l2",
+      "departmentId": "d16",
+      "orderInDepartment": 2,
+      "title": "Economia do Trabalho: Monopsônio, Salário Mínimo & IA/Polarização",
+      "subtitle": "Card & Krueger (Nobel 2021), Acemoglu-Autor (Task Framework) & Discriminação",
+      "everydayTheme": "Por que aumentar o salário mínimo em New Jersey não derrubou o emprego no fast-food — e quais tarefas a IA substitui",
+      "canonicalBook": "Card & Krueger (AER, 1994) · Acemoglu & Autor (2011) · Manning (Monopsony in Motion)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "conceptKey": "labor_monopsony_ai_tasks",
+      "guruGreeting": "Na Micro I competitiva, fixar salário mínimo acima do equilíbrio sempre causa desemprego. Por que **David Card & Alan Krueger (1994, Nobel 2021)** encontraram efeito NULO (ou ligeiramente positivo!) no emprego ao comparar fast-foods de New Jersey vs. Pensilvânia?",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d16_l2_b1",
+          "everydayTag": "🍔 O Experimento Natural de Card & Krueger + o Futuro do Trabalho com IA",
+          "guruMessage": "Quando empresas têm algum **Poder de Monopsônio** no mercado de trabalho (porque procurar emprego tem fricções de busca e trabalhadores não trocam de firma instantaneamente), o custo marginal de contratar (CMg_L) fica ACIMA da curva de oferta de trabalho — logo a firma contrata MENOS gente e paga abaixo do produto marginal (w < PMgL)! Nesse caso, um **salário mínimo moderado** corta o poder de monopsônio, eleva salários E pode até AUMENTAR o emprego (embora aumentos excessivos acima de PMgL ainda destruam vagas)!\n\nJá sobre tecnologia e IA, **David Autor, Levy & Murnane (2003)** e **Acemoglu & Autor (2011)** criaram o **Task Framework**: a computação substituiu tarefas **rotineiras** (meio da distribuição salarial — causando **polarização** do emprego) e complementou tarefas abstratas/não-rotineiras; hoje a **IA Generativa** desafia pela primeira vez tarefas cognitivas não-rotineiras de alto salário!",
+          "quickReplies": ["Entendi a diferença entre Competição Perfeita e Monopsônio!", "E qual a diferença entre Discriminação de Becker vs. Arrow/Phelps?"],
+          "extraAnalogy": "Na Economia da Discriminação: **Discriminação por Preferência (Gary Becker)** vem de preconceito ('taste-based') e tende a ser punida pela concorrência (firmas preconceituosas deixam dinheiro na mesa!). Já a **Discriminação Estatística (Arrow / Phelps)** usa o grupo como proxy barata sob informação imperfeita — podendo persistir em equilíbrio competitivo mesmo sem preconceito explícito!",
+          "mathProof": "Monopsônio: max_L P·F(L) − w(L)·L ⇒ P·F'(L) = w(L) + L·w'(L) = w(L)·(1 + 1/ε_Ls). Quanto menor a elasticidade da oferta de trabalho à firma (ε_Ls), maior o markdown salarial!"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d16_l2_b1_proof",
+          "title": "Demonstração: Regra de Markdown Salarial no Monopsônio",
+          "theoremStatement": "Uma firma monopsonista maximiza π(L) = P·F(L) − w(L)·L enfrentando oferta de trabalho crescente w'(L) > 0. Prove que P·F'(L) = w·(1 + 1/ε_Ls).",
+          "canonicalReference": "Alan Manning (Monopsony in Motion) · Borjas · Card & Krueger",
+          "conceptTag": "monopsony_markdown_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Derive o lucro π(L) = P·F(L) − w(L)·L usando a Regra do Produto em w(L)·L:",
+              "options": [
+                {
+                  "label": "P·F'(L) = w(L) + L·w'(L)   (CMg do trabalho > salário médio w(L)!)",
+                  "isCorrect": true,
+                  "explanation": "Exato! Para atrair 1 trabalhador extra, a firma precisa subir o salário w(L) para TODOS os L trabalhadores!"
+                },
+                {
+                  "label": "P·F'(L) = w(L)",
+                  "isCorrect": false,
+                  "explanation": "P·F'(L) = w só vale sob competição perfeita (quando w'(L) = 0, curva de oferta infinitamente elástica)!"
+                }
+              ],
+              "revealedLine": "CPO: P·F'(L) = w(L) + L·w'(L)"
+            },
+            {
+              "prompt": "Passo 2: Coloque w(L) em evidência e use a definição de elasticidade da oferta de trabalho ε_Ls = (dL/dw)·(w/L):",
+              "options": [
+                {
+                  "label": "P·F'(L) = w·[1 + (L/w)·(dw/dL)] = w · (1 + 1/ε_Ls)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! É o espelho exato do Índice de Lerner do monopólio: quanto menos elástica a oferta de trabalho à firma (menor ε_Ls), maior a fatia retida do valor marginal do trabalhador!"
+                },
+                {
+                  "label": "P·F'(L) = w · (1 + ε_Ls)",
+                  "isCorrect": false,
+                  "explanation": "Note que (L/w)·(dw/dL) é o INVERSO da elasticidade ε_Ls, ou seja, 1/ε_Ls!"
+                }
+              ],
+              "revealedLine": "PMgL_receita = w · (1 + 1/ε_Ls)  ⇒  (PMgL − w)/w = 1/ε_Ls ∎"
+            }
+          ],
+          "qedConclusion": "Como w < PMgL no monopsônio, um salário mínimo calibrado entre w e PMgL reduz o custo marginal de contratação da firma — podendo elevar emprego e salários juntos!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d16_l2_b1_num",
+          "guruPrompt": "CÁLCULO NA MÃO (Salário de Monopsônio): Um hospital monopsonista numa cidade pequena tem Produto Marginal do Trabalho (em receita) de PMgL = R$ 50/hora e enfrenta elasticidade da oferta de enfermeiros ε_Ls = 4,0. Pela fórmula PMgL = w·(1 + 1/ε_Ls), qual salário horário w* ele pagará (em R$/h)?",
+          "unit": "R$/h",
+          "minVal": 20,
+          "maxVal": 55,
+          "step": 2,
+          "correctAnswer": 40,
+          "tolerance": 0.5,
+          "hint": "Calcule 1 + 1/4 = 1,25 e divida PMgL (50) por 1,25!",
+          "resolutionSteps": "50 = w* × (1 + 1/4) = 1,25·w* ⇒ w* = 50 / 1,25 = R$ 40/hora (um desconto monopsonista de 20% abaixo da produtividade marginal!).",
+          "successReaction": "Cirúrgico! 🎯 O trabalhador produz R$ 50/h mas recebe R$ 40/h por falta de concorrentes locais — é o espaço onde um piso salarial moderado não corta vagas!",
+          "errorReaction": "Resolva 50 = w × (1 + 0,25) ⇒ w = 50 / 1,25 = R$ 40/h!",
+          "conceptTag": "monopsony_wage_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d16_l2_b2",
+          "guruIntro": "Exame de Qualificação — Economia da Educação & do Trabalho (Becker, Mincer, Heckman, Card-Krueger, Monopsônio & Task Framework)!",
+          "blockId": "qual_d16_01"
+        }
+      ]
+    },
+    {
+      "id": "d16_l3",
+      "departmentId": "d16",
+      "orderInDepartment": 3,
+      "title": "Economia da Saúde I: Kenneth Arrow (1963) & Modelo de Grossman",
+      "subtitle": "Por que Saúde Não é um Mercado Comum, Demanda Induzida & Estoque de Capital Saúde",
+      "everydayTheme": "Por que você não pechincha o preço da cirurgia de apendicite na maca da emergência",
+      "canonicalBook": "Kenneth Arrow (AER, 1963) · Michael Grossman (JPE, 1972) · Bhattacharya, Hyde & Tu",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 115,
+      "conceptKey": "health_arrow_grossman",
+      "guruGreeting": "Em 1963, **Kenneth Arrow (Nobel 1972)** publicou o artigo que fundou toda a **Economia da Saúde** (*Uncertainty and the Welfare Economics of Medical Care*). Vamos entender por que os dois Teoremas do Bem-Estar colapsam no hospital — e como **Michael Grossman (1972)** modelou sua saúde como um ativo de capital!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d16_l3_b1",
+          "everydayTag": "🏥 As 5 Anomalias de Arrow (1963) no Mercado de Saúde",
+          "guruMessage": "Se você vai comprar um celular, compara preços, lê reviews e sabe exatamente o que precisa. Quando vai ao pronto-socorro com dor no peito, **tudo quebra** (Arrow 1963):\n1️⃣ **Incerteza irregular e catastrófica** (gastos médicos são extremamente concentrados: ~5% dos pacientes respondem por ~50% dos custos totais!);\n2️⃣ **Assimetria de informação radical** (o médico é simultaneamente o consultor que diagnostica E o vendedor do tratamento ⇒ risco de **Demanda Induzida pela Oferta / Supplier-Induced Demand** sob pagamento *fee-for-service*!);\n3️⃣ **Externalidades** (vacinas e antibióticos protegem terceiros);\n4️⃣ **Barreiras de entrada e ética** (CRM/licenciamento substitui controle de qualidade do paciente);\n5️⃣ **Risco Moral e Seleção Adversa** em seguros de saúde!",
+          "quickReplies": ["E o que o Modelo de Grossman (1972) acrescenta?", "Como modelos de pagamento (DRG / Capitation) combatem exames desnecessários?"],
+          "extraAnalogy": "No **Modelo de Grossman (1972)**, ninguém demanda 'consultas ou remédios' pelo prazer de ir ao hospital — demandamos **Saúde (H_t)** como um estoque de capital que se deprecia com a idade (`δ_t` crescente!) e gera duplo retorno: (1) **Bem de Consumo** (dias saudáveis dão bem-estar direto) e (2) **Bem de Investimento** (menos dias doentes = mais dias produtivos gerando renda!).",
+          "mathProof": "Equação de movimento de Grossman: H_{t+1} = (1 − δ_t)H_t + I_t(Cuidados Médicos, Tempo, Escolaridade E). Maior educação (E) aumenta a eficiência produtiva da saúde — explicando o forte gradiente educacional na longevidade!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d16_l3_b2",
+          "guruQuestion": "Sob pagamento tradicional **Fee-for-Service** (o hospital ganha por cada exame, diária e procedimento realizado), há forte incentivo para sobreutilização (Demanda Induzida pela Oferta). Como o pagamento prospectivo por **DRG (Diagnosis-Related Groups)** ou **Capitation** altera os incentivos?",
+          "conceptTag": "health_provider_incentives",
+          "options": [
+            {
+              "text": "Transfere parte do risco de custo ao prestador (valor fixo por diagnóstico/paciente), incentivando eficiência — mas exige monitorar qualidade para evitar subtratamento ou seleção de pacientes fáceis (cream-skimming)!",
+              "isOptimal": true,
+              "guruReaction": "Análise cirúrgica de gestor hospitalar e economista de saúde! 🎯 Todo contrato em saúde enfrenta o trade-off de Holmström/Newhouse entre **controle de custos** (pagamento prospectivo fixo) e **risco de qualidade/seleção** (exigindo ajuste de risco e *pay-for-performance*)!"
+            },
+            {
+              "text": "Elimina completamente qualquer assimetria de informação entre médico e paciente",
+              "isOptimal": false,
+              "guruReaction": "A assimetria continua existindo! O pagamento fixo apenas troca o risco de SOBRE-tratamento (*fee-for-service*) pelo risco de SUB-tratamento ou recusa de casos graves — daí os sistemas híbridos ajustados por risco!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d16_l4",
+      "departmentId": "d16",
+      "orderInDepartment": 4,
+      "title": "Exame Depto XVI: Experimento RAND, Espiral da Morte & QALYs (ICER)",
+      "subtitle": "Moral Hazard em Saúde, Seleção Adversa (Einav-Finkelstein) & Avaliação Econômica de Tecnologias",
+      "everydayTheme": "Quanto pagar por um novo medicamento de R$ 200 mil que ganha 2 anos de vida com qualidade?",
+      "canonicalBook": "Newhouse (RAND HIE) · Einav & Finkelstein (JEP, 2011) · Drummond (Economic Evaluation in Health Care)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 135,
+      "isBossExam": true,
+      "conceptKey": "health_rand_qaly_icer",
+      "guruGreeting": "Fechamos Economia da Saúde com os dois pilares da gestão pública e privada (SUS/CONITEC, NICE no Reino Unido e seguradoras): o **Experimento RAND**, a **Espiral da Morte em Planos** e o cálculo real de **QALYs / ICER**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d16_l4_b1",
+          "everydayTag": "🧪 O Experimento RAND & a Espiral da Morte (Death Spiral)",
+          "guruMessage": "No histórico **Experimento de Seguro Saúde da RAND** (anos 1970–80, RCT com ~6.000 pessoas), famílias receberam aleatoriamente planos com 0%, 25%, 50% ou 95% de coparticipação (com teto anual). Descoberta marcante: a elasticidade-preço da demanda por cuidados médicos é **≈ −0,20** (quem tinha plano 100% grátis gastou ~30%–40% mais em consultas e exames — *Moral Hazard* — com efeito médio mínimo na saúde de adultos saudáveis, exceto nos mais pobres e doentes crônicos!).\n\nJá **Cutler & Reber (1998)** documentaram a **Espiral da Morte (Adverse Selection Death Spiral)** na própria Universidade Harvard: quando a universidade parou de subsidiar o plano mais generoso, os jovens saudáveis saíram, o preço explodiu para os doentes que ficaram, expulsando mais saudáveis até o plano generoso FALIR e desaparecer em 3 anos!",
+          "quickReplies": ["E como o SUS/NICE decidem se um remédio novo vale o preço? 💊", "Vamos calcular o ICER em R$/QALY! 🧮"],
+          "mathProof": "QALY (Quality-Adjusted Life Year) = Anos de Vida × Qualidade (0 = morte, 1 = saúde perfeita). ICER = (Custo_Novo − Custo_Atual) / (QALY_Novo − QALY_Atual). Se ICER ≤ limiar de disposição social a pagar λ (ex: 1–3× PIB per capita), a tecnologia é custo-efetiva!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d16_l4_b2",
+          "guruPrompt": "CHECKPOINT CONITEC/NICE (ICER): O tratamento atual custa R$ 20 mil e gera 2,0 QALYs. Uma nova terapia custa R$ 100 mil e gera 4,0 QALYs. Qual é a Razão de Custo-Efetividade Incremental — ICER (em R$ mil por QALY adicional ganho)?",
+          "unit": "mil R$/QALY",
+          "minVal": 10,
+          "maxVal": 80,
+          "step": 5,
+          "correctAnswer": 40,
+          "tolerance": 1,
+          "resolutionSteps": "ΔCusto = 100 − 20 = R$ 80 mil. ΔQALY = 4,0 − 2,0 = 2,0 QALYs. ICER = 80 / 2,0 = R$ 40 mil por QALY adicional!",
+          "successReaction": "Precisão de comitê de avaliação de tecnologias em saúde! 🎯 Com ICER = R$ 40k/QALY, compara-se diretamente com o limiar social λ (ex: R$ 40k–50k no Brasil) para decidir incorporação!",
+          "errorReaction": "Calcule ΔCusto / ΔQALY = (100 − 20) / (4,0 − 2,0) = 80 / 2 = R$ 40 mil por QALY!",
+          "conceptTag": "health_icer_qaly_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d16_l4_b3",
+          "guruIntro": "Exame Final de Economia da Saúde — Kenneth Arrow (1963), Grossman, Experimento RAND, Espiral da Morte & QALY/ICER!",
+          "blockId": "qual_d16_02"
+        }
+      ]
+    }
+  ]
+}

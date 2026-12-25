@@ -1,0 +1,275 @@
+{
+  "id": "d7",
+  "order": 7,
+  "code": "DEPTO VII",
+  "shortName": "Finanças Corp.",
+  "title": "Administração Financeira & Asset Pricing",
+  "subtitle": "Brealey-Myers, Damodaran, Cochrane, Fama-French & Hull",
+  "canonicalBib": "Brealey, Myers & Allen · Damodaran · John Cochrane · Fama & French · John Hull",
+  "description": "Valuation DCF (FCFF/FCFE/WACC), Empirical Asset Pricing & Factor Investing (CAPM, Fama-French 5 Fatores, Momentum, Quality, Factor Zoo), Modigliani-Miller, Debt Overhang, Black-Scholes-Merton, Gregas, Volatility Smile e Opções Reais.",
+  "accentHex": "#0284C7",
+  "secondaryHex": "#0369A1",
+  "lessons": [
+    {
+      "id": "d7_l1",
+      "departmentId": "d7",
+      "orderInDepartment": 1,
+      "title": "Valuation (DCF), VPL vs. TIR, Markowitz & CAPM",
+      "subtitle": "FCFF/WACC, Gordon Growth, Carteira Tangente & Mercados Eficientes",
+      "everydayTheme": "Avaliar uma empresa na bolsa e montar a carteira de máximo Índice de Sharpe",
+      "canonicalBook": "Brealey, Myers & Allen (Cap. 5–8, 13) · Aswath Damodaran",
+      "difficulty": "AVANCADO",
+      "xpReward": 100,
+      "conceptKey": "capm_markowitz",
+      "guruGreeting": "Bem-vindo ao Departamento de **Administração Financeira & Asset Pricing** (Brealey-Myers, Damodaran & Cochrane)! Vamos sentar na cadeira de CFO e gestor quantitativo!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d7_l1_b1_hook",
+          "everydayTag": "💼 O Erro de R$ 100 Milhões no Comitê de Investimentos",
+          "guruMessage": "Um analista júnior traz dois projetos mutuamente exclusivos: o Projeto A exige R$ 1 milhão e tem TIR de 60% (VPL = R$ 400 mil); o Projeto B exige R$ 50 milhões e tem TIR de 25% (VPL = R$ 18 milhões). Muita gente se hipnotiza pela TIR de 60% — mas acionistas não pagam boletos com porcentagens, e sim com R$ de VPL!",
+          "quickReplies": ["VPL sempre vence a TIR em escala! 📐", "Vamos calcular EV por DCF agora!"],
+          "extraAnalogy": "O mesmo vale para consistência em DCF: FCFF (fluxo da firma inteira, antes de dívida) SEMPRE casa com WACC; FCFE (fluxo residual do acionista, após dívida) SEMPRE casa com Ke. Misturar os dois é pecado mortal em Valuation!",
+          "mathProof": "Fronteira Eficiente de Markowitz + Rf ⇒ Linha de Alocação de Capital tangente no Portfólio de Máximo Sharpe (Teorema de Separação de Dois Fundos de Tobin)."
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d7_l1_b1",
+          "guruPrompt": "Valuation DCF: uma companhia gera FCFF₁ = R$ 90 milhões no ano que vem, cresce g = 3% perpetuamente e tem WACC = 12%. Qual o Enterprise Value (em R$ milhões)?",
+          "unit": "R$ mi",
+          "minVal": 400,
+          "maxVal": 1500,
+          "step": 50,
+          "correctAnswer": 1000,
+          "tolerance": 10,
+          "resolutionSteps": "EV = FCFF₁ / (WACC − g) = 90 / (0,12 − 0,03) = 90 / 0,09 = R$ 1.000 milhões.",
+          "successReaction": "Cirúrgico! 💼 Exatamente R$ 1 bilhão — e note que 1 p.p. extra no WACC derruba o valor em 10%!",
+          "errorReaction": "Aplique Gordon: 90 ÷ (0,12 − 0,03) = R$ 1.000 milhões!",
+          "conceptTag": "gordon_ev_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d7_l1_b2",
+          "guruIntro": "Exame de Qualificação — Valuation DCF, VPL vs. TIR, Markowitz, CAPM & Mercados Eficientes!",
+          "blockId": "qual_d7_01"
+        }
+      ]
+    },
+    {
+      "id": "d7_l2_factors",
+      "departmentId": "d7",
+      "orderInDepartment": 2,
+      "title": "Empirical Asset Pricing, Factor Investing & Buffett's Alpha",
+      "subtitle": "Fama-French 5 Fatores, Momentum (Carhart), Quality, BAB & Factor Zoo (Cochrane)",
+      "everydayTheme": "Como decompor o retorno de Warren Buffett e evitar p-hacking em estratégias quant",
+      "canonicalBook": "Fama & French (1993, 2015) · Carhart (1997) · Frazzini, Kabiller & Pedersen (2018) · Cochrane (2011)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 115,
+      "conceptKey": "factor_investing_asset_pricing",
+      "guruGreeting": "Se o CAPM explicasse tudo sozinho, bastaria comprar um ETF de índice! Por que empiricamente ações baratas (Value), menores (Size), vencedoras recentes (Momentum) e lucrativas de baixo beta (Quality/BAB) bateram o CAPM por décadas? Bem-vindo ao **Empirical Asset Pricing** de Chicago/AQR!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d7_l2f_b1",
+          "everydayTag": "🦉 Caso Real: O Segredo de Warren Buffett (Frazzini, Kabiller & Pedersen, 2018)",
+          "guruMessage": "Um estudo famoso da AQR/NYU testou o retorno histórico da Berkshire Hathaway contra modelos multifatoriais modernos. Descoberta chocante: o alfa de Buffett praticamente ZERA quando você controla por 3 coisas: (1) ações baratas (**Value / HML**), (2) empresas seguras, lucrativas e de baixo beta (**Quality / QMJ + Betting Against Beta / BAB**) e (3) alavancagem barata e sem chamada de margem via *float* de seguradoras (~1,6x)!",
+          "quickReplies": ["Uau! Buffett era um investidor de Fatores antes do nome existir!", "E o que é o 'Factor Zoo' de John Cochrane?"],
+          "extraAnalogy": "Os fatores são como 'nutrientes financeiros' (assim como proteína, carboidrato e gordura nos alimentos): muitos fundos ativos caros cobram 2%+20% de taxa para entregar na verdade exposição disfarçada a fatores sistemáticos replicáveis a baixo custo!",
+          "mathProof": "Fama-French 5 Fatores (2015): E[R_i] − Rf = β_m·MKT + β_s·SMB + β_h·HML + β_r·RMW (Profitability) + β_c·CMA (Investment). Carhart adiciona UMD (Momentum 12-1 meses).",
+          "nuanceTrap": "John Cochrane (2011) alertou para o 'Factor Zoo' (centenas de fatores publicados por data mining): Harvey, Liu & Zhu (2016) mostraram que, devido a múltiplos testes, um novo fator exige t-stat > 3,0 (não apenas 1,96)!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d7_l2f_b2",
+          "guruQuestion": "Qual a diferença fundamental entre as duas escolas que explicam por que os fatores Value (HML) e Momentum (UMD) geram prêmio de retorno acima do CAPM?",
+          "conceptTag": "risk_vs_behavioral_factors",
+          "options": [
+            {
+              "text": "Escola Racional (Fama): são proxies de risco macroeconômico/distress; Escola Comportamental (Thaler/Shleifer): erros sistemáticos (extrapolação/sub-reação) + limites à arbitragem",
+              "isOptimal": true,
+              "guruReaction": "Síntese de nível PhD! 🎯 Em Value (HML), empresas baratas costumam ter ativos presos e sofrer mais em recessões (risco); em Momentum (UMD), a explicação comportamental (sub-reação lenta a boas notícias + efeito disposição) é mais forte — mas note que Momentum sofre 'Momentum Crashes' violentos em reversões de mercado!"
+            },
+            {
+              "text": "Ambos provam que os mercados são 100% irracionais e que qualquer gestor ativo bate o índice facilmente",
+              "isOptimal": false,
+              "guruReaction": "Cuidado! Mesmo com anomalias fatoriais, o jogo de soma zero de Sharpe (1991) implica que, após custos, a grande maioria dos fundos ativos ainda perde para benchmarks indexados e multifatoriais baratos!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d7_l2f_b3",
+          "guruIntro": "O modelo multifatorial padrão de indústria e academia:",
+          "title": "Fama-French 5 Fatores, Momentum & Limites à Arbitragem",
+          "formula": "R_i − R_f = α_i + β_m·MKT + β_s·SMB + β_h·HML + β_r·RMW + β_c·CMA + β_u·UMD + ε_i",
+          "intuitionBridge": "Limites à arbitragem (Shleifer & Vishny, 1997): mesmo quando um preço está errado, arbitradores enfrentam risco de resgate dos cotistas, custos de short-selling e risco fundamental — o mercado pode ficar irracional por mais tempo do que um fundo alavancado permanece solvente!",
+          "canonicalReference": "Fama & French (JFE, 2015) · Cochrane (Presidential Address JF, 2011) · Shleifer & Vishny (JF, 1997)",
+          "continuePrompt": "Seguir para Estrutura de Capital & Modigliani-Miller! 🍕"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d7_l2f_b4_alpha",
+          "guruPrompt": "CÁLCULO NA MÃO (Alfa Multifatorial): Um fundo gerou excesso de retorno realizado R_p − R_f = 14,0% a.a. Suas exposições fatoriais são β_MKT = 1,0 (prêmio MKT = 8,0%) e β_HML = 0,8 (prêmio Value HML = 5,0%), com demais betas nulos. Qual foi o ALFA puro gerado acima dos fatores (em % a.a.)?",
+          "unit": "%",
+          "minVal": -4,
+          "maxVal": 8,
+          "step": 0.5,
+          "correctAnswer": 2,
+          "tolerance": 0.1,
+          "hint": "Subtraia o retorno explicado pelos fatores: α = (R_p − R_f) − [β_MKT·MKT + β_HML·HML].",
+          "resolutionSteps": "Retorno dos fatores = 1,0×8% + 0,8×5% = 8% + 4% = 12%. Alfa puro = 14% − 12% = +2,0% a.a.!",
+          "successReaction": "Análise de allocator institucional! 🎯 Do retorno excedente de 14%, 12 p.p. vieram de fatores sistemáticos replicáveis e apenas +2,0% foram alfa genuíno!",
+          "errorReaction": "Faça 14% − (1,0 × 8% + 0,8 × 5%) = 14% − 12% = 2,0%!",
+          "conceptTag": "multifactor_alpha_calc"
+        }
+      ]
+    },
+    {
+      "id": "d7_l2",
+      "departmentId": "d7",
+      "orderInDepartment": 3,
+      "title": "Modigliani-Miller, Estrutura de Capital & Problemas de Agência",
+      "subtitle": "Proposições I & II, Hamada, Trade-Off, Pecking Order, Debt Overhang & Asset Substitution",
+      "everydayTheme": "A Pizza de Modigliani-Miller, escudo fiscal e por que empresas quebradas apostam alto",
+      "canonicalBook": "Brealey, Myers & Allen (Cap. 17–18) · Myers (1977) · Jensen & Meckling (1976)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 115,
+      "conceptKey": "modigliani_miller",
+      "guruGreeting": "Cortar uma pizza em 8 fatias não cria mais pizza (MM sem impostos) — mas com Imposto de Renda, custos de falência e conflitos entre acionistas e credores, a estrutura de capital molda quem vive e quem quebra!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d7_l2_b0",
+          "everydayTag": "🎲 O Cassino da Empresa Quase Falida (Asset Substitution & Debt Overhang)",
+          "guruMessage": "Imagine uma empresa que deve R$ 100M vencendo em 1 ano e hoje tem apenas R$ 70M em caixa. Se ela deixar no CDI, os credores levam os R$ 70M e os acionistas levam ZERO. Se o CEO jogar tudo numa aposta maluca com 20% de chance de virar R$ 200M e 80% de virar ZERO (VPL fortemente NEGATIVO!), o acionista GANHA (espera 20% × R$ 100M = R$ 20M > 0) às custas do credor! Isso é **Asset Substitution (Risk Shifting)** — e o oposto é o **Debt Overhang (Myers 1977)**, quando acionistas recusam projetos de VPL POSITIVO porque o ganho iria quase todo para pagar credores!",
+          "quickReplies": ["É por isso que bancos colocam Covenants nos contratos!", "Quero otimizar o WACC no simulador! 📈"],
+          "mathProof": "MM II com impostos: Ke = Ku + (Ku − Kd)(1 − T)(D/E). Hamada: β_L = β_U·[1 + (1 − T)(D/E)]. Trade-Off: V_L = V_U + VP(Tax Shield) − VP(Custos de Estresse Financeiro)."
+        },
+        {
+          "type": "graph_experiment",
+          "id": "d7_l2_b1",
+          "guruPrompt": "Assuma o cargo de CFO! A empresa começa sem dívida (D/V = 0%). Deslize a Alavancagem (D/V) até o vale da curva WACC (Zona Ótima de Trade-Off) que maximiza o Enterprise Value!",
+          "graphType": "CORPORATE_FINANCE",
+          "initialParams": { "debtRatio": 0.0, "riskFreeRate": 6.0, "assetBeta": 1.0, "taxRate": 34.0 },
+          "target": {
+            "requireOptimalLeverageZone": true,
+            "targetDescription": "Ajuste D/V para a zona ótima que minimiza o WACC e maximiza o Enterprise Value."
+          },
+          "successReaction": "Excelente gestão de capital, CFO! 💼 Você capturou o Tax Shield sem entrar em estresse financeiro!",
+          "retryReaction": "Aproxime o ponto azul do vale (linha verde tracejada) da curva WACC — entre 30% e 55% de D/V!",
+          "conceptTag": "wacc_optimal_leverage"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d7_l2_b2_proof",
+          "title": "Demonstração: Irrelevância do WACC em Modigliani-Miller II (Sem Impostos)",
+          "theoremStatement": "Sem impostos nem falência, partindo de WACC = (E/V)Ke + (D/V)Kd = Ku (constante), derive a Proposição II de MM: Ke = Ku + (Ku − Kd)·(D/E).",
+          "canonicalReference": "Modigliani & Miller (AER, 1958) · Brealey, Myers & Allen (Cap. 17)",
+          "conceptTag": "mm2_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Multiplique ambos os lados de (E/V)·Ke + (D/V)·Kd = Ku por V (= E + D):",
+              "options": [
+                {
+                  "label": "E·Ke + D·Kd = (E + D)·Ku = E·Ku + D·Ku",
+                  "isCorrect": true,
+                  "explanation": "Exato! A soma ponderada dos pagamentos exigidos pelos investidores iguala o retorno total gerado pelos ativos!"
+                },
+                {
+                  "label": "E·Ke + D·Kd = E·Ku",
+                  "isCorrect": false,
+                  "explanation": "V = E + D, logo multiplicar Ku por V produz E·Ku + D·Ku!"
+                }
+              ],
+              "revealedLine": "E·Ke + D·Kd = E·Ku + D·Ku"
+            },
+            {
+              "prompt": "Passo 2: Isole E·Ke de um lado e divida tudo por E:",
+              "options": [
+                {
+                  "label": "E·Ke = E·Ku + D·(Ku − Kd)  ⇒  Ke = Ku + (Ku − Kd)·(D/E)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Trocar equity caro por dívida barata eleva Ke linearmente com D/E na exata medida necessária para manter o WACC rigorosamente igual a Ku!"
+                },
+                {
+                  "label": "Ke = Ku − (Ku − Kd)·(D/E)",
+                  "isCorrect": false,
+                  "explanation": "Ao passar +D·Kd para o lado direito, obtemos +D·Ku − D·Kd = +D·(Ku − Kd)!"
+                }
+              ],
+              "revealedLine": "Ke = Ku + (Ku − Kd)·(D/E)  ⇒  WACC ≡ Ku constante ∎"
+            }
+          ],
+          "qedConclusion": "A Proposição II de MM desmonta a falácia corporativa mais comum do mercado: dívida barata NÃO cria valor sozinha sem impostos — ela apenas transfere risco financeiro para o acionista!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d7_l2_b3_hamada",
+          "guruPrompt": "CÁLCULO NA MÃO (Equação de Hamada): Uma empresa tem Beta desalavancado (dos ativos) β_U = 1,0, alíquota de IR T = 30% e decide operar com razão Dívida/Equity (D/E) = 1,0. Calcule o Beta Alavancado β_L = β_U·[1 + (1 − T)(D/E)]:",
+          "unit": "β_L",
+          "minVal": 0.8,
+          "maxVal": 2.4,
+          "step": 0.1,
+          "correctAnswer": 1.7,
+          "tolerance": 0.05,
+          "hint": "Substitua β_U = 1,0, (1 − T) = 0,70 e D/E = 1,0 em β_L = 1,0 × [1 + 0,70 × 1,0]!",
+          "resolutionSteps": "β_L = 1,0 × [1 + (1 − 0,30) × 1,0] = 1,0 × 1,70 = 1,70!",
+          "successReaction": "Na mosca! 🎯 A alavancagem de 1:1 elevou o risco sistemático do acionista de 1,0 para 1,70!",
+          "errorReaction": "Calcule 1,0 × [1 + 0,70 × 1,0] = 1,70!",
+          "conceptTag": "hamada_beta_calc"
+        }
+      ]
+    },
+    {
+      "id": "d7_l3",
+      "departmentId": "d7",
+      "orderInDepartment": 4,
+      "title": "Exame Depto VII: Black-Scholes, Gregas, Volatility Smile & Opções Reais",
+      "subtitle": "Paridade Put-Call, Delta-Gamma-Vega, Skew de Volatilidade & Dixit-Pindyck",
+      "everydayTheme": "Terreno vago, seguro de cauda contra crash e hedge dinâmico em mesa de tesouraria",
+      "canonicalBook": "John Hull (Options, Futures and Other Derivatives) · Dixit & Pindyck (1994)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 130,
+      "isBossExam": true,
+      "conceptKey": "black_scholes_derivatives",
+      "guruGreeting": "Por que o retorno esperado μ da ação DESAPARECE de Black-Scholes, por que o mercado precifica um **Volatility Skew** (sorriso de volatilidade) após o crash de 1987, e como o valor de ESPERAR transforma decisões de CapEx em Opções Reais?",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d7_l3_b0",
+          "everydayTag": "📉 O Volatility Skew Pós-1987 & as Gregas da Mesa",
+          "guruMessage": "Black-Scholes assume volatilidade σ constante e retornos log-normais. Na vida real, depois do crash de outubro de 1987, o mercado descobriu que ações têm **caudas gordas à esquerda (Crash Risk)**: Puts fora do dinheiro (OTM — seguro contra queda brusca) negociam com volatilidade implícita muito MAIOR do que Calls OTM! Isso forma o **Volatility Skew (Smirk)** em ações — violação prática essencial de Black-Scholes!",
+          "quickReplies": ["E o que cada Grega (Delta, Gamma, Vega, Theta) mede?", "Vamos resolver a Paridade Put-Call! 🧮"],
+          "mathProof": "Delta (Δ = ∂C/∂S): sensibilidade direcional e razão de hedge. Gamma (Γ = ∂²C/∂S²): convexidade (long option = Γ > 0, lucra com grandes movimentos). Vega (ν = ∂C/∂σ > 0): exposição à volatilidade. Theta (Θ = ∂C/∂t < 0): decaimento temporal (o 'aluguel' pago pelo Gamma positivo!)."
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d7_l3_b1",
+          "guruPrompt": "Paridade Put-Call (C − P = S − PV(K)): ação S = R$ 100, PV(K) = R$ 95 e Call C = R$ 12. Qual o preço justo sem arbitragem da Put europeia P (em R$)?",
+          "unit": "R$",
+          "minVal": 0,
+          "maxVal": 20,
+          "step": 1,
+          "correctAnswer": 7,
+          "tolerance": 0.2,
+          "resolutionSteps": "P = C − S + PV(K) = 12 − 100 + 95 = R$ 7.",
+          "successReaction": "Exato! Qualquer outro valor abriria arbitragem livre de risco!",
+          "errorReaction": "Isole P em C − P = S − PV(K): 12 − 100 + 95 = R$ 7!",
+          "conceptTag": "put_call_parity"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d7_l3_b2",
+          "guruIntro": "Exame de Qualificação — Modigliani-Miller, Hamada, Pecking Order, Black-Scholes & Opções Reais!",
+          "blockId": "qual_d7_02"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d7_l3_b3",
+          "guruIntro": "Exame de Fronteira do Depto VII — Factor Investing (Fama-French / Momentum / Factor Zoo), Debt Overhang, Gregas & Volatility Skew!",
+          "blockId": "qual_d7_03"
+        }
+      ]
+    }
+  ]
+}

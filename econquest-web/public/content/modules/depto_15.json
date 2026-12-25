@@ -1,0 +1,204 @@
+{
+  "id": "d15",
+  "order": 15,
+  "code": "DEPTO XV",
+  "shortName": "Urbana & Reg.",
+  "title": "Economia Regional, Urbana & Geografia Econômica",
+  "subtitle": "Alonso-Muth-Mills, Rosen-Roback, Krugman (Nobel 2008), Glaeser & Tiebout",
+  "canonicalBib": "Brueckner · Fujita, Krugman & Venables · Edward Glaeser · Tiebout (1956) · Roback (1982)",
+  "description": "Por que cidades gigantes existem e o metro quadrado no centro é caríssimo: Modelo Monocêntrico (Bid-Rent), Equilíbrio Espacial (Rosen-Roback), Nova Geografia Econômica (Core-Periphery de Krugman), Aglomeração (Marshall vs. Jacobs), Tiebout Sorting e Pedágio Urbano.",
+  "accentHex": "#0891B2",
+  "secondaryHex": "#155E75",
+  "lessons": [
+    {
+      "id": "d15_l1",
+      "departmentId": "d15",
+      "orderInDepartment": 1,
+      "title": "Modelo Monocêntrico (Alonso-Muth-Mills), Bid-Rent & Rosen-Roback",
+      "subtitle": "Aluguel vs. Deslocamento, Condição de Muth, Zoneamento (NIMBY) & Amenidades Urbanas",
+      "everydayTheme": "Por que um estúdio de 30m² perto da Faria Lima/Manhattan custa mais que uma casa no subúrbio",
+      "canonicalBook": "Jan Brueckner (Lectures on Urban Economics) · Alonso (1964) · Muth (1969) · Roback (JPE, 1982)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 115,
+      "conceptKey": "urban_alonso_muth_mills",
+      "guruGreeting": "Bem-vindo ao **Depto XV — Economia Urbana & Regional**! Já reparou que o preço do aluguel cai conforme você se afasta do centro comercial (CBD), enquanto o tamanho médio dos apartamentos AUMENTA? Vamos derivar a equação exata de **Alonso-Muth-Mills**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d15_l1_b1",
+          "everydayTag": "🚇 O Trade-Off Aluguel vs. Trânsito (Condição de Muth)",
+          "guruMessage": "Se todo trabalhador é livre para escolher onde morar na cidade, em equilíbrio espacial ninguém pode ganhar utilidade mudando de bairro! Portanto, morar 1 km mais longe do centro (gastando +R$ t de transporte/tempo por mês) precisa ser EXATAMENTE compensado por uma queda no aluguel total da moradia: **∂p(x)/∂x = −t / q(x)**!\n\nOlha as duas consequências imediatas: (1) o preço por m² (`p(x)`) cai exponencialmente do centro para a periferia (**Curva de Bid-Rent**); (2) como a terra é caríssima no centro, construtoras substituem terra por capital (concreto e aço), construindo **arranha-céus** no centro e casas horizontais na periferia!",
+          "quickReplies": ["E o que acontece quando leis proíbem construir prédios altos (NIMBY)?", "Como funciona o Equilíbrio Espacial entre CIDADES (Rosen-Roback)?"],
+          "extraAnalogy": "No **Modelo de Rosen-Roback** entre cidades (ex: São Francisco vs. cidades do interior), se uma cidade tem clima maravilhoso (amenidade alta) e salários produtivos altos, pessoas migram para lá até que o **aluguel dispare** e/ou o **salário real se ajuste** — se o zoneamento (NIMBY) trava a oferta de moradia (elasticidade de oferta baixa — Glaeser, Gyourko & Saks), o crescimento de produtividade vira 100% inflação de aluguéis em vez de novos empregos (Hsieh & Moretti 2019)!",
+          "mathProof": "Condição de Muth (Alonso-Muth-Mills): p'(x) = −t / q(x) < 0, onde t é o custo marginal de deslocamento (passagem + valor do tempo) e q(x) é a área em m². Como q(x) sobe com x, p(x) é decrescente e CONVEXA!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d15_l1_b2",
+          "guruPrompt": "CHECKPOINT BID-RENT: Um apartamento tem área fixa q = 50 m². Cada quilômetro extra de distância do centro custa t = R$ 150/mês em transporte + tempo. Pela Condição de Muth (|Δp| = t / q), quanto o aluguel por m² deve cair (em R$/m²) ao afastar 1 km do centro?",
+          "unit": "R$/m²",
+          "minVal": 0,
+          "maxVal": 10,
+          "step": 0.5,
+          "correctAnswer": 3,
+          "tolerance": 0.1,
+          "resolutionSteps": "|Δp/Δx| = t / q = 150 / 50 = R$ 3,00 por m² a cada km afastado (ou seja, R$ 150/mês no aluguel total do imóvel de 50m²).",
+          "successReaction": "Exato! 🎯 Um imóvel 10 km mais distante custa R$ 30/m² a menos — compensando exatamente os R$ 1.500/mês de deslocamento!",
+          "errorReaction": "Divida o custo de deslocamento mensal por km (R$ 150) pela área do imóvel (50 m²) = R$ 3,00/m²!",
+          "conceptTag": "muth_bid_rent_calc"
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d15_l1_b3",
+          "guruIntro": "Síntese do Equilíbrio Intraurbano e Interurbano:",
+          "title": "Alonso-Muth-Mills & Equilíbrio Espacial de Rosen-Roback",
+          "formula": "Condição de Muth: ∂p(x)/∂x = −t / q(x) < 0\nRosen-Roback (entre cidades): V(w_j, r_j, A_j) = V̄  (utilidade equalizada por migração)",
+          "intuitionBridge": "O trabalho famoso de **Hsieh & Moretti (AEJ:Macro, 2019)** estimou que restrições de zoneamento habitacional em cidades hiperprodutivas (NY, SF, San Jose) reduziram o crescimento agregado do PIB dos EUA em ~36% entre 1964 e 2009 por impedir trabalhadores de migrar para onde são mais produtivos!",
+          "canonicalReference": "Alonso (1964) · Muth (1969) · Roback (1982) · Hsieh & Moretti (2019)",
+          "continuePrompt": "Seguir para Krugman (Nova Geografia Econômica) & Aglomeração! 🌆"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d15_l1_b4_muth_proof",
+          "title": "Demonstração: Condição de Muth no Modelo Monocêntrico (∂p/∂x = −t/q)",
+          "theoremStatement": "Numa cidade monocêntrica onde todos atingem a mesma utilidade V(p(x), w − t·x) = V̄ em qualquer distância x do centro, derive o gradiente de aluguel ∂p(x)/∂x.",
+          "canonicalReference": "Richard Muth (1969) · Jan Brueckner (Cap. 2)",
+          "conceptTag": "muth_condition_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Diferencie totalmente a condição de equilíbrio espacial V(p(x), w − t·x) = V̄ em relação à distância x:",
+              "options": [
+                {
+                  "label": "(∂V/∂p)·(∂p/∂x) + (∂V/∂m)·(−t) = 0   (onde m = w − t·x é a renda líquida de transporte)",
+                  "isCorrect": true,
+                  "explanation": "Exato! A queda de renda líquida (−t) precisa ser compensada pela variação do preço da moradia ∂p/∂x!"
+                },
+                {
+                  "label": "(∂V/∂p)·(∂p/∂x) + t = 0",
+                  "isCorrect": false,
+                  "explanation": "Faltou multiplicar (−t) pela utilidade marginal da renda ∂V/∂m!"
+                }
+              ],
+              "revealedLine": "(∂V/∂p)·(∂p/∂x) − t·(∂V/∂m) = 0"
+            },
+            {
+              "prompt": "Passo 2: Isole ∂p/∂x e aplique a Identidade de Roy [−(∂V/∂p)/(∂V/∂m) = q(x)]:",
+              "options": [
+                {
+                  "label": "∂p/∂x = t / [(∂V/∂p)/(∂V/∂m)] = −t / q(x) < 0",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! A Identidade de Roy da Microeconomia Avançada (MWG Cap. 3) entrega diretamente a inclinação negativa e convexa dos aluguéis urbanos!"
+                },
+                {
+                  "label": "∂p/∂x = +t · q(x)",
+                  "isCorrect": false,
+                  "explanation": "Pela Identidade de Roy, (∂V/∂p)/(∂V/∂m) = −q(x) fica no DENOMINADOR!"
+                }
+              ],
+              "revealedLine": "Por Roy [−(∂V/∂p)/(∂V/∂m) = q(x)]: ∂p(x)/∂x = −t / q(x) ∎"
+            }
+          ],
+          "qedConclusion": "Veja a unidade da Ciência Econômica: a mesma Identidade de Roy do Depto III gera a equação fundamental do mercado imobiliário urbano!"
+        }
+      ]
+    },
+    {
+      "id": "d15_l2",
+      "departmentId": "d15",
+      "orderInDepartment": 2,
+      "title": "Nova Geografia Econômica (Krugman) & Economias de Aglomeração",
+      "subtitle": "Core-Periphery (Nobel 2008), Forças Centrípetas vs. Centrífugas, Marshall vs. Jacobs & Zipf",
+      "everydayTheme": "Por que startups se amontoam no Vale do Silício mesmo podendo trabalhar remoto de qualquer lugar",
+      "canonicalBook": "Paul Krugman (JPE, 1991) · Fujita, Krugman & Venables · Edward Glaeser (2011)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "conceptKey": "new_economic_geography_krugman",
+      "guruGreeting": "Se o aluguel no Vale do Silício ou na Faria Lima é 5x mais caro, por que empresas e talentos continuam pagando esse preço para ficar espremidos lado a lado? Vamos desvendar a **Nova Geografia Econômica (Krugman, Nobel 2008)** e as **3 forças de aglomeração de Marshall**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d15_l2_b1",
+          "everydayTag": "🧲 Por que a Atividade Econômica Forma 'Clusters' Gigantes?",
+          "guruMessage": "Em 1890, Alfred Marshall identificou 3 forças de **Aglomeração** (resumidas por Duranton & Puga como **Sharing, Matching & Learning**): (1) compartilhar fornecedores especializados, (2) mercado de trabalho denso (*labor pooling* — se um emprego falha, há 50 concorrentes na mesma avenida!) e (3) **transbordamentos de conhecimento face a face** (*knowledge spillovers*).\n\nEm 1991, **Paul Krugman** formalizou isso no modelo **Centro-Periferia (Core-Periphery)** com concorrência monopolística (Dixit-Stiglitz) e custos de transporte tipo *iceberg*: quando os custos de transporte caem abaixo de um limiar crítico, as **forças centrípetas** (efeito mercado doméstico + retornos crescentes) vencem as **forças centrífugas** (aluguéis/congestão/demanda imóvel rural) — concentrando a indústria espontaneamente num polo dinâmico!",
+          "quickReplies": ["Qual a diferença entre externalidades MAR (Marshall) e Jacobs?", "E o que é a Lei de Zipf das cidades? 📐"],
+          "extraAnalogy": "**Externalidades MAR (especialização)** defendem que clusters de UM setor (ex: semicondutores em Taiwan, vinhos em Bordeaux) aceleram ganhos dentro da indústria; **Externalidades de Jacobs (diversidade)** defendem que cidades diversas (NY, Londres, São Paulo) geram inovação radical cruzando ideias entre setores diferentes!",
+          "nuanceTrap": "A **Lei de Zipf** é uma das regularidades empíricas mais espantosas da economia: em quase todos os países, a 2ª maior cidade tem ~1/2 da população da 1ª, a 3ª tem ~1/3, a k-ésima tem ~1/k (lei de potência com expoente ≈ 1)!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d15_l2_b2",
+          "guruQuestion": "No modelo **Core-Periphery** de Paul Krugman (1991), quando os custos de transporte entre duas regiões inicialmente idênticas caem de muito altos para intermediários/baixos, o que ocorre com a localização da indústria?",
+          "conceptTag": "krugman_core_periphery_bifurcation",
+          "options": [
+            {
+              "text": "Quebra espontânea de simetria (bifurcação): retornos crescentes + efeito mercado doméstico puxam toda a indústria para UMA região (Centro), deixando a outra agrícola (Periferia)!",
+              "isOptimal": true,
+              "guruReaction": "Clássico do Nobel de 2008! 🎯 Com custos de transporte proibitivos, cada região produz para si (dispersão). Quando os fretes caem, compensa concentrar a produção numa fábrica grande perto do maior mercado consumidor — criando um ciclo cumulativo de migração de firmas e trabalhadores!"
+            },
+            {
+              "text": "A indústria sempre se espalha igualmente 50/50 entre as duas regiões porque o transporte ficou barato",
+              "isOptimal": false,
+              "guruReaction": "Apenas sob retornos CONSTANTES de escala (neoclássico tradicional)! Com retornos CRESCENTES (custo fixo por fábrica), frete barato permite atender o país inteiro a partir de um único grande cluster!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d15_l2_b3",
+          "guruIntro": "Síntese de Krugman, Duranton-Puga e Glaeser:",
+          "title": "Core-Periphery, Sharing-Matching-Learning & Lei de Zipf",
+          "formula": "Custo Iceberg (Samuelson/Krugman): enviar τ > 1 unid. para chegar 1 unid.\nLei de Zipf: População(rank k) ≈ População(1) / k",
+          "intuitionBridge": "Por isso a infraestrutura de transporte (rodovias/ferrovias) nem sempre 'descentraliza' a economia: ao reduzir o frete, ela pode reforçar ainda mais o polo industrial mais produtivo (efeito sombra de aglomeração) se a periferia não tiver vantagens locais complementares!",
+          "canonicalReference": "Krugman (JPE, 1991) · Duranton & Puga (2004) · Glaeser (Triumph of the City, 2011)",
+          "continuePrompt": "Seguir para Tiebout ('Votar com os Pés') & Pedágio Urbano! 🚗"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d15_l2_b4_zipf",
+          "guruPrompt": "CÁLCULO NA MÃO (Lei de Zipf das Cidades): Num país onde a metrópole #1 (rank 1) possui 12 milhões de habitantes, pela Lei de Zipf pura [Pop(k) = Pop(1) / k], qual é a população esperada da 4ª maior cidade do país (em milhões)?",
+          "unit": "mi hab.",
+          "minVal": 1.0,
+          "maxVal": 8.0,
+          "step": 0.5,
+          "correctAnswer": 3.0,
+          "tolerance": 0.1,
+          "hint": "Divida a população da 1ª cidade (12 milhões) pelo ranking k = 4!",
+          "resolutionSteps": "Pop(4) = 12 / 4 = 3,0 milhões de habitantes (lei de potência com expoente ζ = 1, explicada por choques estocásticos proporcionais — Lei de Gibrat / Gabaix 1999!).",
+          "successReaction": "Exato! 🎯 12 mi → 6 mi (#2) → 4 mi (#3) → 3 mi (#4) — regularidade empírica impressionante de Gabaix (QJE, 1999)!",
+          "errorReaction": "Pela Lei de Zipf, divida 12 milhões pelo ranking 4 = 3,0 milhões!",
+          "conceptTag": "zipf_law_cities_calc"
+        }
+      ]
+    },
+    {
+      "id": "d15_l3",
+      "departmentId": "d15",
+      "orderInDepartment": 3,
+      "title": "Exame Depto XV: Tiebout Sorting, Federalismo Fiscal & Pedágio Urbano",
+      "subtitle": "Votar com os Pés (1956), Bens Públicos Locais & Congestionamento de Vickrey",
+      "everydayTheme": "Escolher bairro pela escola pública e por que alargar avenidas não acaba com o trânsito",
+      "canonicalBook": "Charles Tiebout (JPE, 1956) · William Vickrey (1969) · Duranton & Turner (AER, 2011)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 125,
+      "isBossExam": true,
+      "conceptKey": "tiebout_congestion_urban",
+      "guruGreeting": "Fechamos Economia Urbana & Regional com dois resultados brilhantes: como **Charles Tiebout (1956)** resolveu o problema de revelação de preferências para bens públicos locais e por que **alargar rodovias NÃO acaba com o engarrafamento**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d15_l3_b1",
+          "everydayTag": "🚗 A Lei Fundamental do Congestionamento (Duranton & Turner, 2011)",
+          "guruMessage": "Paul Samuelson provou que em bens públicos nacionais as pessoas mentem sua disposição a pagar (*free-riding*). **Charles Tiebout (1956)** respondeu: para bens públicos LOCAIS (escolas, parques, segurança), existem dezenas de municípios oferecendo pacotes distintos de imposto + serviços — as famílias **'votam com os pés'** migrando para o município que casa com sua preferência (gerando eficiência alocativa, embora ao custo de segregação por renda!).\n\nE no trânsito urbano? **Duranton & Turner (AER, 2011)** provaram empiricamente a **Lei Fundamental do Congestionamento**: aumentar em +10% a extensão de faixas de rodovias gera **+10% de quilômetros rodados** (demanda reprimida induzida!), devolvendo o trânsito ao mesmo engarrafamento! A única solução economicamente eficiente é o **Pedágio Urbano Dinâmico** (Pigou / Vickrey — Londres, Estocolmo, Singapura, NY), que cobra a externalidade marginal de tempo que cada carro impõe aos demais!",
+          "quickReplies": ["Por isso construir mais faixas sem precificar a via não resolve!", "Encarar o Exame Final de Economia Urbana & Regional! 🎓"],
+          "nuanceTrap": "No equilíbrio de Tiebout, o valor dos melhores serviços públicos locais e impostos menores acaba **capitalizado no preço dos imóveis** (Oates 1969): casas no distrito escolar melhor custam muito mais caro!"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d15_l3_b2",
+          "guruIntro": "Exame Final do Depto XV — Alonso-Muth-Mills, Rosen-Roback, Krugman (Core-Periphery), Tiebout & Pedágio Urbano!",
+          "blockId": "qual_d15_01"
+        }
+      ]
+    }
+  ]
+}

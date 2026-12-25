@@ -1,0 +1,361 @@
+{
+  "id": "d9",
+  "order": 9,
+  "code": "DEPTO IX",
+  "shortName": "Contab. & FP&A",
+  "title": "Contabilidade Gerencial, DFC & FP&A",
+  "subtitle": "BP, DRE, DFC (Método Indireto), Indicadores, Capital de Giro & EBITDA Bridge",
+  "canonicalBib": "Iudícibus · Stickney & Weil · Assaf Neto · Padoveze · IFRS/CPC",
+  "description": "Os 20% que geram 80% da leitura de empresas: conexão matemática entre BP, DRE e DFC, DuPont e ROIC, Valor do Dinheiro no Tempo, Ciclo Financeiro/NCG/Efeito Tesoura, Ponto de Equilíbrio e Ponte de EBITDA (Budget vs. Actual).",
+  "accentHex": "#0EA5E9",
+  "secondaryHex": "#0369A1",
+  "lessons": [
+    {
+      "id": "d9_l1",
+      "departmentId": "d9",
+      "orderInDepartment": 1,
+      "title": "As 3 Demonstrações Integradas: BP, DRE & DFC",
+      "subtitle": "Sessão 01 · Regime de Competência vs. Caixa & Método Indireto (IFRS/CPC)",
+      "everydayTheme": "Por que uma empresa lucrativa na DRE pode quebrar sem dinheiro no banco",
+      "canonicalBook": "Stickney & Weil · Iudícibus · CPC 03 (IAS 7)",
+      "difficulty": "INTERMEDIARIO",
+      "xpReward": 95,
+      "conceptKey": "three_statements_dfc",
+      "guruGreeting": "Bem-vindo à **Sessão 01** da trilha prática de Finanças & Contabilidade! Hoje você vai dominar o motor que conecta **Balanço Patrimonial (BP)**, **DRE** e **DFC (Método Indireto)** fechando centavo a centavo.",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d9_l1_b1",
+          "everydayTag": "📊 Mês 1 — O Caso Integrado da NovaTech",
+          "guruMessage": "Imagina abrir a **NovaTech** no Mês 1 com R$ 1.000 de capital dos sócios (Caixa = 1.000 | PL = 1.000).\n\n1) Compra uma máquina à vista por R$ 400 (CapEx — vida útil 40 meses ⇒ Depreciação = R$ 10/mês).\n2) Compra R$ 300 de estoque a prazo (Fornecedores = 300).\n3) Vende metade do estoque (CMV = R$ 150) por R$ 400 — metade à vista (R$ 200) e metade a prazo (Contas a Receber = R$ 200).\n4) Paga R$ 80 de SG&A à vista e apura IR/CSLL de R$ 40 (a pagar no mês seguinte).\n\nVeja a **DRE do Mês 1** (Competência):\nReceita 400 − CMV 150 = Lucro Bruto 250 − SG&A 80 − Depr. 10 = **EBIT 160** − IR 40 = **Lucro Líquido R$ 120**!",
+          "quickReplies": ["O lucro foi R$ 120... mas quanto sobrou no CAIXA?! 🤔", "Mostra o fechamento da DFC e do BP!"],
+          "extraAnalogy": "DRE é o filme do esforço econômico (Regime de Competência); DFC é o extrato bancário dividido em Operação (FCO), Investimento (FCI) e Financiamento (FCF); BP é a foto acumulada onde Ativo = Passivo + PL!",
+          "mathProof": "FCO (Indireto) = Lucro Líquido + Depreciação (não-caixa) − ΔContas a Receber − ΔEstoques + ΔFornecedores + ΔImpostos/Provisões a Pagar.",
+          "nuanceTrap": "Pelo padrão IFRS/CPC 03, amortização do PRINCIPAL da dívida é sempre FCF (Financiamento), mas juros pagos podem ser classificados em FCO ou FCF (em FP&A rigoroso, separamos juros do principal para não distorcer a geração operacional!)."
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d9_l1_b2",
+          "guruIntro": "Agora feche comigo a **DFC (Método Indireto)** e o **Balanço Patrimonial** do Mês 1 — observe que tudo bate exato:",
+          "title": "Fechamento Matemático: DRE → DFC → Balanço (Mês 1)",
+          "formula": "DFC Mês 1:\n  Lucro Líquido: +120\n  (+) Depreciação (não-caixa): +10\n  (−) ΔContas a Receber (+200): −200\n  (−) ΔEstoques (+150): −150\n  (+) ΔFornecedores (+300): +300\n  (+) ΔIR a Pagar (+40): +40\n  = FCO (Operacional): +120\n  FCI (CapEx máquina): −400 | FCF (Aporte): +1.000\n  Saldo Final de Caixa = 0 + 120 − 400 + 1.000 = R$ 720!\n\nBP Mês 1 (Ativo = Passivo + PL):\n  Ativo: Caixa 720 + Receber 200 + Estoque 150 + Imob. Líq. 390 = 1.460\n  Passivo + PL: Fornec. 300 + IR a Pagar 40 + PL (1.000 + 120) = 1.460 ✓",
+          "intuitionBridge": "Regra de ouro do Método Indireto: AUMENTO de Ativo Operacional (Recebíveis ou Estoque) CONSOME caixa (−); AUMENTO de Passivo Operacional (Fornecedores, Impostos a Pagar, Receita Diferida) GERA caixa (+)!",
+          "canonicalReference": "IFRS / CPC 03 (IAS 7) · Stickney & Weil · Iudícibus",
+          "continuePrompt": "Pronto pro Checkpoint do Mês 2! 🧮"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d9_l1_b3",
+          "guruPrompt": "CHECKPOINT MÊS 2 (Active Recall!): No Mês 2, a NovaTech apura Lucro Líquido de R$ 150, Depreciação de R$ 10 (não-caixa), Contas a Receber sobe +R$ 80, Estoques caem −R$ 30 e Fornecedores caem −R$ 50 (pagou fornecedores antigos). Qual foi o Fluxo de Caixa Operacional (FCO) do Mês 2 (em R$)?",
+          "unit": "R$",
+          "minVal": -50,
+          "maxVal": 250,
+          "step": 10,
+          "correctAnswer": 60,
+          "tolerance": 1,
+          "resolutionSteps": "FCO = +150 (LL) + 10 (Depr.) − 80 (↑Receber) + 30 (↓Estoque) − 50 (↓Fornecedores) = R$ 60.",
+          "successReaction": "Fechou na ponta do lápis! 🎯 Mesmo lucrando R$ 150, o caixa operacional foi apenas R$ 60 porque a empresa financiou clientes (+80) e quitou fornecedores (−50)!",
+          "errorReaction": "Atenção aos sinais do Método Indireto: +150 (LL) +10 (Depr.) −80 (↑Ativo consome caixa) +30 (↓Estoque libera caixa) −50 (↓Passivo consome caixa) = R$ 60!",
+          "conceptTag": "three_statements_dfc"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d9_l1_b3_ifrs16",
+          "guruQuestion": "ALERTA DE CFO (IFRS 16 / CPC 06 R2 — Arrendamentos): Uma rede varejista aluga 500 lojas. Com a norma IFRS 16, o aluguel deixa de ser despesa operacional (SG&A) e passa a ser contabilizado como Ativo de Direito de Uso + Passivo de Arrendamento no Balanço (gerando Depreciação + Despesa Financeira na DRE). Qual o impacto CONTÁBIL imediato dessa mudança no EBITDA e na Dívida Líquida?",
+          "conceptTag": "ifrs16_leasing_impact",
+          "options": [
+            {
+              "text": "O EBITDA sobe artificialmente (aluguel saiu de SG&A e virou Depreciação + Juros) e a Dívida Líquida também sobe (Passivo de Arrendamento)!",
+              "isOptimal": true,
+              "guruReaction": "Leitura de diretor financeiro sênior! 🎯 O fluxo de caixa total da empresa NÃO mudou um centavo — mas o EBITDA inflamado e a Dívida Líquida maior distorcem EV/EBITDA e Dívida Líq./EBITDA se o analista não padronizar 'Ex-IFRS 16' ou incluir o passivo de leasing no EV!"
+            },
+            {
+              "text": "Reduz o EBITDA e reduz a Dívida Líquida, melhorando o balanço",
+              "isOptimal": false,
+              "guruReaction": "Inverso! Como a despesa de aluguel sai de cima da linha do EBITDA e vai para baixo (Depreciação + Juros), o EBITDA SOBE — e reconhecer os aluguéis futuros no passivo AUMENTA a dívida contábil!"
+            }
+          ],
+          "nuanceTrap": "Ao comparar companhias aéreas ou varejistas (uma dona dos imóveis/aviões e outra locatária), use sempre EV/EBITDAR (antes de aluguel) ou padronize ambas sob IFRS 16!"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d9_l1_b4",
+          "guruIntro": "Exame de Qualificação — Conexão das 3 Demonstrações, Provisões, Receita Diferida & DFC!",
+          "blockId": "qual_d9_01"
+        }
+      ]
+    },
+    {
+      "id": "d9_l2",
+      "departmentId": "d9",
+      "orderInDepartment": 2,
+      "title": "Indicadores: Liquidez, DuPont (ROE) & ROIC",
+      "subtitle": "Sessão 02 · Alavancagem, Margens, Giro do Ativo & Retorno sobre Capital Investido",
+      "everydayTheme": "Por que duas empresas com o mesmo ROE de 20% podem ter riscos completamente opostos",
+      "canonicalBook": "Assaf Neto · Stickney & Weil · Koller/McKinsey",
+      "difficulty": "INTERMEDIARIO",
+      "xpReward": 90,
+      "conceptKey": "dupont_roic_ratios",
+      "guruGreeting": "Na **Sessão 02**, vamos fazer o raio-X de qualquer balanço em 5 minutos! Como saber se um ROE de 25% vem de um negócio brilhante ou de alavancagem perigosa?",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d9_l2_b1",
+          "everydayTag": "🔍 A Decomposição DuPont",
+          "guruMessage": "A empresa A tem Margem Líquida de 10%, Giro de 2,0x e zero dívida (ROE = 20%). A empresa B tem Margem de apenas 2%, Giro de 1,0x, mas Alavancagem Ativo/PL de 10x (ROE também = 20%!).\n\nOlhar só o ROE empata as duas — mas a **Decomposição DuPont** e o **ROIC** (que olha o retorno operacional puro sobre TODO o capital investido, independente da dívida!) desmascaram na hora qual negócio realmente cria valor!",
+          "quickReplies": ["Mostra a fórmula do DuPont e do ROIC! 📐", "Qual a diferença prática entre ROE e ROIC?"],
+          "mathProof": "DuPont: ROE = (LL/Rec) × (Rec/Ativo) × (Ativo/PL). ROIC = NOPAT / Capital Investido, onde NOPAT = EBIT·(1−T) e Capital Investido = PL + Dívida Líquida (ou NCG + Imobilizado/Intangível).",
+          "nuanceTrap": "Usar Dívida Bruta sem descontar o Caixa (em vez de Dívida Líquida) superestima o Capital Investido e subestima artificialmente o ROIC!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d9_l2_b2",
+          "guruQuestion": "Uma empresa apresenta Liquidez Corrente (AC/PC) de 1,8x, mas Liquidez Seca ((AC − Estoques)/PC) de apenas 0,45x, com Dívida Líquida / EBITDA de 4,8x. Qual o diagnóstico gerencial imediato?",
+          "conceptTag": "liquidity_leverage_diag",
+          "options": [
+            {
+              "text": "Risco alto de liquidez: depende de desovar estoques encalhados para pagar dívidas de curto prazo sob alavancagem elevada",
+              "isOptimal": true,
+              "guruReaction": "Leitura de CFO! 🎯 A distância enorme entre Liquidez Corrente (1,8x) e Seca (0,45x) denuncia capital preso em estoque — e 4,8x Dívida Líq./EBITDA deixa margem mínima para choques!"
+            },
+            {
+              "text": "Situação confortável, pois Liquidez Corrente > 1,5x garante folga de caixa",
+              "isOptimal": false,
+              "guruReaction": "Armadilha clássica! Estoque não paga boleto amanhã sem desconto agressivo — por isso a Liquidez Seca de 0,45x acende o alerta vermelho!"
+            }
+          ]
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d9_l2_b3",
+          "guruPrompt": "CHECKPOINT ROIC: Uma indústria gera EBIT = R$ 300 mi, paga alíquota efetiva de IR/CSLL = 30%, possui Patrimônio Líquido = R$ 600 mi, Dívida Bruta = R$ 600 mi e Caixa = R$ 200 mi. Qual é o ROIC (em %)?",
+          "unit": "%",
+          "minVal": 5,
+          "maxVal": 35,
+          "step": 1,
+          "correctAnswer": 21,
+          "tolerance": 0.5,
+          "resolutionSteps": "NOPAT = 300 × (1 − 0,30) = R$ 210 mi. Capital Investido = PL (600) + Dívida Líquida (600 − 200 = 400) = R$ 1.000 mi. ROIC = 210 / 1.000 = 21%.",
+          "successReaction": "Na mosca! 🎯 NOPAT = 210 e Capital Investido = 1.000 ⇒ ROIC = 21% a.a.!",
+          "errorReaction": "Calcule NOPAT = 300×0,70 = 210 e Capital Investido = 600 + (600−200) = 1.000 ⇒ 210/1.000 = 21%!",
+          "conceptTag": "roic_calc"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d9_l2_b4_dupont",
+          "guruPrompt": "CÁLCULO NA MÃO (Identidade DuPont): Uma varejista reporta Margem Líquida = 6,0%, Giro do Ativo (Receita/Ativo) = 1,5x e Multiplicador de Alavancagem (Ativo/PL) = 2,0x. Qual é o seu ROE (em %)?",
+          "unit": "%",
+          "minVal": 4,
+          "maxVal": 32,
+          "step": 1,
+          "correctAnswer": 18,
+          "tolerance": 0.5,
+          "hint": "Multiplique os 3 motores de DuPont: ROE = Margem Líquida × Giro do Ativo × (Ativo/PL)!",
+          "resolutionSteps": "ROE = 6,0% × 1,5 × 2,0 = 18,0%!",
+          "successReaction": "Na ponta do lápis! 🎯 Se o CFO aumentar o giro do estoque para 2,0x mantendo a mesma alavancagem, o ROE salta para 24% sem adicionar 1 real de dívida!",
+          "errorReaction": "Multiplique 6% × 1,5 × 2,0 = 18%!",
+          "conceptTag": "dupont_roe_calc"
+        }
+      ]
+    },
+    {
+      "id": "d9_l3",
+      "departmentId": "d9",
+      "orderInDepartment": 3,
+      "title": "Valor do Dinheiro no Tempo: Taxas Equivalentes & Séries",
+      "subtitle": "Sessão 03 · Juros Compostos, Taxa Nominal vs. Efetiva & Anuidades (PMT)",
+      "everydayTheme": "Por que 2% ao mês NÃO é 24% ao ano (e como bancos precificam parcelas)",
+      "canonicalBook": "Assaf Neto (Matemática Financeira) · Ross-Westerfield-Jaffe",
+      "difficulty": "BASICO",
+      "xpReward": 80,
+      "conceptKey": "time_value_equivalent_rates",
+      "guruGreeting": "Na **Sessão 03**, vamos afiar a matemática financeira que sustenta todo contrato de crédito, leasing e fluxo de caixa descontado!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d9_l3_b1",
+          "everydayTag": "💳 A Pegadinha da Taxa Mensal",
+          "guruMessage": "Um gerente te oferece capital de giro a 'apenas 2% ao mês' e diz 'dá 24% ao ano'. Opa! Em juros compostos o juro incide sobre juro: **(1,02)¹² − 1 = 26,82% ao ano**!\n\nJá em taxas nominais (como '12% a.a. capitalizados mensalmente'), divide-se linearmente (1% a.m.) para depois compor: (1,01)¹² − 1 = 12,68% efetivos!",
+          "quickReplies": ["Quero testar o cálculo de taxa equivalente! 🧮"],
+          "mathProof": "Taxa equivalente: (1 + i_anual) = (1 + i_mensal)¹². Valor Presente de anuidade uniforme: VP = PMT · [1 − (1+i)^{−n}] / i."
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d9_l3_b2",
+          "guruPrompt": "CHECKPOINT VDT: Uma aplicação rende 10% ao SEMESTRE em juros compostos. Qual é a taxa EQUIVALENTE ANUAL (2 semestres, em %)?",
+          "unit": "%",
+          "minVal": 15,
+          "maxVal": 25,
+          "step": 0.5,
+          "correctAnswer": 21,
+          "tolerance": 0.2,
+          "resolutionSteps": "(1 + i_ano) = (1,10)² = 1,21 ⇒ i_ano = 21,0% (e não 20%!).",
+          "successReaction": "Exato! 10% ao semestre composto equivale a 21% ao ano (1 p.p. extra de juros sobre juros)!",
+          "errorReaction": "Em juros compostos, eleve ao quadrado: (1,10)² − 1 = 1,21 − 1 = 21%!",
+          "conceptTag": "equivalent_rate_calc"
+        }
+      ]
+    },
+    {
+      "id": "d9_l4",
+      "departmentId": "d9",
+      "orderInDepartment": 4,
+      "title": "Gestão de Capital de Giro, NCG & Efeito Tesoura",
+      "subtitle": "Sessão 05 · PME, PMR, PMP, Ciclo Financeiro & Crescimento que Quebra o Caixa",
+      "everydayTheme": "Por que um supermercado cresce com caixa sobrando enquanto uma indústria quebra crescendo rápido demais",
+      "canonicalBook": "Fleuriet (Modelo Dinâmico) · Assaf Neto · Ross-Westerfield-Jaffe",
+      "difficulty": "AVANCADO",
+      "xpReward": 100,
+      "conceptKey": "working_capital_ncg",
+      "guruGreeting": "A **Sessão 05** salva empresas reais da falência! Vamos dominar **PME, PMR, PMP, Ciclo Financeiro, NCG** e o temido **Efeito Tesoura** de Michel Fleuriet!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d9_l4_b1",
+          "everydayTag": "🛒 Amazon, Supermercados vs. Indústria (Efeito Tesoura)",
+          "guruMessage": "A **Amazon** cresceu durante décadas com **Ciclo Financeiro negativo (~−25 a −35 dias)**: recebe do cliente no cartão em ~2 dias, gira o estoque rápido e paga fornecedores em 60–90 dias! Na prática, os fornecedores financiaram o crescimento bilionário da Amazon a juro ZERO!\n\nJá uma indústria que compra à vista, estoca 60 dias e parcela em 90 dias tem Ciclo Financeiro de +120 dias: se dobrar as vendas rápido demais sem Capital de Giro Permanente (CDG) acompanhando, a **NCG dispara acima do CDG** — abrindo as lâminas do **Efeito Tesoura** e levando à falência mesmo com lucro recorde na DRE!",
+          "quickReplies": ["Caramba, crescer pode quebrar uma empresa! 🤯", "Quero calcular o Ciclo Financeiro e fazer o Exame!"],
+          "mathProof": "Ciclo Operacional = PME + PMR | Ciclo Financeiro (CCC) = PME + PMR − PMP | NCG = ACO − PCO | Saldo de Tesouraria T = CDG − NCG.",
+          "nuanceTrap": "O Efeito Tesoura ocorre quando o Saldo de Tesouraria (T = CDG − NCG) fica cada vez mais NEGATIVO (financiando NCG estrutural com dívida cara de curto prazo!)."
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d9_l4_b2",
+          "guruPrompt": "CHECKPOINT GIRO: Uma distribuidora possui Prazo Médio de Estoque (PME) = 45 dias, Prazo Médio de Recebimento (PMR) = 60 dias e Prazo Médio de Pagamento a Fornecedores (PMP) = 35 dias. Qual é o Ciclo Financeiro (em dias) que ela precisa financiar?",
+          "unit": "dias",
+          "minVal": 10,
+          "maxVal": 140,
+          "step": 5,
+          "correctAnswer": 70,
+          "tolerance": 1,
+          "resolutionSteps": "Ciclo Operacional = 45 + 60 = 105 dias. Ciclo Financeiro = 105 − 35 = 70 dias.",
+          "successReaction": "Na ponta da língua! 🎯 São 70 dias descobertos entre pagar o fornecedor e receber do cliente!",
+          "errorReaction": "Ciclo Financeiro = PME (45) + PMR (60) − PMP (35) = 70 dias!",
+          "conceptTag": "cash_conversion_cycle"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d9_l4_b3",
+          "guruIntro": "Exame de Qualificação — Capital de Giro, Modelo Fleuriet (NCG/CDG/T) & Efeito Tesoura!",
+          "blockId": "qual_d9_02"
+        }
+      ]
+    },
+    {
+      "id": "d9_l5",
+      "departmentId": "d9",
+      "orderInDepartment": 5,
+      "title": "Exame Depto IX: Orçamento, Ponto de Equilíbrio & EBITDA Bridge",
+      "subtitle": "Sessão 08 · Margem de Contribuição, Alavancagem Operacional & Budget vs. Actual",
+      "everydayTheme": "Explicar ao Conselho por que o EBITDA ficou R$ 15 mi abaixo do orçado",
+      "canonicalBook": "Padoveze · Horngren (Contabilidade de Custos) · FP&A Corporativo",
+      "difficulty": "AVANCADO",
+      "xpReward": 115,
+      "isBossExam": true,
+      "conceptKey": "breakeven_ebitda_bridge",
+      "guruGreeting": "Na **Sessão 08**, entramos na sala do Conselho com a rotina real de **FP&A**: Margem de Contribuição, Alavancagem Operacional e a famosa **Ponte de EBITDA (EBITDA Bridge)**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d9_l5_b0_obz",
+          "everydayTag": "✂️ Caso Real: Orçamento Base Zero (OBZ — 3G Capital / Ambev)",
+          "guruMessage": "No orçamento incremental tradicional, cada departamento pega o gasto do ano passado e pede '+5% pela inflação' — perpetuando ineficiências! No **Orçamento Base Zero (OBZ / ZBB)**, imortalizado pela Ambev/AB InBev e Kraft Heinz, TODO centro de custo começa do **ZERO** todo ano: cada real de SG&A precisa ser justificado do zero por um 'dono de pacote', separando despesas essenciais de gorduras históricas!",
+          "quickReplies": ["Quero ver o Ponto de Equilíbrio e a Ponte de EBITDA! 📊"],
+          "nuanceTrap": "O risco do OBZ mal executado (visto em casos de bens de consumo) é cortar gastos estratégicos de longo prazo (P&D, marca/marketing) para inflar o EBITDA de curto prazo — sacrificando o ROIC futuro!"
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d9_l5_b1",
+          "guruIntro": "Todo diretor de FP&A precisa dominar estas três ferramentas de performance:",
+          "title": "Ponto de Equilíbrio, GAO & Ponte de EBITDA (Budget vs. Actual)",
+          "formula": "MC_u = Preço − CV_u   |   PE (unid.) = Custos Fixos / MC_u\nGAO = Margem de Contribuição Total / EBIT = %ΔEBIT / %ΔReceita\nEBITDA Bridge: Orçado + ΔVolume + ΔPreço + ΔCusto Unit. + ΔSG&A = Realizado",
+          "intuitionBridge": "Empresa com muito Custo Fixo (ex: companhia aérea ou software SaaS) tem altíssima Alavancagem Operacional (GAO): depois que passa do Ponto de Equilíbrio, cada venda extra vira lucro quase puro — mas numa queda de 10% na receita o EBIT despenca 30% ou 40%!",
+          "canonicalReference": "Horngren, Datar & Rajan · Padoveze · Rotina FP&A",
+          "continuePrompt": "Resolver o Checkpoint de Ponto de Equilíbrio + Exame! 🧮"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d9_l5_b1_gao_proof",
+          "title": "Demonstração: Grau de Alavancagem Operacional (GAO = MC / EBIT)",
+          "theoremStatement": "Dado EBIT(Q) = (P − CV_u)·Q − CF = MC(Q) − CF, prove que a elasticidade do EBIT ao volume Q é exatamente GAO = MC / EBIT.",
+          "canonicalReference": "Horngren, Datar & Rajan · Padoveze · FP&A Corporativo",
+          "conceptTag": "dol_gao_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Diferencie EBIT(Q) = (P − CV_u)·Q − CF em relação à quantidade vendida Q:",
+              "options": [
+                {
+                  "label": "ΔEBIT = (P − CV_u) · ΔQ   (Custos Fixos CF desaparecem na derivada!)",
+                  "isCorrect": true,
+                  "explanation": "Exato! Cada unidade extra vendida adiciona exatamente a Margem de Contribuição unitária (P − CV_u) ao EBIT!"
+                },
+                {
+                  "label": "ΔEBIT = P · ΔQ − CF",
+                  "isCorrect": false,
+                  "explanation": "Faltou descontar o custo variável CV_u e lembrar que CF é constante (ΔCF = 0)!"
+                }
+              ],
+              "revealedLine": "ΔEBIT = (P − CV_u)·ΔQ"
+            },
+            {
+              "prompt": "Passo 2: Calcule a razão das variações percentuais GAO = (ΔEBIT / EBIT) / (ΔQ / Q):",
+              "options": [
+                {
+                  "label": "GAO = [(P − CV_u)·ΔQ / EBIT] · (Q / ΔQ) = [(P − CV_u)·Q] / EBIT = MC / EBIT",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Como MC = EBIT + CF, quanto maior o Custo Fixo CF (mais perto do Ponto de Equilíbrio), maior o GAO e maior a volatilidade do lucro!"
+                },
+                {
+                  "label": "GAO = EBIT / MC",
+                  "isCorrect": false,
+                  "explanation": "Como CF > 0, MC > EBIT, logo GAO = MC / EBIT é sempre ≥ 1 (amplificação)!"
+                }
+              ],
+              "revealedLine": "GAO = (%ΔEBIT)/(%ΔQ) = MC / EBIT = 1 + (CF / EBIT) ∎"
+            }
+          ],
+          "qedConclusion": "A forma GAO = 1 + CF/EBIT explica instantaneamente por que companhias aéreas e SaaS explodem em lucro na alta e colapsam na recessão!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d9_l5_b2",
+          "guruPrompt": "CHECKPOINT FP&A: Um produto é vendido por R$ 200, tem Custo Variável unitário de R$ 120 e a fábrica possui Custos Fixos mensais de R$ 40.000. Quantas unidades precisa vender por mês para atingir o Ponto de Equilíbrio Contábil?",
+          "unit": "unid.",
+          "minVal": 100,
+          "maxVal": 1000,
+          "step": 50,
+          "correctAnswer": 500,
+          "tolerance": 10,
+          "resolutionSteps": "MC_u = 200 − 120 = R$ 80/unid. PE = 40.000 / 80 = 500 unidades/mês.",
+          "successReaction": "Exato! 🎯 A partir da 501ª unidade, cada venda adiciona R$ 80 direto ao lucro operacional!",
+          "errorReaction": "Calcule MC_u = 200 − 120 = R$ 80. Divida Custos Fixos (40.000) por 80 = 500 unidades!",
+          "conceptTag": "breakeven_calc"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d9_l5_b2_bridge",
+          "guruQuestion": "NA SALA DO CONSELHO (EBITDA Bridge): O orçamento previa vender 100.000 unidades a R$ 100 (CV = R$ 60; MC = R$ 40; SG&A = R$ 2,5 mi ⇒ EBITDA Orçado = R$ 1,5 mi). No realizado, o comercial deu 5% de desconto (preço caiu para R$ 95) para vender 10% mais volume (110.000 unid.), com CV e SG&A inalterados. Qual foi o resultado líquido no EBITDA?",
+          "conceptTag": "ebitda_bridge_price_volume",
+          "options": [
+            {
+              "text": "CAIU −R$ 150 mil (para R$ 1,35 mi)! Ganhou +R$ 400k no Volume (10k × R$ 40), mas perdeu −R$ 550k no Preço (110k × −R$ 5)!",
+              "isOptimal": true,
+              "guruReaction": "Brilhante leitura de CFO! 🎯 É a lição #1 de precificação em FP&A: desconto de preço bate 100% no EBITDA, enquanto volume extra carrega custo variável (só agrega a margem de contribuição)! Dar 5% de desconto exigiria crescer +14,3% de volume só para empatar o EBITDA!"
+            },
+            {
+              "text": "Subiu +R$ 450 mil, porque o faturamento saltou de R$ 10 mi para R$ 10,45 mi",
+              "isOptimal": false,
+              "guruReaction": "Armadilha clássica do diretor comercial! A receita subiu +R$ 450k, mas o CMV subiu +R$ 600k (10k × R$ 60) — ou seja, o EBITDA CAIU −R$ 150k!"
+            }
+          ]
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d9_l5_b3",
+          "guruIntro": "Exame Final do Depto IX — Ponto de Equilíbrio, Alavancagem Operacional & EBITDA Bridge!",
+          "blockId": "qual_d9_03"
+        }
+      ]
+    }
+  ]
+}

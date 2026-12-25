@@ -1,0 +1,336 @@
+{
+  "id": "d5",
+  "order": 5,
+  "code": "DEPTO V",
+  "shortName": "Macro & Cresc.",
+  "title": "Macroeconomia Avançada",
+  "subtitle": "David Romer · Crescimento, RBC, Acelerador Financeiro & Dívida",
+  "canonicalBib": "David Romer · Blanchard & Fischer · Acemoglu · Cochrane",
+  "description": "Solow, Ramsey-Cass-Koopmans (Ponto de Sela), Diamond OLG, Crescimento Endógeno (Romer), Consumo Intertemporal/Prudência, RBC (Kydland-Prescott), Teoria q (Hayashi), Acelerador Financeiro (BGG), Tributação Ótima, Dívida Pública e FTPL.",
+  "accentHex": "#D97706",
+  "secondaryHex": "#B45309",
+  "lessons": [
+    {
+      "id": "d5_l1",
+      "departmentId": "d5",
+      "orderInDepartment": 1,
+      "title": "Solow, Ramsey-Cass-Koopmans, OLG & Romer",
+      "subtitle": "Ponto de Sela, Regra de Ouro Modificada, Ineficiência Dinâmica & Ideias",
+      "everydayTheme": "10 notebooks numa sala, poupança entre gerações e patentes de IA",
+      "canonicalBook": "David Romer (Cap. 1–3) · Acemoglu (Introduction to Modern Economic Growth)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 110,
+      "conceptKey": "solow_growth",
+      "guruGreeting": "Entramos em **David Romer — Advanced Macroeconomics** e **Daron Acemoglu**! Do limite das máquinas em Solow ao Ponto de Sela de Ramsey, à falha de mercado entre gerações (Diamond OLG) e ao motor de ideias não-rivais de Paul Romer!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d5_l1_b1",
+          "everydayTag": "💻 Retornos Decrescentes, Gerações & Ideias",
+          "guruMessage": "Se você der 1 notebook pra cada analista a produtividade explode; o 2º ajuda um pouco; o 5º vira peso de papel! Por isso, em Solow, acumular capital físico sozinho desacelera até estagnar — apenas o progresso tecnológico (g) sustenta crescimento per capita perpétuo. Mas e se a taxa de poupança for escolhida racionalmente?",
+          "quickReplies": ["O que muda de Solow para Ramsey e OLG? 📐", "Por que ideias mudam a matemática do crescimento?"],
+          "extraAnalogy": "Ideias (como a receita de um antibiótico ou um algoritmo de linguagem) são NÃO-RIVAIS: bilhões de pessoas podem usar ao mesmo tempo sem desgastar! Isso cria retornos crescentes em (K, L, A) — que só se pagam com poder de monopólio temporário (patentes).",
+          "mathProof": "Euler RCK: ċ/c = (1/θ)[f'(k) − δ − ρ − θg]. Regra de Ouro Modificada: f'(k*) = δ + ρ + θg < f'(k_ouro) impossível, logo k* < k_ouro.",
+          "nuanceTrap": "Convergência em Solow é CONDICIONAL (aos parâmetros s, n, g, δ e instituições): países mais pobres crescem mais rápido apenas se convergirem para o mesmo estado estacionário!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d5_l1_b2_soc",
+          "guruQuestion": "Por que em **Diamond OLG** (gerações finitas sobrepostas) o equilíbrio competitivo pode gerar superacumulação de capital (k* > k_ouro, ineficiência dinâmica), violando o 1º Teorema do Bem-Estar — algo impossível em Ramsey-Cass-Koopmans?",
+          "conceptTag": "olg_dynamic_inefficiency",
+          "options": [
+            {
+              "text": "Dupla infinidade (infinitos agentes futuros e bens datados): gerações jovens poupam demais sem conseguir contratar com gerações ainda não nascidas",
+              "isOptimal": true,
+              "guruReaction": "Brilhante! 🎯 Em RCK há um número finito de dinastias de horizonte infinito (com condição de transversalidade). Em OLG, o valor presente da riqueza agregada pode divergir (r < n + g) — criando espaço até para bolhas racionais (Tirole 1985) e previdência por repartição Pareto-melhorante!"
+            },
+            {
+              "text": "Porque em OLG as firmas têm monopólio sobre o capital físico",
+              "isOptimal": false,
+              "guruReaction": "Não! Em Diamond OLG todos os mercados são perfeitamente competitivos e não há externalidades clássicas — a falha decorre puramente da dupla infinidade (Samuelson 1958 / Shell 1971)!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d5_l1_b3_th",
+          "guruIntro": "Síntese dos 4 pilares canônicos de Crescimento Econômico:",
+          "title": "Solow, Ramsey (Ponto de Sela), OLG & Paul Romer",
+          "formula": "Solow: k̇ = s·f(k) − (n+g+δ)k   |   RCK: f'(k*) = δ + ρ + θg\nRomer P&D: Ȧ = B·L_A·A^φ  (não-rivalidade ⇒ retornos crescentes)",
+          "intuitionBridge": "Em RCK, a trajetória de equilíbrio é um fio de navalha (Ponto de Sela): há um único consumo inicial c₀ para cada k₀ que converge ao steady state sem explodir nem violar a transversalidade.",
+          "canonicalReference": "David Romer (Cap. 1–3) · Ramsey (1928) · Diamond (1965) · P. Romer (1990)",
+          "continuePrompt": "Vamos ao teste numérico e Exame! 🧮"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d5_l1_b3_proof",
+          "title": "Demonstração: Regra de Ouro Modificada em Ramsey-Cass-Koopmans",
+          "theoremStatement": "A partir da Equação de Euler contínua ċ/c = (1/θ)·[f'(k) − δ − ρ − θg], derive k* de estado estacionário e prove que k* < k_ouro.",
+          "canonicalReference": "David Romer (Cap. 2) · Ramsey (1928)",
+          "conceptTag": "rck_modified_golden_rule_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: No estado estacionário (consumo por trabalhador efetivo constante, ċ = 0), qual igualdade define f'(k*)?",
+              "givenExpression": "ċ / c = (1/θ) · [f'(k) − δ − ρ − θg] = 0",
+              "options": [
+                {
+                  "label": "f'(k*) = δ + ρ + θg   (Regra de Ouro Modificada)",
+                  "isCorrect": true,
+                  "explanation": "Exato! No steady state, o produto marginal do capital cobre depreciação (δ), impaciência (ρ) e o efeito crescimento/suavização (θg)!"
+                },
+                {
+                  "label": "f'(k*) = n + g + δ",
+                  "isCorrect": false,
+                  "explanation": "f'(k_ouro) = n + g + δ é a Regra de Ouro de Phelps/Solow (que maximiza o consumo estacionário) — em RCK entra ρ + θg!"
+                }
+              ],
+              "revealedLine": "Steady State (ċ = 0): f'(k*) = δ + ρ + θg"
+            },
+            {
+              "prompt": "Passo 2: Para a integral de utilidade convergir em RCK exige-se ρ − n − (1−θ)g > 0 (ou seja, ρ + θg > n + g). Compare f'(k*) com f'(k_ouro) = δ + n + g usando f''(k) < 0:",
+              "options": [
+                {
+                  "label": "f'(k*) = δ + ρ + θg > δ + n + g = f'(k_ouro)  ⇒  como f'' < 0, k* < k_ouro!",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Como f'(k) é decrescente, maior f'(k*) significa MENOR capital k* < k_ouro — eliminando para sempre a ineficiência dinâmica em RCK!"
+                },
+                {
+                  "label": "f'(k*) > f'(k_ouro)  ⇒  k* > k_ouro (superacumulação)",
+                  "isCorrect": false,
+                  "explanation": "Inverso! Por retornos marginais decrescentes (f''(k) < 0), produto marginal MAIOR corresponde a estoque de capital MENOR!"
+                }
+              ],
+              "revealedLine": "ρ + θg > n + g ⇒ f'(k*) > f'(k_ouro) ⇒ k* < k_ouro (eficiência dinâmica!) ∎"
+            }
+          ],
+          "qedConclusion": "Famílias otimizadoras com horizonte infinito nunca acumulam capital além da Regra de Ouro: por impaciência positiva (ρ > 0), preferem consumir antes em vez de desperdiçar investimento!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d5_l1_b4_num",
+          "guruPrompt": "Numa economia de Solow com Cobb-Douglas y = k^(1/2), taxa de poupança s = 0,40 e depreciação efetiva (n + g + δ) = 0,10, qual é o capital por trabalhador efetivo no estado estacionário k*?",
+          "unit": "k*",
+          "minVal": 4,
+          "maxVal": 24,
+          "step": 1,
+          "correctAnswer": 16,
+          "tolerance": 0.2,
+          "resolutionSteps": "No steady state: s·k^(1/2) = (n+g+δ)·k ⇒ 0,40·k^(1/2) = 0,10·k ⇒ k^(1/2) = 4 ⇒ k* = 16 (e y* = 4).",
+          "successReaction": "Na mosca! 🎯 k* = [s/(n+g+δ)]² = 4² = 16!",
+          "errorReaction": "Iguale 0,40·√k = 0,10·k ⇒ √k = 4 ⇒ k* = 16!",
+          "conceptTag": "solow_steady_state_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d5_l1_b5",
+          "guruIntro": "Exame de Qualificação — Solow, Ramsey-Cass-Koopmans, Diamond OLG & Romer!",
+          "blockId": "qual_d5_01"
+        }
+      ]
+    },
+    {
+      "id": "d5_l2",
+      "departmentId": "d5",
+      "orderInDepartment": 2,
+      "title": "Consumo Intertemporal, Prudência & Restrições de Liquidez",
+      "subtitle": "Renda Permanente (Friedman), Passeio Aleatório (Hall), u''' > 0 & Excess Sensitivity",
+      "everydayTheme": "13º salário previsto, bônus inesperado e reserva de emergência na crise",
+      "canonicalBook": "David Romer (Cap. 8) · Friedman (1957) · Hall (1978) · Kimball (1990)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 105,
+      "conceptKey": "consumption_prudence",
+      "guruGreeting": "Por que um corte TEMPORÁRIO de impostos ou um voucher de estímulo às vezes mal move o consumo — e outras vezes explode as vendas do varejo? Vamos dissecar Friedman, Hall, Prudência e famílias hand-to-mouth!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d5_l2_b1",
+          "everydayTag": "💳 O Voucher do Governo & a Reserva de Emergência",
+          "guruMessage": "Se você descobre hoje que ganhou um bônus ÚNICO de R$ 10.000, pela Hipótese da Renda Permanente você consome só uma fração pequena hoje e suaviza o resto pela vida toda. Mas se o seu cartão está no limite e você não tem acesso a crédito (restrição de liquidez), você gasta quase tudo na mesma semana!",
+          "quickReplies": ["O que Hall (1978) provou sobre prever consumo?", "Por que u'' < 0 não basta para poupança precaucional?"],
+          "extraAnalogy": "É a diferença entre propensão marginal a consumir (MPC) de ~0,05 em agentes ricos sem restrição vs. MPC de ~0,40–0,70 em famílias restritas a liquidez — exatamente a ponte para os modelos HANK modernos!",
+          "mathProof": "Equação de Euler: u'(c_t) = β(1+r)E_t[u'(c_{t+1})]. Por Desigualdade de Jensen, E[u'(c_{t+1})] > u'(E[c_{t+1}]) ⇔ u'(·) é convexa ⇔ u'''(c) > 0!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d5_l2_b2",
+          "guruQuestion": "Um investidor tem utilidade quadrática u(c) = a·c − (b/2)c² (logo u'' < 0, avesso ao risco, mas u''' = 0). Se a incerteza sobre sua renda futura DOBRAR (mantendo a média igual), o que acontece com sua poupança hoje?",
+          "conceptTag": "precautionary_saving_prudence",
+          "options": [
+            {
+              "text": "Não muda nada! Com u''' = 0 vale Equivalência à Certeza — sem prudência não existe poupança precaucional!",
+              "isOptimal": true,
+              "guruReaction": "Perfeito! 🎯 Na utilidade quadrática, u'(c) é LINEAR, então E[u'(c_{t+1})] = u'(E[c_{t+1}]) exatamente! Poupança precaucional exige PRUDÊNCIA (u''' > 0, como em CRRA), que faz o risco futuro elevar a utilidade marginal esperada!"
+            },
+            {
+              "text": "Aumenta fortemente porque ele é avesso ao risco (u'' < 0)",
+              "isOptimal": false,
+              "guruReaction": "Armadilha clássica de prova PhD! Aversão ao risco (u'' < 0) mede curvatura de u(c), mas poupança precaucional depende da convexidade da utilidade MARGINAL u'(c), ou seja, da TERCEIRA derivada u'''(c) > 0 (Kimball, 1990)!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d5_l2_b3",
+          "guruIntro": "Da Equivalência à Certeza ao motivo precaucional e aos puzzles empíricos:",
+          "title": "Passeio Aleatório de Hall, Prudência & Excess Sensitivity",
+          "formula": "Hall (1978): c_{t+1} = c_t + ε_{t+1}  (E_t[ε_{t+1}] = 0)\nCoef. Prudência Relativa (Kimball): P_R(c) = −c·u'''(c)/u''(c)",
+          "intuitionBridge": "Se o consumo reage a variações PREVISÍVEIS de renda (como o dia do pagamento do 13º já conhecido), dizemos que há 'Excess Sensitivity' — evidência forte de restrições de liquidez ou miopia comportamental.",
+          "canonicalReference": "David Romer (Cap. 8) · Hall (JPE, 1978) · Zeldes (1989) · Kimball (1990)",
+          "continuePrompt": "Seguir para RBC e Acelerador Financeiro! 🏭"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d5_l2_b4_prudence_calc",
+          "guruPrompt": "CÁLCULO NA MÃO (Prudência Relativa em CRRA): Para a utilidade CRRA u(c) = c^{1−γ}/(1−γ), derive u'(c), u''(c) e u'''(c) na mão e calcule o Coeficiente de Prudência Relativa P_R(c) = −c·u'''(c)/u''(c) quando a aversão ao risco é γ = 3:",
+          "unit": "P_R",
+          "minVal": 0,
+          "maxVal": 8,
+          "step": 0.5,
+          "correctAnswer": 4,
+          "tolerance": 0.1,
+          "hint": "u'(c) = c^{−γ}, u''(c) = −γ·c^{−γ−1}, u'''(c) = γ(γ+1)·c^{−γ−2}. Substitua em −c·u'''/u''!",
+          "resolutionSteps": "P_R(c) = −c · [γ(γ+1)c^{−γ−2}] / [−γc^{−γ−1}] = γ + 1 = 3 + 1 = 4,0!",
+          "successReaction": "Derivação impecável! 🎯 Em CRRA, a prudência relativa é SEMPRE P_R = γ + 1 > 0 — garantindo poupança precaucional positiva!",
+          "errorReaction": "Derivando 3 vezes c^{1−γ}/(1−γ), os fatores γ e potências de c cancelam sobrando P_R = γ + 1 = 3 + 1 = 4!",
+          "conceptTag": "crra_prudence_calc"
+        }
+      ]
+    },
+    {
+      "id": "d5_l3",
+      "departmentId": "d5",
+      "orderInDepartment": 3,
+      "title": "Ciclos Reais (RBC), Teoria q & Acelerador Financeiro",
+      "subtitle": "Kydland-Prescott, Hayashi (1982) & Bernanke-Gertler-Gilchrist (BGG)",
+      "everydayTheme": "Por que uma queda nos imóveis destrói o crédito das fábricas e aprofunda recessões",
+      "canonicalBook": "David Romer (Cap. 5 & 9) · Kydland-Prescott (1982) · Hayashi (1982) · BGG (1999)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 115,
+      "conceptKey": "rbc_financial_accelerator",
+      "guruGreeting": "Como um choque relativamente pequeno num setor (como hipotecas subprime em 2008) derruba a economia global inteira? A resposta está na síntese entre Ciclos Reais, Teoria q de Tobin e o **Acelerador Financeiro** (Nobel de Ben Bernanke)!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d5_l3_b1",
+          "everydayTag": "🏗️ Do Valor na Bolsa ao Colateral no Banco",
+          "guruMessage": "Pela Teoria q de Tobin, uma empresa só constrói fábricas novas se o valor de mercado do capital superar seu custo de reposição (q > 1). Mas no mundo real, bancos exigem GARANTIA (patrimônio líquido / colateral) para emprestar. Quando a bolsa e os imóveis caem, o patrimônio líquido das empresas despenca, o spread de crédito (Prêmio de Financiamento Externo) explode, o investimento desaba e a queda de preços dos ativos se realimenta!",
+          "quickReplies": ["É esse o Acelerador Financeiro de Bernanke?", "Qual o papel da elasticidade de Frisch no RBC?"],
+          "extraAnalogy": "É o mecanismo amplificador de Kiyotaki-Moore (1997) e Bernanke-Gertler-Gilchrist (1999): fricções financeiras transformam choques pequenos e temporários em recessões profundas e persistentes!",
+          "mathProof": "Custo de agência (Costly State Verification — Townsend 1979): E[R^k] − R_f = s(N/Q·K), com s'(·) < 0. Queda no Patrimônio Líquido N eleva o spread s e corta K!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d5_l3_b2",
+          "guruQuestion": "Nos modelos puros de Ciclos Reais (RBC — Kydland & Prescott), choques de produtividade (TFP) geram flutuações no emprego via substituição intertemporal do trabalho. Qual a crítica empírica microeconômica mais famosa contra o RBC puro?",
+          "conceptTag": "rbc_frisch_critique",
+          "options": [
+            {
+              "text": "Exige elasticidade de Frisch (oferta intertemporal de trabalho) muito alta (≥ 2–3), enquanto estudos micro econométricos encontram elasticidades bem menores (~0,5)",
+              "isOptimal": true,
+              "guruReaction": "Exatamente! 🎯 Sem rigidez nominal nem indivisibilidade do trabalho (Hansen 1985 / Rogerson), o RBC puro precisa que trabalhadores mudem drasticamente suas horas trabalhadas frente a pequenas mudanças temporárias de salário real — além de ignorar o efeito real da política monetária!"
+            },
+            {
+              "text": "O RBC prevê que o consumo seja mais volátil que o investimento, o que viola os dados",
+              "isOptimal": false,
+              "guruReaction": "Pelo contrário! O RBC acerta muito bem o fato estilizado de que o investimento é ~3x mais volátil que o PIB e o consumo é mais suave — seus problemas centrais são a elasticidade de Frisch, o resíduo de Solow contaminado por utilização de capacidade e a neutralidade da moeda!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d5_l3_b3",
+          "guruIntro": "As 3 engrenagens formais de investimento e amplificação de crises:",
+          "title": "Teoria q (Hayashi), RBC & Acelerador Financeiro (BGG)",
+          "formula": "q_marg = λ_t  |  Hayashi (1982): Retornos constantes em F(K,L) e C(I,K) ⇒ q_médio = q_marg\nBGG: E_t[R^k_{t+1}] = s(N_{t+1}/Q_t K_{t+1}) · R_{t+1},   s'(·) < 0",
+          "intuitionBridge": "Sem fricções financeiras (Modigliani-Miller), balanços patrimoniais são irrelevantes. Com assimetria de informação entre tomador e banco, o patrimônio líquido (N) governa o custo do crédito e amplifica o ciclo econômico!",
+          "canonicalReference": "David Romer (Cap. 5 & 9) · Hayashi (Econometrica, 1982) · Bernanke, Gertler & Gilchrist (1999)",
+          "continuePrompt": "Encarar o Exame de RBC, BGG & Tributação Ótima! 🎓"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d5_l3_b4",
+          "guruIntro": "Exame de Qualificação — RBC, Teoria q, Acelerador Financeiro (BGG) & Tributação Ótima!",
+          "blockId": "qual_d5_03"
+        }
+      ]
+    },
+    {
+      "id": "d5_l4",
+      "departmentId": "d5",
+      "orderInDepartment": 4,
+      "title": "Exame Depto V: IS-LM, Dívida Pública, Dominância Fiscal & FTPL",
+      "subtitle": "Dinâmica Δb ≈ (r−g)b − s, Equivalência Ricardiana, Sargent-Wallace & Cochrane",
+      "everydayTheme": "Obra pública, bola de neve da dívida soberana e por que o fiscal decide a inflação",
+      "canonicalBook": "David Romer (Cap. 12) · Barro (1974) · Sargent-Wallace (1981) · Cochrane (FTPL, 2023)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 125,
+      "isBossExam": true,
+      "conceptKey": "is_lm_model",
+      "guruGreeting": "Chegamos ao coração da macroeconomia fiscal de países emergentes e desenvolvidos: se r > g, a dívida cresce sozinha — e sem âncora fiscal surge a Dominância Fiscal de Sargent-Wallace e a Teoria Fiscal do Nível de Preços (FTPL) de John Cochrane!",
+      "beats": [
+        {
+          "type": "graph_experiment",
+          "id": "d5_l4_b1",
+          "guruPrompt": "Expanda os Gastos do Governo (G) no simulador IS-LM mantendo M/P estável e observe a subida de i* e o Efeito Crowding-Out!",
+          "graphType": "IS_LM",
+          "initialParams": { "fiscalG": 20, "moneySupplyM": 60 },
+          "target": {
+            "isShiftDir": "RIGHT",
+            "lmShiftDir": "NONE",
+            "targetDescription": "Aumente G para deslocar IS à direita, mantendo M/P estável."
+          },
+          "successReaction": "Excelente! PIB (Y*) sobe, juros (i*) sobem e comprimem parte do investimento privado (Crowding-Out)!",
+          "retryReaction": "Deslize Gastos do Governo (G) para a direita e mantenha M/P perto de 60!",
+          "conceptTag": "is_lm_fiscal"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d5_l4_b2_num",
+          "guruPrompt": "Um país tem Dívida/PIB b = 80%, juro real médio da dívida r = 7,0% a.a. e crescimento real do PIB g = 2,0% a.a. Pela aproximação Δb ≈ (r − g)·b − s, qual o SUPERÁVIT PRIMÁRIO mínimo (s, em % do PIB) para estabilizar a dívida (Δb = 0)?",
+          "unit": "% PIB",
+          "minVal": 0,
+          "maxVal": 10,
+          "step": 0.5,
+          "correctAnswer": 4,
+          "tolerance": 0.15,
+          "resolutionSteps": "s* = (r − g)·b = (0,07 − 0,02) × 80% = 0,05 × 80% = 4,0% do PIB!",
+          "successReaction": "Cirúrgico! 🎯 Com (r−g) = 5 p.p. e dívida de 80% do PIB, é preciso gerar 4,0% do PIB de superávit primário só para impedir a dívida de subir!",
+          "errorReaction": "Calcule (r − g) × b = (7% − 2%) × 80% = 4,0% do PIB!",
+          "conceptTag": "debt_sustainability_calc"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d5_l4_b2_mult",
+          "guruPrompt": "CÁLCULO NA MÃO (Multiplicador Fiscal com Tributação): Numa economia fechada (juros fixos) com propensão marginal a consumir c₁ = 0,75 e alíquota proporcional de renda t = 0,20, calcule o multiplicador fiscal dos gastos públicos k_G = 1 / [1 − c₁(1 − t)]:",
+          "unit": "x",
+          "minVal": 1.0,
+          "maxVal": 5.0,
+          "step": 0.25,
+          "correctAnswer": 2.5,
+          "tolerance": 0.05,
+          "hint": "Calcule primeiro c₁(1 − t) = 0,75 × 0,80 = 0,60. Depois faça 1 / (1 − 0,60)!",
+          "resolutionSteps": "c₁(1 − t) = 0,75 × 0,80 = 0,60. k_G = 1 / (1 − 0,60) = 1 / 0,40 = 2,5x (com juros endógenos na IS-LM, o Crowding-Out reduz ainda mais esse multiplicador!).",
+          "successReaction": "Na mosca! 🎯 Note como o imposto proporcional atua como estabilizador automático, baixando o multiplicador de 4,0x (sem imposto) para 2,5x!",
+          "errorReaction": "Faça 1 ÷ [1 − 0,75 × 0,80] = 1 ÷ 0,40 = 2,5!",
+          "conceptTag": "fiscal_multiplier_calc"
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d5_l4_b3_th",
+          "guruIntro": "Veja a equação de valuation da dívida pública na Teoria Fiscal do Nível de Preços (FTPL):",
+          "title": "Aritmética Desagradável & FTPL (John Cochrane)",
+          "formula": "B_t / P_t = E_t [ ∑_{j=0}^∞ (1+r)^{-j} · s_{t+j} ]   |   Δb_t ≈ (r_t − g_t)b_{t-1} − s_t",
+          "intuitionBridge": "A dívida pública é como uma ação sobre os superávits primários futuros do Estado! Se o governo gasta sem prometer superávits futuros (regime fiscal ativo / monetário passivo), o nível de preços P_t sobe para corroer o valor real da dívida nominal B_t até restaurar o equilíbrio!",
+          "canonicalReference": "Sargent & Wallace (1981) · John Cochrane (The Fiscal Theory of the Price Level, 2023)",
+          "continuePrompt": "Encarar o Exame Final do Depto V! 🎓"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d5_l4_b4",
+          "guruIntro": "Exame Final do Depto V — Consumo Intertemporal, Teoria q de Tobin, Dívida & FTPL!",
+          "blockId": "qual_d5_02"
+        }
+      ]
+    }
+  ]
+}

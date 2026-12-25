@@ -1,0 +1,238 @@
+{
+  "id": "d18",
+  "order": 18,
+  "code": "DEPTO XVIII",
+  "shortName": "Séries & Quant",
+  "title": "Econometria de Séries Temporais & Finanças Quant",
+  "subtitle": "Box-Jenkins, ADF/KPSS/Perron, ARCH/GARCH, Filtro de Kalman, Markov-Switching, Johansen & BVAR",
+  "canonicalBib": "James Hamilton · Ruey Tsay · Walter Enders · Engle & Bollerslev · Lütkepohl · Diebold-Mariano",
+  "description": "O curso completo de Séries Temporais e Finanças Quantitativas: estacionariedade e Teorema de Wold, ARIMA, Raízes Unitárias e Quebras Estruturais (Perron), Volatilidade Condicional (ARCH/GARCH/EGARCH), Espaço de Estados & Filtro de Kalman, Markov-Switching (Hamilton), Cointegração de Johansen, BVAR (Minnesota Prior) e Diebold-Mariano.",
+  "accentHex": "#0F766E",
+  "secondaryHex": "#134E4A",
+  "lessons": [
+    {
+      "id": "d18_l1",
+      "departmentId": "d18",
+      "orderInDepartment": 1,
+      "title": "Processos Estocásticos, Box-Jenkins (ARIMA), ADF/KPSS & Quebras (Perron)",
+      "subtitle": "Teorema de Wold, FAC/FACP, Raiz Unitária vs. Tendência Determinística & Quebra Estrutural",
+      "everydayTheme": "Diferenciar uma tendência passageira de um passeio aleatório permanente no PIB e na Bolsa",
+      "canonicalBook": "James Hamilton (Cap. 3, 15 & 17) · Walter Enders · Perron (Econometrica, 1989)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "conceptKey": "time_series_arima_unit_roots",
+      "guruGreeting": "Bem-vindo ao **Depto XVIII — Econometria de Séries Temporais & Finanças Quantitativas**! Vamos além da introdução do Depto VIII para dominar todo o arsenal de **Hamilton** e **Ruey Tsay** usado em mesas quantitativas e bancos centrais!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d18_l1_b1",
+          "everydayTag": "📉 A Armadilha de Perron (1989) & o Contraste ADF vs. KPSS",
+          "guruMessage": "Todo processo covariância-estacionário puramente não-determinístico admite representação MA(∞) pelo **Teorema de Decomposição de Wold**. Para diagnosticar a ordem de um **ARMA(p, q)** (metodologia Box-Jenkins): num **AR(p)**, a **FAC** decai geometricamente e a **FACP** corta abruptamente após o lag `p`; num **MA(q)**, acontece o EXATO INVERSO (FAC corta após `q`, FACP decai)!\n\nMas cuidado ao testar **Raiz Unitária I(1)**: (1) o teste **ADF (Dickey-Fuller Aumentado)** testa `H₀: tem raiz unitária` com distribuição não-padrão de Dickey-Fuller (mais negativa que a Normal!) e sofre de baixo poder frente a raízes próximas de 1 (ex: φ = 0,97); por isso combina-se com o **KPSS** (`H₀: estacionário`); (2) **Pierre Perron (1989)** provou que uma série perfeitamente **estacionária ao redor de tendência com uma quebra estrutural** (ex: Crise de 1929 ou choque do petróleo de 1973) engana o teste ADF levando-o a NÃO rejeitar raiz unitária — exigindo testes endógenos de quebra como **Zivot-Andrews (1992)**!",
+          "quickReplies": ["Que dupla poderosa: ADF (H₀ = I(1)) + KPSS (H₀ = I(0)) + Zivot-Andrews!", "Seguir para Volatilidade Condicional (ARCH/GARCH)! 📊"],
+          "mathProof": "AR(1): y_t = c + φy_{t-1} + ε_t é estacionário ⇔ |φ| < 1, com média μ = c/(1−φ) e variância σ²_ε/(1−φ²). Se φ = 1 (Passeio Aleatório), a variância explode linearmente com o tempo: Var(y_t) = t·σ²_ε (choques são 100% permanentes!)."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d18_l1_b2",
+          "guruQuestion": "Você inspeciona os correlogramas de uma série estacionária de inflação mensal e vê que a **FAC (Autocorrelação)** tem spikes significativos nos lags 1 e 2 e cai abruptamente para ZERO a partir do lag 3, enquanto a **FACP (Autocorrelação Parcial)** decai suavemente em direção a zero. Qual processo ARMA é o candidato imediato?",
+          "conceptTag": "box_jenkins_acf_pacf",
+          "options": [
+            {
+              "text": "MA(2) — Médias Móveis de ordem 2 (pois a FAC corta no lag q = 2 e a FACP decai geometricamente!)",
+              "isOptimal": true,
+              "guruReaction": "Na mosca! 🎯 Em MA(q), o choque ε_t só sobrevive q períodos, então a FAC é exatamente ZERO para k > q, enquanto a representação invertível AR(∞) faz a FACP decair gradualmente!"
+            },
+            {
+              "text": "AR(2) — Autorregressivo de ordem 2",
+              "isOptimal": false,
+              "guruReaction": "Inverso! Num AR(2), quem corta abruptamente no lag 2 é a FACP (Parcial), enquanto a FAC decai suavemente!"
+            }
+          ]
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d18_l1_b3_ar1_calc",
+          "guruPrompt": "CÁLCULO NA MÃO (Estacionariedade AR(1)): Considere o processo estacionário y_t = 2,0 + 0,6·y_{t-1} + ε_t, onde ε_t é ruído branco com variância σ²_ε = 1,6. Calcule a VARIÂNCIA INCONDICIONAL de longo prazo γ₀ = σ²_ε / (1 − φ²):",
+          "unit": "γ₀",
+          "minVal": 1.0,
+          "maxVal": 5.0,
+          "step": 0.25,
+          "correctAnswer": 2.5,
+          "tolerance": 0.05,
+          "hint": "Primeiro calcule φ² = 0,6² = 0,36, logo 1 − φ² = 0,64. Depois divida σ²_ε = 1,6 por 0,64!",
+          "resolutionSteps": "γ₀ = 1,6 / (1 − 0,6²) = 1,6 / (1 − 0,36) = 1,6 / 0,64 = 2,50! (E a média incondicional vale μ = 2,0 / (1 − 0,6) = 5,0!)",
+          "successReaction": "Precisão de Hamilton! 🎯 γ₀ = 2,50 (e observe como quando φ → 1, o denominador 1 − φ² → 0 e a variância explode para ∞ = Passeio Aleatório)!",
+          "errorReaction": "Faça 1,6 ÷ (1 − 0,36) = 1,6 ÷ 0,64 = 2,50!",
+          "conceptTag": "ar1_variance_calc"
+        }
+      ]
+    },
+    {
+      "id": "d18_l2",
+      "departmentId": "d18",
+      "orderInDepartment": 2,
+      "title": "Volatilidade Condicional: ARCH/GARCH (Engle-Bollerslev) & Leverage Effect",
+      "subtitle": "Volatility Clustering, Caudas Gordas, EGARCH/GJR-GARCH & Volatilidade Realizada",
+      "everydayTheme": "Por que dias de pânico na bolsa vêm sempre em cachos e quedas assustam mais que altas",
+      "canonicalBook": "Robert Engle (Econometrica, 1982 — Nobel 2003) · Bollerslev (1986) · Ruey Tsay (Cap. 3)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 125,
+      "conceptKey": "garch_volatility_quant",
+      "guruGreeting": "Se você olhar retornos diários do Ibovespa ou S&P 500, eles quase não têm autocorrelação linear — mas os **retornos ao quadrado (`r_t²`)** são fortemente autocorrelacionados (*Volatility Clustering*)! Vamos dominar o modelo Nobel **ARCH/GARCH** de **Engle & Bollerslev**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d18_l2_b1",
+          "everydayTag": "⚡ Volatility Clustering & o Efeito Alavancagem (EGARCH / GJR)",
+          "guruMessage": "Em finanças, a calma gera calma e a tempestade gera tempestade! **Tim Bollerslev (1986)** generalizou o ARCH de **Robert Engle** no modelo **GARCH(1,1)**: `σ²_t = ω + α·ε²_{t-1} + β·σ²_{t-1}`.\n\nA variância de hoje é uma média ponderada de três peças: a variância incondicional de longo prazo (`ω`), o choque de ontem (`α·ε²_{t-1}`) e a variância prevista ontem (`β·σ²_{t-1}`)! Para ser covariância-estacionário (volatilidade reverter à média), exige-se **`α + β < 1`**, e a variância de longo prazo vale **`σ̄² = ω / (1 − α − β)`**!\n\nMas há uma assimetria crucial: quando uma ação CAI −5%, sua volatilidade futura dispara MUITO mais do que quando ela SOBE +5% (**Leverage Effect** de Fischer Black)! O GARCH simétrico não vê o sinal de `ε_{t-1}` (pois eleva ao quadrado) — por isso mesas quant usam **GJR-GARCH** ou **EGARCH (Nelson 1991)**!",
+          "quickReplies": ["Quero calcular a variância de longo prazo de um GARCH(1,1)! 🧮", "Como o EGARCH garante σ²_t > 0 sem travar parâmetros?"],
+          "extraAnalogy": "O **EGARCH** modela `ln(σ²_t)` (o logaritmo da variância!): assim, mesmo com parâmetros negativos para assimetria, `σ²_t = exp(...)` é AUTOMATICAMENTE positivo! Além disso, na fronteira de alta frequência (*Andersen, Bollerslev & Diebold*), usa-se **Volatilidade Realizada (RV)** somando retornos intradiários de 5 em 5 minutos ao quadrado!",
+          "mathProof": "GARCH(1,1): σ²_t = ω + α·ε²_{t-1} + β·σ²_{t-1}, com ω > 0, α ≥ 0, β ≥ 0 e α + β < 1. Variância incondicional: E[σ²_t] = ω / (1 − α − β). Se α + β = 1, temos IGARCH (choques na variância são persistentes!)."
+        },
+        {
+          "type": "proof_builder",
+          "id": "d18_l2_b2_proof",
+          "title": "Demonstração: Variância de Longo Prazo do GARCH(1,1)",
+          "theoremStatement": "Dado r_t = ε_t = σ_t·z_t (z_t ~ i.i.d.(0,1)) e σ²_t = ω + α·ε²_{t-1} + β·σ²_{t-1} estacionário, prove que E[σ²_t] = ω / (1 − α − β).",
+          "canonicalReference": "Tim Bollerslev (JoE, 1986) · Ruey Tsay (Cap. 3)",
+          "conceptTag": "garch_long_run_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Tome a esperança incondicional E[·] em ambos os lados de σ²_t = ω + α·ε²_{t-1} + β·σ²_{t-1}, usando a Lei das Expectativas Iteradas E[ε²_{t-1}] = E[E[σ²_{t-1}z²_{t-1}|I_{t-2}]] = E[σ²_{t-1}]:",
+              "options": [
+                {
+                  "label": "E[σ²_t] = ω + α·E[σ²_{t-1}] + β·E[σ²_{t-1}]",
+                  "isCorrect": true,
+                  "explanation": "Exato! Como E[z²_{t-1}] = 1, a esperança incondicional de ε²_{t-1} iguala exatamente E[σ²_{t-1}]!"
+                },
+                {
+                  "label": "E[σ²_t] = ω + β·E[σ²_{t-1}]  (pois E[ε_{t-1}] = 0)",
+                  "isCorrect": false,
+                  "explanation": "Cuidado! E[ε] = 0, mas E[ε²] = Var(ε) = E[σ²] ≠ 0!"
+                }
+              ],
+              "revealedLine": "E[σ²_t] = ω + (α + β)·E[σ²_{t-1}]"
+            },
+            {
+              "prompt": "Passo 2: Sob estacionariedade em covariância, E[σ²_t] = E[σ²_{t-1}] = σ̄². Isole σ̄²:",
+              "options": [
+                {
+                  "label": "σ̄²·(1 − α − β) = ω  ⇒  σ̄² = ω / (1 − α − β)   (exige α + β < 1 para σ̄² > 0 finito!)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! A soma (α + β) mede a persistência da volatilidade: se α + β = 0,98, choques de pânico na bolsa levam meses para dissipar!"
+                },
+                {
+                  "label": "σ̄² = ω / (1 + α + β)",
+                  "isCorrect": false,
+                  "explanation": "Ao passar +(α + β)σ̄² para a esquerda, o sinal fica NEGATIVO: (1 − α − β)!"
+                }
+              ],
+              "revealedLine": "σ̄² = ω / (1 − α − β)  (estacionário ⇔ α + β < 1) ∎"
+            }
+          ],
+          "qedConclusion": "A mesma álgebra prova que a previsão de variância h passos à frente converge exponencialmente à taxa (α + β)^h para σ̄²!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d18_l2_b2",
+          "guruPrompt": "CHECKPOINT QUANT (GARCH 1,1): Um fundo estima um GARCH(1,1) sobre retornos percentuais diários com parâmetros ω = 0,20, α = 0,10 e β = 0,80. Qual é a variância incondicional de longo prazo σ̄² = ω / (1 − α − β)?",
+          "unit": "σ̄²",
+          "minVal": 0.5,
+          "maxVal": 5.0,
+          "step": 0.25,
+          "correctAnswer": 2.0,
+          "tolerance": 0.05,
+          "resolutionSteps": "1 − α − β = 1 − 0,10 − 0,80 = 0,10. σ̄² = ω / 0,10 = 0,20 / 0,10 = 2,00 (desvio-padrão diário de longo prazo = √2 ≈ 1,41%!).",
+          "successReaction": "Precisão de desk quantitativo! 🎯 Como α + β = 0,90 < 1, a variância reverte à média de longo prazo σ̄² = 2,00!",
+          "errorReaction": "Divida ω (0,20) por (1 − 0,10 − 0,80) = 0,10 ⇒ σ̄² = 2,00!",
+          "conceptTag": "garch_long_run_var_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d18_l2_b3",
+          "guruIntro": "Exame de Qualificação — ARIMA/Box-Jenkins, ADF vs. KPSS, Quebra Estrutural (Perron), ARCH/GARCH & Leverage Effect!",
+          "blockId": "qual_d18_01"
+        }
+      ]
+    },
+    {
+      "id": "d18_l3",
+      "departmentId": "d18",
+      "orderInDepartment": 3,
+      "title": "Espaço de Estados, Filtro de Kalman & Markov-Switching (Hamilton)",
+      "subtitle": "Extrair Variáveis Latentes (r*, PIB Potencial, Beta Dinâmico) & Regimes de Recessão",
+      "everydayTheme": "Como o Fed estima a taxa de juros neutra r* invisível e como detectar o início de uma recessão",
+      "canonicalBook": "James Hamilton (Cap. 13 & 22; Econometrica, 1989) · Harvey · Holston, Laubach & Williams (2017)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 130,
+      "conceptKey": "kalman_filter_markov_switching",
+      "guruGreeting": "As duas variáveis mais importantes da política monetária — o **PIB Potencial (`Y*`)** e a **Taxa Natural de Juros (`r*`)** — NÃO são observadas diretamente em nenhum relatório do IBGE! Como os bancos centrais as estimam em tempo real? Com o **Filtro de Kalman** (o mesmo algoritmo que guiou a Apollo 11 à Lua)!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d18_l3_b1",
+          "everydayTag": "🛰️ Da Apollo 11 ao PIB Potencial (Kalman) & Regimes de Hamilton (1989)",
+          "guruMessage": "Um modelo em **Espaço de Estados** tem duas equações:\n1️⃣ **Equação de Observação:** liga o que vemos com ruído (`y_t`, ex: PIB observado) ao estado invisível (`ξ_t`, ex: tendência + ciclo);\n2️⃣ **Equação de Transição:** descreve como o estado invisível evolui no tempo (`ξ_t = F·ξ_{t-1} + v_t`).\n\nA cada trimestre, o **Filtro de Kalman** faz previsão e atualização Bayesiana ótima usando o **Ganho de Kalman (`K_t`)**: se a medição nova tem muito ruído, confia mais no modelo; se o sinal é limpo, atualiza forte o estado (ex: modelo Holston-Laubach-Williams para `r*` ou Betas variantes no tempo no CAPM)!\n\nJá **James Hamilton (Econometrica, 1989)** criou o **Markov-Switching**: em vez de um estado contínuo, a economia salta discretamente entre regimes ocultos (ex: Regime 1 = Expansão; Regime 2 = Recessão/Crise) regidos por uma matriz de probabilidades de transição `P = [p_11, p_12; p_21, p_22]` — produzindo probabilidades filtradas em tempo real de recessão!",
+          "quickReplies": ["Diferença entre Filtro de Kalman (tempo t) vs. Suavizador (toda amostra T)?", "Seguir para Johansen, BVAR & Diebold-Mariano! 🏆"],
+          "mathProof": "Espaço de Estados: y_t = H'ξ_t + w_t (w_t ~ N(0, R)); ξ_t = Fξ_{t-1} + v_t (v_t ~ N(0, Q)). Atualização: ξ̂_{t|t} = ξ̂_{t|t-1} + K_t·(y_t − H'ξ̂_{t|t-1}). Sob erros gaussianos, o Filtro de Kalman é o estimador de mínimo erro quadrático médio (MMSE) exato e entrega a log-verossimilhança exata por decomposição de erros de previsão!"
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d18_l3_b2",
+          "guruIntro": "Síntese dos dois grandes modelos de variáveis latentes em Macro & Finanças:",
+          "title": "Filtro de Kalman (Estado Contínuo) vs. Markov-Switching (Regime Discreto)",
+          "formula": "Kalman: ξ̂_{t|t} = ξ̂_{t|t-1} + K_t·(y_t − ŷ_{t|t-1})   |   Filtro usa I_t; Suavizador usa I_T\nHamilton (1989): y_t = μ(S_t) + φ(y_{t-1} − μ(S_{t-1})) + ε_t,   S_t ∈ {Expansão, Recessão}",
+          "intuitionBridge": "O **Filtro** (`ξ̂_{t|t}`) usa apenas informação disponível até a data `t` (essencial para decisões em tempo real e trading sem *look-ahead bias*); o **Suavizador** (`ξ̂_{t|T}`) usa toda a amostra histórica para reconstruir o passado com máxima precisão!",
+          "canonicalReference": "James Hamilton (Cap. 13 & 22) · Holston, Laubach & Williams (JIE, 2017)",
+          "continuePrompt": "Fechar Séries Temporais com Johansen, BVAR & Diebold-Mariano! 🎓"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d18_l3_b3_kalman_calc",
+          "guruPrompt": "CÁLCULO NA MÃO (Atualização do Filtro de Kalman): A previsão prévia do Banco Central para a taxa neutra oculta era r*_{t|t-1} = 4,0%. Sai um novo dado macro observado y_t = 5,0% (surpresa/inovação = +1,0 p.p.), e o Ganho de Kalman ótimo é K_t = 0,30. Qual é a nova estimativa filtrada r*_{t|t} = r*_{t|t-1} + K_t·(y_t − r*_{t|t-1}) (em %)?",
+          "unit": "%",
+          "minVal": 3.5,
+          "maxVal": 5.5,
+          "step": 0.1,
+          "correctAnswer": 4.3,
+          "tolerance": 0.05,
+          "hint": "Atualize a previsão prévia (4,0%) somando K_t (0,30) × inovação (5,0% − 4,0%)!",
+          "resolutionSteps": "Inovação = 5,0 − 4,0 = +1,0 p.p. r*_{t|t} = 4,0 + 0,30 × 1,0 = 4,3% (os 70% restantes do salto foram atribuídos a ruído transitório de medição!).",
+          "successReaction": "Precisão de pesquisa do Fed! 🎯 O Ganho de Kalman K_t = 0,30 separa automaticamente sinal persistente (30%) de ruído transitório (70%)!",
+          "errorReaction": "Faça 4,0 + 0,30 × (5,0 − 4,0) = 4,3%!",
+          "conceptTag": "kalman_update_calc"
+        }
+      ]
+    },
+    {
+      "id": "d18_l4",
+      "departmentId": "d18",
+      "orderInDepartment": 4,
+      "title": "Exame Depto XVIII: Johansen, BVAR (Minnesota Prior) & Previsão (Diebold-Mariano)",
+      "subtitle": "Posto de Cointegração, Regularização Bayesiana em VARs Grandes & Validação Out-of-Sample",
+      "everydayTheme": "Como prever inflação/PIB com 20 variáveis sem estourar graus de liberdade e provar que um modelo vence outro",
+      "canonicalBook": "Johansen (1991) · Lütkepohl · Doan, Litterman & Sims (1984) · Diebold & Mariano (JBES, 1995)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 140,
+      "isBossExam": true,
+      "conceptKey": "johansen_bvar_diebold_mariano",
+      "guruGreeting": "Fechamos o 18º Departamento da Faculdade Portátil com as três ferramentas finais de qualquer equipe de Pesquisa Macroeconômica ou Hedge Fund Quant: **Johansen**, **BVAR (Minnesota Prior)** e o **Teste de Diebold-Mariano**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d18_l4_b1",
+          "everydayTag": "🎯 Maldição da Dimensionalidade em VARs & Validação Out-of-Sample",
+          "guruMessage": "1️⃣ **Cointegração Multivariada (Johansen):** com `k ≥ 3` séries I(1), o teste de Engle-Granger falha porque podem existir até `k − 1` vetores de cointegração! **Søren Johansen** testa o **posto `r`** da matriz `Π = αβ'` no VECM via **Teste do Traço** e do **Máximo Autovalor** (`r = 0`: sem cointegração; `0 < r < k`: `r` relações de equilíbrio de longo prazo; `r = k`: todas as séries já são estacionárias I(0)!).\n\n2️⃣ **BVAR com Prior de Minnesota (Litterman):** um VAR clássico com 15 variáveis e 4 defasagens tem `15 × 60 = 900` parâmetros — superajusta ruído (*overfitting*) e gera previsões péssimas! O **Bayesian VAR (Minnesota Prior)** encolhe (*shrinkage*) os coeficientes em direção a um Passeio Aleatório (média 1 no 1º lag próprio, 0 nos demais, com variância menor em lags mais longos!), gerando previsões imbatíveis em macroeconomia!\n\n3️⃣ **Avaliação de Previsões (Diebold-Mariano 1995):** ter R² alto dentro da amostra não vale nada! Avaliamos sempre **Out-of-Sample** (janela rolante/expansiva, zero vazamento de futuro) e aplicamos o **Teste de Diebold-Mariano** sobre a série de diferenciais de perda `d_t = L(e_{1,t}) − L(e_{2,t})` (com erros HAC pela autocorrelação dos erros multi-passos!) para testar se o Modelo A supera estatisticamente o Modelo B!",
+          "quickReplies": ["Que fechamento espetacular para os 18 Departamentos! 🏆", "Encarar o Exame Final de Séries Temporais Avançadas! 🎓"],
+          "mathProof": "Johansen VECM: Δy_t = Π·y_{t-1} + ∑ Γ_i Δy_{t-i} + ε_t, onde rank(Π) = r é o número de vetores de cointegração (Π = αβ'). Diebold-Mariano: DM = d̄ / √(V̂_HAC(d̄)) → N(0,1) sob H₀: E[d_t] = 0."
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d18_l4_b2",
+          "guruIntro": "Exame Final do Depto XVIII — Filtro de Kalman, Markov-Switching (Hamilton), Cointegração de Johansen, BVAR (Minnesota Prior) & Diebold-Mariano!",
+          "blockId": "qual_d18_02"
+        }
+      ]
+    }
+  ]
+}

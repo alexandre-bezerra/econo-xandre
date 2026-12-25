@@ -1,0 +1,334 @@
+{
+  "id": "d3",
+  "order": 3,
+  "code": "DEPTO III",
+  "shortName": "Micro Avanç.",
+  "title": "Microeconomia Avançada (MWG)",
+  "subtitle": "Mas-Colell, Whinston & Green · Dualidade, Firma, IO & Equilíbrio Geral",
+  "canonicalBib": "Mas-Colell, Whinston & Green · Jehle & Reny · Tirole · Rubinstein",
+  "description": "Padrão MIT 14.121 / Harvard Ec 2010a: Teorema de Debreu, Dualidade completa (Roy, Shephard, Slutsky), Preferência Revelada (WARP/GARP/Afriat), Produção & Hotelling, Oligopólio & Screening de 2º grau (Mussa-Rosen), Equilíbrio Geral Arrow-Debreu, SMD, Rothschild-Stiglitz & Holmström.",
+  "accentHex": "#7C3AED",
+  "secondaryHex": "#5B21B6",
+  "lessons": [
+    {
+      "id": "d3_l1",
+      "departmentId": "d3",
+      "orderInDepartment": 1,
+      "title": "Debreu, Dualidade, Matriz de Slutsky & Teorema de Afriat",
+      "subtitle": "V(p,w), e(p,u), Roy, Shephard, Concavidade & Preferência Revelada (GARP)",
+      "everydayTheme": "Café expresso na padaria, dados de scanner de supermercado e a arquitetura da Dualidade",
+      "canonicalBook": "Mas-Colell, Whinston & Green (Cap. 1–3) · Varian (Afriat 1967)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 105,
+      "conceptKey": "consumer_theory",
+      "guruGreeting": "Entramos no núcleo de **Mas-Colell, Whinston & Green (Cap. 1–3)** — equivalente a MIT 14.121! Vamos da padaria e de dados reais de supermercado até o Teorema de Debreu, Identidade de Roy, Lema de Shephard, Matriz de Slutsky e o Teorema de Afriat (GARP)!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d3_l1_b1",
+          "everydayTag": "🥐 Padaria + Dados de Scanner (Walmart/Nielsen)",
+          "guruMessage": "Quando o café dobra de preço na padaria, você faz dois movimentos simultâneos: troca café por pão de queijo (**Efeito Substituição**) e sente seus R$ 20 comprarem menos (**Efeito Renda**).\n\nComo você substitui bens, o gasto mínimo e(p,u) para manter o mesmo bem-estar cresce MENOS que linearmente no preço do café — essa 'dobra para baixo' é a **concavidade de e(p,u)**, que garante que a Matriz de Slutsky D²_p e(p,u) seja simétrica e negativa semidefinida!\n\nNa prática de mercado (economistas da Amazon/Nielsen), como nunca observamos a função utilidade, testamos se compras reais são compatíveis com maximização de utilidade usando o **Axioma Generalizado da Preferência Revelada (GARP — Teorema de Afriat)**!",
+          "quickReplies": ["Nunca vi concavidade e Afriat conectados assim! 🤯", "Quero testar Slutsky no gráfico agora!"],
+          "extraAnalogy": "Preferências lexicográficas são como dicionário: você olha só o bem 1 e só desempata no bem 2. São racionais (completas e transitivas), mas quebram continuidade — impedindo função utilidade real (Teorema de Debreu)!",
+          "mathProof": "D_p x(p,w) = D_p h(p,u) − D_w x(p,w)·x(p,w)ᵀ. Simetria de Slutsky: ∂h_i/∂p_j = ∂h_j/∂p_i (Teorema de Young em e(p,u)).",
+          "nuanceTrap": "WARP equivale a racionalizabilidade apenas com L = 2 bens! Para L ≥ 3 bens, exige-se SARP (demanda unívoca) ou GARP (correspondência de demanda — Afriat 1967)!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d3_l1_b2",
+          "guruQuestion": "Caso real de Política Pública: o governo cria um imposto sobre gasolina e quer devolver um cheque fixo (lump-sum) exato para deixar uma família com o MESMO nível de bem-estar anterior (Variação Compensadora — VC). Se o governo calcular o cheque apenas multiplicando o aumento do preço pelo consumo ANTIGO de gasolina (índice de Laspeyres), esse cheque vai:",
+          "conceptTag": "compensating_variation_concavity",
+          "options": [
+            {
+              "text": "SUPERCOMPENSAR a família (cheque maior que a VC real), porque ignora que a família substituirá parte da gasolina por transporte público/etanol (concavidade de e(p,u))!",
+              "isOptimal": true,
+              "guruReaction": "Brilhante! 🏆 Pela concavidade de e(p,u): e(p¹, u⁰) − e(p⁰, u⁰) ≤ (p¹ − p⁰)·h(p⁰, u⁰)! A aproximação linear de Laspeyres sempre fica ACIMA da função dispêndio côncava — superestimando a perda de bem-estar!"
+            },
+            {
+              "text": "Subcompensar a família, pois a concavidade de e(p,u) faz o gasto crescer mais rápido que os preços",
+              "isOptimal": false,
+              "guruReaction": "Inverso! Concavidade significa curva dobrando PARA BAIXO (abaixo da reta tangente): como a família ajusta a cesta substituindo o bem caro, precisa de MENOS dinheiro do que o índice de cesta fixa!"
+            }
+          ],
+          "mathProof": "Concavidade de e(p,u): e(p¹,u⁰) ≤ e(p⁰,u⁰) + ∇_p e(p⁰,u⁰)·(p¹−p⁰) = w⁰ + (p¹−p⁰)·x⁰."
+        },
+        {
+          "type": "graph_experiment",
+          "id": "d3_l1_b3",
+          "guruPrompt": "Reduza Px ou aumente a Renda M no gráfico Cobb-Douglas até x* ≥ 6,5 e acompanhe a decomposição de Slutsky em tempo real!",
+          "graphType": "CONSUMER_CHOICE",
+          "initialParams": { "consumerIncome": 100, "consumerPriceX": 10, "consumerPriceY": 10 },
+          "target": {
+            "consumerRequireHigherX": true,
+            "targetDescription": "Reduza Px ou aumente M até o ótimo tangente atingir x* ≥ 6,5."
+          },
+          "successReaction": "Perfeito! A tangência TMS = Px/Py se reestabelece numa curva de indiferença superior.",
+          "retryReaction": "Reduza Px ou eleve a Renda M até x* superar 6,5!",
+          "conceptTag": "consumer_slutsky"
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d3_l1_b4",
+          "guruIntro": "Síntese da Dualidade em Mas-Colell (Cap. 3) + Fronteira Empírica:",
+          "title": "Dualidade Completa, Variação Compensadora & Afriat",
+          "formula": "Roy: x_i(p,w) = −(∂V/∂p_i)/(∂V/∂w)   |   Shephard: h_i(p,u) = ∂e(p,u)/∂p_i\nSlutsky: ∂x_i/∂p_j = ∂h_i/∂p_j − x_j·(∂x_i/∂w)\nVC = e(p¹, u⁰) − e(p⁰, u⁰) ≤ (p¹ − p⁰)·x⁰ (viés de Laspeyres!)",
+          "intuitionBridge": "A concavidade de e(p,u) explica num único golpe: (1) efeito substituição negativo, (2) viés de superestimação do IPCA/CPI e (3) por que compensar pela cesta antiga gera ganho líquido!",
+          "canonicalReference": "Mas-Colell, Whinston & Green (Cap. 3) · Afriat (1967)",
+          "continuePrompt": "Encarar o Exame de Qualificação (MWG)! 🏛️"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d3_l1_b4_proof",
+          "title": "Demonstração: Equação de Slutsky via Dualidade (MWG Cap. 3)",
+          "theoremStatement": "Partindo da identidade dual h_i(p, u) ≡ x_i(p, e(p, u)), derive a Equação de Slutsky: ∂x_i/∂p_j = ∂h_i/∂p_j − x_j·(∂x_i/∂w).",
+          "canonicalReference": "Mas-Colell, Whinston & Green (Prop. 3.G.3)",
+          "conceptTag": "slutsky_equation_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Diferencie ambos os lados de h_i(p, u) = x_i(p, e(p, u)) em relação ao preço p_j usando a Regra da Cadeia:",
+              "options": [
+                {
+                  "label": "∂h_i/∂p_j = ∂x_i/∂p_j + (∂x_i/∂w) · (∂e(p,u)/∂p_j)",
+                  "isCorrect": true,
+                  "explanation": "Exato! p_j entra diretamente em x_i(p, w) e indiretamente através da renda compensada w = e(p, u)!"
+                },
+                {
+                  "label": "∂h_i/∂p_j = ∂x_i/∂p_j − (∂x_i/∂w) · p_j",
+                  "isCorrect": false,
+                  "explanation": "A derivada do 2º argumento pela regra da cadeia é +(∂x_i/∂w)·(∂e/∂p_j)!"
+                }
+              ],
+              "revealedLine": "∂h_i/∂p_j = ∂x_i/∂p_j + (∂x_i/∂w)·(∂e(p,u)/∂p_j)"
+            },
+            {
+              "prompt": "Passo 2: Qual teorema clássico substitui o termo ∂e(p, u)/∂p_j?",
+              "options": [
+                {
+                  "label": "Lema de Shephard: ∂e(p,u)/∂p_j = h_j(p,u) = x_j(p,w) no ótimo!",
+                  "isCorrect": true,
+                  "explanation": "Elegância pura! Pelo Teorema do Envelope (Lema de Shephard), ∂e/∂p_j é exatamente a quantidade ótima consumida do bem j!"
+                },
+                {
+                  "label": "Identidade de Roy: ∂e(p,u)/∂p_j = −V(p,w)",
+                  "isCorrect": false,
+                  "explanation": "Roy atua sobre a utilidade indireta V(p,w); na função dispêndio e(p,u), aplicamos o Lema de Shephard!"
+                }
+              ],
+              "revealedLine": "Por Shephard (∂e/∂p_j = x_j): ∂h_i/∂p_j = ∂x_i/∂p_j + x_j·(∂x_i/∂w)"
+            },
+            {
+              "prompt": "Passo 3: Isole o efeito total marshalliano ∂x_i/∂p_j:",
+              "options": [
+                {
+                  "label": "∂x_i/∂p_j = ∂h_i/∂p_j − x_j·(∂x_i/∂w)   (Efeito Substituição + Efeito Renda)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Como ∂h_i/∂p_i ≤ 0 sempre, um bem de Giffen (∂x_i/∂p_i > 0) só pode existir se for fortemente INFERIOR (∂x_i/∂w < 0) com alto peso x_i!"
+                },
+                {
+                  "label": "∂x_i/∂p_j = ∂h_i/∂p_j + x_j·(∂x_i/∂w)",
+                  "isCorrect": false,
+                  "explanation": "Ao passar +x_j(∂x_i/∂w) para o outro lado, o sinal fica NEGATIVO!"
+                }
+              ],
+              "revealedLine": "∂x_i/∂p_j = ∂h_i/∂p_j − x_j·(∂x_i/∂w) ∎"
+            }
+          ],
+          "qedConclusion": "A Equação de Slutsky conecta o que observamos no mundo real (demanda marshalliana x_i) com a teoria pura de substituição (demanda hicksiana h_i, derivada de e(p,u) côncava)."
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d3_l1_b4_num",
+          "guruPrompt": "CÁLCULO NA MÃO (Lagrangiano Cobb-Douglas): Um consumidor maximiza U(x, y) = x^{0,25} · y^{0,75} com renda w = R$ 400 e preços p_x = R$ 5 e p_y = R$ 15. Calcule a demanda marshalliana ótima x*(p, w) em unidades:",
+          "unit": "unid.",
+          "minVal": 0,
+          "maxVal": 60,
+          "step": 2,
+          "correctAnswer": 20,
+          "tolerance": 0.5,
+          "hint": "Iguale TMS = (0,25/0,75)·(y/x) = p_x/p_y = 5/15 ⇒ y = x. Substitua na restrição 5x + 15y = 400 (ou use o atalho x* = α·w / p_x)!",
+          "resolutionSteps": "Em Cobb-Douglas U = x^α y^{1−α}, x* = α·w / p_x = (0,25 × 400) / 5 = 100 / 5 = 20 unidades (e y* = 0,75×400/15 = 20).",
+          "successReaction": "Exato! 🎯 x* = 20 unidades (e note que pela propriedade Cobb-Douglas a fração da renda gasta em x é constante = 25%)!",
+          "errorReaction": "Use TMS = (1/3)(y/x) = 5/15 = 1/3 ⇒ y = x; em 5x + 15x = 400 ⇒ 20x = 400 ⇒ x* = 20!",
+          "conceptTag": "cobb_douglas_lagrangian_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d3_l1_b5",
+          "guruIntro": "Exame de Qualificação — Microeconomia Avançada (MWG Cap. 1–3)!",
+          "blockId": "qual_d3_01"
+        }
+      ]
+    },
+    {
+      "id": "d3_l2",
+      "departmentId": "d3",
+      "orderInDepartment": 2,
+      "title": "Produção, Hotelling, Oligopólio & Precificação Não-Linear",
+      "subtitle": "Convexidade de π(p), Cournot/Stackelberg/Bertrand, Screening 2º Grau & Bundling",
+      "everydayTheme": "Passagem aérea, planos SaaS (Freemium/Pro/Enterprise), Microsoft Office e postos rivais",
+      "canonicalBook": "Mas-Colell (Cap. 5, 12) · Tirole (Industrial Organization) · Mussa-Rosen",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 105,
+      "conceptKey": "market_structures",
+      "guruGreeting": "Como empresas de SaaS desenham planos Basic/Pro/Enterprise, por que a Microsoft vende Word+Excel em pacote (Bundling) e por que companhias aéreas pioram a classe econômica de propósito? Bem-vindo a Tirole & Mas-Colell!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d3_l2_b1",
+          "everydayTag": "💻 Planos SaaS & Venda Casada (Bundling)",
+          "guruMessage": "Em precificação corporativa real (SaaS, aviação, telecom), você NÃO sabe qual cliente pagaria R$ 500 e qual pagaria R$ 100. Solução de **Mussa-Rosen (Screening de 2º grau)**: desenhe um menu de planos!\n\nO plano **Enterprise** entrega qualidade EFICIENTE (**no distortion at the top**) e deixa 'renda informacional' ao cliente premium; já o plano **Básico** tem limitações artificiais (distorção na base) para impedir canibalização!\n\nE o **Bundling (Pacote Word + Excel)**? Quando a disposição a pagar por dois bens tem correlação baixa ou negativa entre clientes, vender o pacote reduz a dispersão das valorações — permitindo extrair muito mais excedente do que vendendo separado!",
+          "quickReplies": ["Isso explica TODO o pricing de software moderno! 🤯", "Quero testar um caso de Bertrand vs. Capacidade!"],
+          "mathProof": "Hotelling: ∇π(p) = y(p), π(p) convexa ⇒ ∂y_j/∂p_j ≥ 0 sempre. Lerner: (P−CMg)/P = 1/|ε_p|.",
+          "nuanceTrap": "No Paradoxo de Bertrand (P = CMg com 2 firmas), basta adicionar RESTRIÇÃO DE CAPACIDADE (Kreps & Scheinkman, 1983) para que o jogo em 2 estágios (1º capacidade, 2º preço) reproduza exatamente o resultado de COURNOT!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d3_l2_b2",
+          "guruQuestion": "Caso de Pricing Executivo (Kreps-Scheinkman & Tirole): duas companhias aéreas competem na mesma rota cobrando preços (Bertrand), mas com número fixo de assentos/aviões (capacidade limitada). O preço de equilíbrio vai colapsar para o custo marginal de R$ 40/passageiro?",
+          "conceptTag": "kreps_scheinkman_capacity",
+          "options": [
+            {
+              "text": "NÃO! Com restrição de capacidade prévia, a competição em preços reproduz margens positivas equivalentes ao equilíbrio de Cournot (Teorema de Kreps-Scheinkman)!",
+              "isOptimal": true,
+              "guruReaction": "Exato! 🏆 Uma companhia não consegue atender 100% da demanda sozinha se cortar o preço, logo a rival não precisa guerrear até P = CMg — por isso capacidade instalada define o poder de preço em aviação, hotéis e semicondutores!"
+            },
+            {
+              "text": "Sim, qualquer competição via preços sempre derruba o preço para P = CMg",
+              "isOptimal": false,
+              "guruReaction": "Esse é o Paradoxo de Bertrand puro (sem limite de capacidade, bens idênticos e jogo único). Restrição de capacidade, diferenciação (Hotelling) ou interação repetida restauram margens positivas!"
+            }
+          ]
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d3_l2_b3",
+          "guruPrompt": "Regra de mark-up de Lerner: uma farmacêutica monopolista tem CMg constante = R$ 30 e enfrenta demanda isoelástica |ε_p| = 2,5. Calcule o preço ótimo P* (em R$):",
+          "unit": "R$",
+          "minVal": 30,
+          "maxVal": 90,
+          "step": 2,
+          "correctAnswer": 50,
+          "tolerance": 1,
+          "resolutionSteps": "P* = CMg / (1 − 1/|ε_p|) = 30 / (1 − 0,4) = R$ 50.",
+          "successReaction": "Exato! Mark-up ótimo resulta em P* = R$ 50 (Índice de Lerner = 40%).",
+          "errorReaction": "Use P = CMg ÷ (1 − 1/|ε_p|) = 30 ÷ 0,6 = R$ 50!",
+          "conceptTag": "monopoly_markup"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d3_l2_b3_proof",
+          "title": "Derivação: Equilíbrio Simétrico de Cournot com N Firmas",
+          "theoremStatement": "Com demanda inversa P(Q) = a − bQ e N firmas idênticas de custo marginal constante c, prove que q_i* = (a − c) / [b(N + 1)].",
+          "canonicalReference": "Mas-Colell (Cap. 12) · Tirole (Cap. 5)",
+          "conceptTag": "cournot_n_firms_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Escreva a CPO de maximização de lucro da firma i, tomando Q_{−i} = ∑_{j≠i} q_j como dado:",
+              "givenExpression": "π_i(q_i, Q_{−i}) = [a − b(q_i + Q_{−i}) − c] · q_i",
+              "options": [
+                {
+                  "label": "∂π_i/∂q_i = a − c − 2b·q_i − b·Q_{−i} = 0",
+                  "isCorrect": true,
+                  "explanation": "Exato! Derivando −b·q_i² surge −2b·q_i!"
+                },
+                {
+                  "label": "∂π_i/∂q_i = a − c − b·q_i − b·Q_{−i} = 0",
+                  "isCorrect": false,
+                  "explanation": "Esqueceu o fator 2 na derivada de −b·q_i² (que reflete o efeito do preço cair sobre todas as unidades já vendidas pela firma i)!"
+                }
+              ],
+              "revealedLine": "CPO: a − c − 2b·q_i − b·Q_{−i} = 0"
+            },
+            {
+              "prompt": "Passo 2: Pela simetria das N firmas, cada rival produz q*, logo Q_{−i} = (N − 1)·q*. Substitua na CPO e isole q*:",
+              "options": [
+                {
+                  "label": "a − c = b·[2 + (N − 1)]·q* = b·(N + 1)·q*  ⇒  q* = (a − c) / [b(N + 1)]",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Observe o limite: quando N = 1 temos Monopólio (a−c)/2b; quando N → ∞, Q = Nq* → (a−c)/b e P* → c (Competição Perfeita)!"
+                },
+                {
+                  "label": "q* = (a − c) / [b·N]",
+                  "isCorrect": false,
+                  "explanation": "Some 2 + (N − 1) = N + 1 no coeficiente de q*!"
+                }
+              ],
+              "revealedLine": "Simetria (Q_{−i}=(N−1)q*): q* = (a−c)/[b(N+1)]  ⇒  lim_{N→∞} P* = c ∎"
+            }
+          ],
+          "qedConclusion": "Cournot conecta continuamente o Monopólio (N = 1) à Competição Perfeita (N → ∞): cada nova entrante reduz o mark-up e aproxima o preço do custo marginal!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d3_l2_b3_stack",
+          "guruPrompt": "CÁLCULO NA MÃO (Duopólio de Stackelberg): Demanda P = 100 − (q_L + q_S) e CMg = 10 para ambas as firmas. A seguidora responde com q_S(q_L) = (90 − q_L)/2. Substitua no lucro da líder π_L = (P − 10)q_L e calcule a quantidade ótima da LÍDER q_L*:",
+          "unit": "unid.",
+          "minVal": 15,
+          "maxVal": 75,
+          "step": 5,
+          "correctAnswer": 45,
+          "tolerance": 1,
+          "hint": "P − 10 = 90 − q_L − (90 − q_L)/2 = (90 − q_L)/2. Logo π_L = ½·(90q_L − q_L²). Derive em q_L e iguale a zero!",
+          "resolutionSteps": "π_L = ½·(90q_L − q_L²) ⇒ dπ_L/dq_L = ½·(90 − 2q_L) = 0 ⇒ q_L* = 45 (vs. 30 em Cournot!). A seguidora produz q_S* = 22,5.",
+          "successReaction": "Brilhante! 🏆 A líder produz 45 unidades (+50% acima de Cournot!) comprometendo-se primeiro — vantagem estratégica de 1º movimento!",
+          "errorReaction": "Substitua q_S = (90 − q_L)/2 em π_L = (90 − q_L − q_S)q_L = ½(90q_L − q_L²) e derive: 90 − 2q_L = 0 ⇒ q_L* = 45!",
+          "conceptTag": "stackelberg_leader_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d3_l2_b4",
+          "guruIntro": "Exame de Qualificação — Produção, Hotelling, Oligopólio & Screening de 2º Grau!",
+          "blockId": "qual_d3_02"
+        }
+      ]
+    },
+    {
+      "id": "d3_l3",
+      "departmentId": "d3",
+      "orderInDepartment": 3,
+      "title": "Exame Depto III: Equilíbrio Geral Arrow-Debreu, SMD & Contratos",
+      "subtitle": "Teoremas do Bem-Estar, Mercados Incompletos, Rothschild-Stiglitz & Holmström-Milgrom",
+      "everydayTheme": "Bônus de CEO (avaliação relativa), planos de saúde (cream-skimming) e multitarefas",
+      "canonicalBook": "Mas-Colell, Whinston & Green (Cap. 13–17) · Bolton & Dewatripont",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "isBossExam": true,
+      "conceptKey": "market_failures",
+      "guruGreeting": "Topo da Microeconomia (MWG Cap. 13–17): Arrow-Debreu, Sonnenschein-Mantel-Debreu, Screening de Seguros e a Teoria Moderna de Contratos (Holmström-Milgrom)!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d3_l3_b1",
+          "everydayTag": "👔 Bônus de CEO & Problema de Multitarefa",
+          "guruMessage": "Dois insights de Nobel que todo gestor precisa dominar:\n1️⃣ **Princípio da Informatividade (Holmström, 1979):** compare o bônus do CEO com o desempenho dos concorrentes (avaliação relativa) para filtrar sorte macroeconômica e premiar esforço real!\n2️⃣ **Multitarefa (Holmström & Milgrom, 1991):** se um professor ou médico tem duas tarefas — uma fácil de medir (nota em teste padrão / número de cirurgias) e outra difícil de medir (pensamento crítico / cuidado humano) — pagar bônus agressivo só pela métrica fácil DESTRÓI a qualidade na tarefa não-medida! Por isso contratos ótimos sob multitarefa usam incentivos de BAIXA potência (salário mais fixo)!",
+          "quickReplies": ["Isso explica por que metas mal desenhadas destroem empresas! 🤯", "Vamos testar o Exame de Equilíbrio Geral & Contratos!"],
+          "nuanceTrap": "O 1º Teorema do Bem-Estar NÃO exige convexidade das preferências (só não-saciação local!). Já o 2º Teorema exige convexidade (Teorema do Hiperplano Separador)!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d3_l3_b2",
+          "guruQuestion": "Caso de Seguros (Rothschild & Stiglitz, 1976): em um mercado competitivo de seguros de saúde onde a seguradora não observa quem é alto ou baixo risco, o que ocorre se todas as seguradoras tentarem oferecer um único contrato 'médio' (equilíbrio pooling) para todo mundo?",
+          "conceptTag": "rothschild_stiglitz_cream_skimming",
+          "options": [
+            {
+              "text": "O equilíbrio pooling SEMPRE colapsa: uma seguradora rival oferece um contrato com franquia maior e preço menor que atrai só os saudáveis ('cream-skimming'), dando prejuízo às demais!",
+              "isOptimal": true,
+              "guruReaction": "Exato! 🏆 Rothschild & Stiglitz provaram que equilíbrio pooling NUNCA existe em seguros competitivos — e quando há muitos clientes saudáveis, nem sequer existe equilíbrio separador de Nash em estratégias puras!"
+            },
+            {
+              "text": "O equilíbrio pooling é sempre estável e eficiente de Pareto",
+              "isOptimal": false,
+              "guruReaction": "Um rival sempre pode desenhar um contrato com menos cobertura e prêmio mais baixo (cruzando as curvas de indiferença dos tipos) para 'desnatar' apenas os clientes de baixo risco!"
+            }
+          ]
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d3_l3_b3",
+          "guruIntro": "Exame Final do Depto III — Arrow-Debreu, SMD, Spence, Rothschild-Stiglitz & Holmström!",
+          "blockId": "qual_d3_03"
+        }
+      ]
+    }
+  ]
+}

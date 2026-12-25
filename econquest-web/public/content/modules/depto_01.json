@@ -1,0 +1,367 @@
+{
+  "id": "d1",
+  "order": 1,
+  "code": "DEPTO I",
+  "shortName": "Fundamentos",
+  "title": "Fundamentos & Economia do Cotidiano",
+  "subtitle": "Intuição Econômica, Incentivos & Escolha Intertemporal",
+  "canonicalBib": "Mankiw · Varian · Thaler · Gneezy & Rustichini",
+  "description": "Escassez, custo de oportunidade, sunk cost, inflação e Equação de Fisher exata, crowding-out motivacional, pensamento na margem e escolha intertemporal.",
+  "accentHex": "#16A34A",
+  "secondaryHex": "#0D9488",
+  "lessons": [
+    {
+      "id": "d1_l1",
+      "departmentId": "d1",
+      "orderInDepartment": 1,
+      "title": "Escassez, Sunk Cost & Escolha Intertemporal",
+      "subtitle": "Por que toda escolha tem um boleto invisível",
+      "everydayTheme": "Ingresso grátis, cinema ruim e poupança ao longo da vida",
+      "canonicalBook": "Varian · Mankiw · Mas-Colell (Cap. 1–2)",
+      "difficulty": "INICIANTE",
+      "xpReward": 65,
+      "conceptKey": "opportunity_cost",
+      "guruGreeting": "Bem-vindo à Faculdade Portátil! Senta aqui que vamos desmontar o boleto invisível de todas as escolhas — da sexta à noite até a Equação de Euler intertemporal.",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d1_l1_b1",
+          "everydayTag": "☕ Cena do Cotidiano",
+          "guruMessage": "Sexta à noite: um amigo te dá um ingresso DE GRAÇA pro show da sua banda favorita. Só que no mesmo horário você tinha um freela fechado que pagaria R$ 300 limpos. Se você for ao show, quanto ele REALMENTE custou?",
+          "quickReplies": ["Zero! O ingresso foi grátis 😅", "R$ 300! O que deixei de ganhar 🧠"],
+          "extraAnalogy": "Abrir uma loja numa sala própria da família que poderia ser alugada por R$ 4.000/mês inclui esses R$ 4.000 no custo econômico — exatamente como o custo do capital próprio (Ke) no EVA corporativo!",
+          "mathProof": "π_econ = Receita − (Explícito + Implícito). Em equilíbrio competitivo de longo prazo, π_econ = 0 mesmo com lucro contábil positivo.",
+          "nuanceTrap": "Lucro econômico zero não significa prejuízo: significa que o capital remunera exatamente o custo de oportunidade do mercado (ROIC = WACC)."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d1_l1_b2",
+          "guruQuestion": "Você pagou R$ 60 num ingresso de cinema sem reembolso. Com 30 min o filme é péssimo e falta 1h30. Em finanças corporativas, uma empresa já gastou R$ 80 milhões num software que ficou obsoleto e precisa de mais R$ 50M para render R$ 35M. Qual a decisão racional nos dois casos?",
+          "conceptTag": "sunk_cost",
+          "options": [
+            {
+              "text": "Continuar no cinema e no projeto para 'não desperdiçar' o que já foi gasto",
+              "isOptimal": false,
+              "guruReaction": "Falácia do Custo Irrecuperável (Sunk Cost / Concorde Fallacy)! Os R$ 60 e os R$ 80M já se foram em qualquer cenário. Insistir apenas acrescenta nova perda (1h30 de tempo e −R$ 15M de VPL marginal)!"
+            },
+            {
+              "text": "Abandonar ambos: só fluxos marginais futuros importam (R$ 35M < R$ 50M)",
+              "isOptimal": true,
+              "guruReaction": "Exato! 🎯 Matematicamente, um sunk cost K é constante aditiva: ∂[B(x) − C(x) − K]/∂x = B'(x) − C'(x) = 0! Em CapEx, custos já incorridos jamais entram no VPL incremental."
+            }
+          ],
+          "mathProof": "max_x [B(x) − C(x) − K] ⇒ B'(x) = C'(x). K desaparece da condição de 1ª ordem."
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d1_l1_b3",
+          "guruIntro": "Veja como a mesma intuição sustenta a Escolha Intertemporal (Irving Fisher):",
+          "title": "Do Custo de Oportunidade à Equação de Euler",
+          "formula": "c₁ + c₂/(1+r) = m₁ + m₂/(1+r)   |   u'(c₁)/[β·u'(c₂)] = 1 + r",
+          "intuitionBridge": "A taxa de juros real (r) é o preço relativo do consumo hoje em termos de consumo amanhã. Poupadores líquidos sempre ganham bem-estar quando r sobe (por preferência revelada); tomadores líquidos podem ficar piores.",
+          "canonicalReference": "Varian · Mas-Colell, Whinston & Green (Cap. 2)",
+          "continuePrompt": "Quero testar com cálculo e Exame! 🧮"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d1_l1_b3_proof",
+          "title": "Derivação da Equação de Euler Intertemporal",
+          "theoremStatement": "Dado max u(c₁) + β·u(c₂) sujeito a c₁ + c₂/(1+r) = W, derive a condição ótima intertemporal.",
+          "canonicalReference": "Irving Fisher · Varian · Mas-Colell (Cap. 2)",
+          "conceptTag": "euler_intertemporal_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Monte o Lagrangiano L(c₁, c₂, λ) do problema intertemporal:",
+              "options": [
+                {
+                  "label": "L = u(c₁) + β·u(c₂) + λ·[W − c₁ − c₂/(1+r)]",
+                  "isCorrect": true,
+                  "explanation": "Exato! A restrição traz o consumo futuro c₂ a valor presente dividindo por (1+r)."
+                },
+                {
+                  "label": "L = u(c₁) + u(c₂) + λ·[W − c₁ − c₂·(1+r)]",
+                  "isCorrect": false,
+                  "explanation": "Cuidado: descontamos c₂ dividindo por (1+r), e o futuro recebe o fator de impaciência β!"
+                },
+                {
+                  "label": "L = u(c₁) − β·u(c₂) + λ·[W − c₁ − c₂]",
+                  "isCorrect": false,
+                  "explanation": "O consumo futuro soma utilidade (+βu(c₂)) e custa 1/(1+r) em termos de consumo presente!"
+                }
+              ],
+              "revealedLine": "L = u(c₁) + β·u(c₂) + λ·[W − c₁ − c₂/(1+r)]"
+            },
+            {
+              "prompt": "Passo 2: Calcule as Condições de Primeira Ordem (∂L/∂c₁ = 0 e ∂L/∂c₂ = 0):",
+              "options": [
+                {
+                  "label": "u'(c₁) = λ   e   β·u'(c₂) = λ / (1 + r)",
+                  "isCorrect": true,
+                  "explanation": "Perfeito! A derivada de −λ·c₂/(1+r) em c₂ é exatamente −λ/(1+r)."
+                },
+                {
+                  "label": "u'(c₁) = λ   e   β·u'(c₂) = λ·(1 + r)",
+                  "isCorrect": false,
+                  "explanation": "Confira o denominador: derivando −λ·c₂/(1+r) obtemos λ/(1+r), não λ(1+r)!"
+                },
+                {
+                  "label": "u'(c₁) = β·λ   e   u'(c₂) = λ",
+                  "isCorrect": false,
+                  "explanation": "O fator β multiplica apenas u(c₂)!"
+                }
+              ],
+              "revealedLine": "CPOs: u'(c₁) = λ   e   β·u'(c₂) = λ/(1+r)"
+            },
+            {
+              "prompt": "Passo 3: Elimine o multiplicador λ dividindo a 1ª CPO pela 2ª:",
+              "options": [
+                {
+                  "label": "u'(c₁) / [β·u'(c₂)] = 1 + r   (TMS_intertemporal = preço relativo do consumo hoje)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D.! No ótimo interior, todos os agentes igualam sua TMS intertemporal a (1 + r)!"
+                },
+                {
+                  "label": "u'(c₁) / [β·u'(c₂)] = 1 / (1 + r)",
+                  "isCorrect": false,
+                  "explanation": "Dividindo λ por λ/(1+r), o (1+r) passa multiplicando para o numerador!"
+                }
+              ],
+              "revealedLine": "u'(c₁) / [β·u'(c₂)] = 1 + r   (Equação de Euler) ∎"
+            }
+          ],
+          "qedConclusion": "A Equação de Euler mostra que (1 + r) é a taxa na qual o mercado troca consumo hoje por amanhã: na margem, renunciar a 1 real hoje exige ganhar (1 + r) reais amanhã descontados por β."
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d1_l1_b4",
+          "guruPrompt": "Marina abriu um café usando sala própria que alugaria por R$ 3 mil/mês e saiu de um emprego de R$ 5 mil/mês. Fatura R$ 20 mil com R$ 11 mil de despesas pagas. Qual o LUCRO ECONÔMICO mensal (em R$ mil)?",
+          "unit": "mil R$",
+          "minVal": -4,
+          "maxVal": 12,
+          "step": 0.5,
+          "correctAnswer": 1,
+          "tolerance": 0.1,
+          "resolutionSteps": "Lucro Contábil = 20 − 11 = 9 mil. Custos Implícitos = 3 + 5 = 8 mil. Lucro Econômico = 9 − 8 = R$ 1 mil.",
+          "successReaction": "Perfeito! 👏 Você separou rigorosamente lucro contábil (R$ 9k) de lucro econômico (R$ 1k)!",
+          "errorReaction": "Desconte tanto os R$ 11 mil explícitos quanto os R$ 8 mil implícitos (3 de aluguel + 5 de salário): sobra R$ 1 mil!",
+          "conceptTag": "economic_profit"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d1_l1_b5",
+          "guruIntro": "Exame de Qualificação do Depto I! Regra de calibração: +1 acerto, -1 erro, 0 pular.",
+          "blockId": "qual_d1_01"
+        }
+      ]
+    },
+    {
+      "id": "d1_l2",
+      "departmentId": "d1",
+      "orderInDepartment": 2,
+      "title": "Inflação, Ilusão Monetária & Equação de Fisher",
+      "subtitle": "Por que R$ 100 hoje não compram o mesmo amanhã",
+      "everydayTheme": "Reajuste salarial, CDB pré-fixado vs. IPCA+ e imposto inflacionário",
+      "canonicalBook": "Irving Fisher (1930) · Mankiw · Blanchard",
+      "difficulty": "INICIANTE",
+      "xpReward": 65,
+      "conceptKey": "inflation_fisher",
+      "guruGreeting": "Vamos conversar sobre o imposto invisível do cotidiano: a Inflação — e como a Equação de Fisher exata e o conceito de inflação não-antecipada separam amadores de tesoureiros!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d1_l2_b1",
+          "everydayTag": "🛒 Contracheque vs. Supermercado",
+          "guruMessage": "No Ano A você ganha 12% de aumento com inflação de 14%. No Ano B você ganha só 4% com inflação de 1%. No olho rápido, 12% brilha mais — mas só no Ano B seu poder de compra subiu de verdade (~+3% reais)!",
+          "quickReplies": ["Olhar só o número nominal é Ilusão Monetária!", "Mostra a Equação de Fisher exata! 📐"],
+          "extraAnalogy": "No Brasil dos anos 1980, a caderneta pagava 40% AO MÊS enquanto a inflação era 45% ao mês — quem comemorava o extrato nominal estava ficando mais pobre toda semana.",
+          "nuanceTrap": "Desinflação é inflação desacelerando (ex: 10% → 4%, preços ainda sobem mais devagar); deflação é queda generalizada de preços (inflação negativa)."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d1_l2_b2_soc",
+          "guruQuestion": "Você tomou um empréstimo imobiliário com taxa PREFIXADA nominal de 10% a.a. quando todos esperavam inflação de 4%. Subitamente, um choque eleva a inflação para 9% a.a. Quem ganhou e quem perdeu riqueza real com essa surpresa?",
+          "conceptTag": "unanticipated_inflation",
+          "options": [
+            {
+              "text": "Você (devedor) ganhou: sua dívida real caiu porque o juro real ex-post despencou para ~0,9%",
+              "isOptimal": true,
+              "guruReaction": "Cirúrgico! 🎯 Inflação NÃO-ANTECIPADA transfere riqueza real de credores para devedores em contratos nominais prefixados (inclusive aliviando dívida pública prefixada!)."
+            },
+            {
+              "text": "O banco (credor) ganhou porque os preços subiram mais rápido",
+              "isOptimal": false,
+              "guruReaction": "Inverso! O banco recebe parcelas nominais fixas que agora compram muito menos bens reais — seu retorno real ex-post caiu de ~5,8% para ~0,9%!"
+            }
+          ],
+          "mathProof": "r_ex-post = (1+i)/(1+π_realizada) − 1. Com i=10% e π=9%, r ≈ 0,92% vs. esperado de 5,77%."
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d1_l2_b3_th",
+          "guruIntro": "Formalizando o juro real ex-ante vs. ex-post e o Imposto de Renda sobre juros nominais:",
+          "title": "Equação de Fisher Exata & Efeito Tributário",
+          "formula": "(1 + i) = (1 + r)(1 + πᵉ)  ⇒  r = (i − πᵉ)/(1 + πᵉ)   |   r_líq = [1 + i(1−τ)]/(1+π) − 1",
+          "intuitionBridge": "A aproximação r ≈ i − π funciona apenas para taxas pequenas. Em países de juros/inflação altos, o termo cruzado r·π importa muito — e o IR cobrado sobre o juro NOMINAL tributa até a reposição da inflação!",
+          "canonicalReference": "Irving Fisher (The Theory of Interest) · Blanchard",
+          "continuePrompt": "Vamos calcular na ponta do lápis! 🧮"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d1_l2_b4",
+          "guruPrompt": "Um título pagou taxa nominal i = 15,5% a.a. num ano com inflação π = 5,0%. Pela Equação de Fisher EXATA (1+r)=(1+i)/(1+π), qual a taxa REAL exata (em %)?",
+          "unit": "%",
+          "minVal": 4,
+          "maxVal": 16,
+          "step": 0.5,
+          "correctAnswer": 10,
+          "tolerance": 0.15,
+          "resolutionSteps": "(1 + r) = 1,155 / 1,05 = 1,10 ⇒ r = 10,0% exatamente (a aproximação i − π erraria dando 10,5%).",
+          "successReaction": "Cirúrgico! 🎯 Você escapou da armadilha do 10,5%!",
+          "errorReaction": "Use (1,155 ÷ 1,05) − 1 = 10,0%! A aproximação i − π ignora o termo cruzado r·π.",
+          "conceptTag": "fisher_equation"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d1_l2_b5_ir",
+          "guruPrompt": "CÁLCULO NA MÃO (IR sobre Juros Nominais): Um CDB paga juros nominais brutos i = 18,0% a.a., sofre Imposto de Renda de τ = 20% sobre o rendimento nominal, num ano de inflação π = 4,0%. Calcule a taxa REAL LÍQUIDA exata: r_líq = [1 + i·(1−τ)] / (1 + π) − 1 (em %):",
+          "unit": "%",
+          "minVal": 2,
+          "maxVal": 16,
+          "step": 0.5,
+          "correctAnswer": 10,
+          "tolerance": 0.15,
+          "hint": "Primeiro ache o rendimento nominal líquido i_líq = 18% × (1 − 0,20) = 14,4%; depois deflacione por (1 + 0,04)!",
+          "resolutionSteps": "i_líq = 18% × 0,80 = 14,4%. 1 + r_líq = 1,144 / 1,04 = 1,10 ⇒ r_líq = 10,0% exatos!",
+          "successReaction": "Na ponta do lápis! 🎯 Note como o IR incidiu sobre todo o nominal (incluindo a inflação), comendo 3,6 p.p. nominais antes mesmo de deflacionar!",
+          "errorReaction": "Calcule i_líq = 18% × 0,8 = 14,4%; depois (1,144 ÷ 1,04) − 1 = 10,0%!",
+          "conceptTag": "fisher_after_tax_calc"
+        }
+      ]
+    },
+    {
+      "id": "d1_l3",
+      "departmentId": "d1",
+      "orderInDepartment": 3,
+      "title": "Incentivos, Pensamento na Margem & Falácias",
+      "subtitle": "Efeito Cobra, Crowding-Out Motivacional e decisões marginais",
+      "everydayTheme": "Assento vazio no avião, multa na creche de Haifa e Lei de Goodhart",
+      "canonicalBook": "Mankiw · Bastiat · Gneezy & Rustichini (2000)",
+      "difficulty": "BASICO",
+      "xpReward": 70,
+      "conceptKey": "incentives_margin",
+      "guruGreeting": "Pessoas respondem a incentivos — mas nem sempre do jeito que reguladores e CEOs esperam! Vamos estudar o experimento real da creche em Israel e a lógica marginal das companhias aéreas.",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d1_l3_b0",
+          "everydayTag": "🏫 Caso Real: A Creche de Haifa (Gneezy & Rustichini, 2000)",
+          "guruMessage": "Dez creches em Israel tinham pais chegando atrasados para buscar os filhos. Os economistas criaram uma multa pequena por atraso. Resultado chocante: os atrasos DOBRARAM — e continuaram altos mesmo depois que a multa foi retirada! Por quê?",
+          "quickReplies": ["A multa virou 'preço' e matou a culpa moral!", "Como isso aparece nas empresas hoje? 🏢"],
+          "extraAnalogy": "Na gestão corporativa é a Lei de Goodhart: 'Quando uma métrica vira meta (ex: pagar programador por linhas de código ou vendedor só por volume bruto), ela deixa de ser boa métrica' — gerando código inchado ou vendas inadimplentes!",
+          "nuanceTrap": "Incentivos extrínsecos fracos podem fazer crowding-out da motivação intrínseca (normas sociais) — se for precificar uma externalidade, o preço precisa ser calibrado ao custo social real."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d1_l3_b1",
+          "guruQuestion": "Um avião tem custo médio de R$ 500/assento e vai decolar em 15 minutos com 8 assentos vazios. Um passageiro oferece R$ 180 e o custo extra de levá-lo (lanche + combustível marginal) é R$ 40. Sem canibalizar outros clientes, a companhia deve vender?",
+          "conceptTag": "marginal_thinking",
+          "options": [
+            {
+              "text": "Sim! Receita marginal (R$ 180) > Custo marginal (R$ 40) ⇒ +R$ 140 de contribuição líquida",
+              "isOptimal": true,
+              "guruReaction": "Na mosca! 🎯 Custos fixos do voo já serão pagos; na margem, vender o assento ocioso gera +R$ 140 direto para o EBITDA! (A ressalva prática é evitar que clientes que pagariam R$ 800 esperem o último minuto — daí as regras de yield management!)"
+            },
+            {
+              "text": "Não! R$ 180 está abaixo do custo médio de R$ 500",
+              "isOptimal": false,
+              "guruReaction": "Cuidado! Comparar preço marginal com custo MÉDIO quando a capacidade já está contratada faz a empresa perder R$ 140 líquidos por assento!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d1_l3_b2",
+          "guruIntro": "Conectando Bastiat (1850), Goodhart e Otimização Marginal:",
+          "title": "Princípio Equimarginal & Falácia da Janela Quebrada",
+          "formula": "RMg(q*) = CMg(q*)   |   Efeito Líquido = O que se Vê − O que Não se Vê",
+          "intuitionBridge": "A Falácia da Janela Quebrada (Bastiat) lembra que destruição ou gasto improdutivo não 'cria riqueza' porque consome recursos que teriam outro uso produtivo invisível. Toda alocação ótima iguala benefícios marginais por real gasto.",
+          "canonicalReference": "Frédéric Bastiat · Gneezy & Rustichini (J. Legal Studies, 2000)",
+          "continuePrompt": "Excelente! Próxima lição 🚀"
+        }
+      ]
+    },
+    {
+      "id": "d1_l4",
+      "departmentId": "d1",
+      "orderInDepartment": 4,
+      "title": "Exame Depto I: Valor do Tempo, Capitalização & Risco",
+      "subtitle": "Valor Presente, taxa efetiva vs. nominal e diversificação",
+      "everydayTheme": "Cartão rotativo vs. renda fixa, perpetuidades e títulos futuros",
+      "canonicalBook": "Brealey-Myers · Mankiw · Damodaran",
+      "difficulty": "BASICO",
+      "xpReward": 85,
+      "isBossExam": true,
+      "conceptKey": "intertemporal_risk",
+      "guruGreeting": "Fechando o Depto I com a espinha dorsal das finanças modernas: trazer qualquer fluxo futuro a Valor Presente e dominar a diferença entre taxa nominal e efetiva!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d1_l4_b0",
+          "everydayTag": "⏳ A Máquina do Tempo Financeira",
+          "guruMessage": "Se um banco te oferece um empréstimo a '3% ao mês', muita gente multiplica por 12 e acha que são 36% ao ano. No regime composto, (1,03)¹² − 1 = 42,58% a.a.! A mesma exponencial que corrói quem deve no rotativo constrói fortunas de longo prazo.",
+          "quickReplies": ["Quero dominar Valor Presente e Perpetuidade! 📐", "Vamos ao desafio numérico!"],
+          "mathProof": "VP = FC_t / (1+r)^t   |   Perpetuidade Crescente (Gordon): VP = FC₁ / (r − g), para r > g."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d1_l4_b0_soc",
+          "guruQuestion": "Um imóvel gera aluguel líquido perpétuo de R$ 20.000/ano (começando no fim do ano 1) sem crescimento. Se o custo de oportunidade do capital sobe de 8% a.a. para 10% a.a., o que acontece com o preço justo do imóvel?",
+          "conceptTag": "present_value_sensitivity",
+          "options": [
+            {
+              "text": "Cai 20% (de R$ 250 mil para R$ 200 mil): juros maiores derrubam o Valor Presente de ativos longos",
+              "isOptimal": true,
+              "guruReaction": "Perfeito! 🎯 20.000/0,08 = R$ 250k → 20.000/0,10 = R$ 200k (−20%). É exatamente por isso que altas de juros derrubam ações de tecnologia, imóveis e títulos longos (Duration elevada)!"
+            },
+            {
+              "text": "Sobe 25%, porque o rendimento percentual aumentou",
+              "isOptimal": false,
+              "guruReaction": "Atenção! O aluguel em reais não mudou — para que o mesmo R$ 20k/ano passe a render 10% em vez de 8%, o PREÇO de entrada precisa cair de R$ 250k para R$ 200k!"
+            }
+          ]
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d1_l4_b1",
+          "guruPrompt": "Com juros compostos de 10% ao ano, qual é o Valor Presente (em R$) de um título zero-cupom que paga exatamente R$ 1.210 daqui a 2 anos?",
+          "unit": "R$",
+          "minVal": 800,
+          "maxVal": 1200,
+          "step": 10,
+          "correctAnswer": 1000,
+          "tolerance": 5,
+          "resolutionSteps": "VP = 1210 / (1,10)² = 1210 / 1,21 = R$ 1.000.",
+          "successReaction": "Exato! R$ 1.000 hoje capitalizados a 10% a.a. por 2 anos viram exatamente R$ 1.210.",
+          "errorReaction": "Divida R$ 1.210 por (1,10)² = 1,21 → R$ 1.000!",
+          "conceptTag": "present_value"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d1_l4_b2_gordon",
+          "guruPrompt": "CÁLCULO NA MÃO (Perpetuidade Crescente): Um contrato gera fluxo de caixa de FC₁ = R$ 60 no Ano 1 e cresce perpetuamente a g = 4% a.a. Com taxa de desconto r = 10% a.a., qual é o Valor Presente VP = FC₁ / (r − g) (em R$)?",
+          "unit": "R$",
+          "minVal": 400,
+          "maxVal": 1600,
+          "step": 50,
+          "correctAnswer": 1000,
+          "tolerance": 5,
+          "hint": "Use a fórmula da série geométrica infinita (Gordon): VP = 60 / (0,10 − 0,04).",
+          "resolutionSteps": "VP = 60 / (0,10 − 0,04) = 60 / 0,06 = R$ 1.000.",
+          "successReaction": "Exato! 🎯 É exatamente a mesma soma geométrica infinita que sustenta o Valor Terminal em Valuation (Gordon Growth)!",
+          "errorReaction": "Divida FC₁ (60) pelo spread (0,10 − 0,04 = 0,06) → R$ 1.000!",
+          "conceptTag": "gordon_perpetuity_calc"
+        }
+      ]
+    }
+  ]
+}

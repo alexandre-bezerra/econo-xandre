@@ -1,0 +1,298 @@
+{
+  "id": "d8",
+  "order": 8,
+  "code": "DEPTO VIII",
+  "shortName": "Econometria",
+  "title": "Econometria de Fronteira & Causalidade",
+  "subtitle": "Wooldridge, Angrist-Pischke, Callaway-Sant'Anna, Chernozhukov, BLP & Jordà",
+  "canonicalBib": "Wooldridge · Angrist & Pischke · Chernozhukov · Athey & Wager · Hamilton · Jordà",
+  "description": "MQO Assintótico, Erros Clusterizados & Bad Controls; Revolução da Credibilidade (LATE, Staggered DiD Callaway-Sant'Anna, RDD & Controle Sintético); Fronteira de Causal ML (Double/Debiased ML, Causal Forests) & Demanda Estrutural BLP; Macroeconometria (SVAR, Projeções Locais de Jordà & VECM).",
+  "accentHex": "#0F766E",
+  "secondaryHex": "#1E293B",
+  "lessons": [
+    {
+      "id": "d8_l1",
+      "departmentId": "d8",
+      "orderInDepartment": 1,
+      "title": "MQO Assintótico, Erros Clusterizados, Bad Controls & Atenuação",
+      "subtitle": "Frisch-Waugh-Lovell, White HC, Clustering (Moulton) & Erro de Medida",
+      "everydayTheme": "Por que incluir controles errados (Bad Controls) destrói sua regressão de salários",
+      "canonicalBook": "Wooldridge (Econometric Analysis) · Angrist & Pischke (MHE, Cap. 3 & 8) · Cameron-Gelbach-Miller",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 110,
+      "conceptKey": "ols_asymptotics_clustering",
+      "guruGreeting": "Bem-vindo ao Depto VIII totalmente reformulado no padrão MIT/Stanford! Antes de rodar modelos sofisticados, vamos dominar as 4 armadilhas que derrubam 80% dos artigos e dashboards corporativos: **Omitted Variable Bias**, **Bad Controls (Colliders)**, **Erro de Medida** e **Erros-Padrão Clusterizados**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d8_l1_b1_hook",
+          "everydayTag": "💣 A Armadilha do 'Bad Control' (Viés de Colisor)",
+          "guruMessage": "Você quer medir o efeito causal de fazer faculdade (D) sobre o salário (Y). Um colega diz: 'Vamos controlar também pela ocupação atual (executivo vs. operacional) para deixar a regressão mais completa!' ALERTA VERMELHO: a ocupação é um RESULTADO da faculdade! Controlar por uma variável pós-tratamento bloqueia o canal causal e abre viés de seleção (Bad Control / Collider Bias)!",
+          "quickReplies": ["Nunca controle por variáveis afetadas pelo tratamento!", "E qual o perigo de esquecer Clustering? 📊"],
+          "extraAnalogy": "Se uma política pública muda por ESTADO e você analisa 100.000 trabalhadores ao longo de 5 anos sem clusterizar os erros-padrão no nível do ESTADO (Bertrand, Duflo & Mullainathan, 2004), você finge ter 100.000 choques independentes quando só tem 27 estados — criando falsos positivos em quase 45% das vezes!",
+          "mathProof": "OVB (Fórmula de Viés de Variável Omitida): β̂_curto = β_longo + γ·(Cov(X, W)/Var(X)). Erro de Medida Clássico em X (X* = X + e): plim β̂ = β · [Var(X) / (Var(X) + Var(e))] → viés de ATENUAÇÃO em direção a zero!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d8_l1_b2_soc",
+          "guruQuestion": "Num experimento corporativo, você mede com erro aleatório clássico (ruído branco) a nota de engajamento dos clientes (X), mas mede a receita (Y) perfeitamente. O que acontece com o coeficiente estimado β̂ de Y em X por MQO?",
+          "conceptTag": "attenuation_bias_measurement",
+          "options": [
+            {
+              "text": "Sofre viés de atenuação (encolhe em direção a zero) — pois o ruído em X infla o denominador Var(X) + Var(e)",
+              "isOptimal": true,
+              "guruReaction": "Exato! 🎯 Já se o erro de medida clássico estivesse apenas na variável dependente Y, o erro absorveria o ruído sem gerar viés nem inconsistência (apenas aumentaria os erros-padrão)!"
+            },
+            {
+              "text": "Fica não-viesado, apenas com maior variância assintótica",
+              "isOptimal": false,
+              "guruReaction": "Atenção! Isso só vale para erro clássico em Y! Quando o erro está no regressor X, X* fica correlacionado com o erro composto (u − βe), violando exogeneidade e gerando viés de atenuação!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d8_l1_b3_th",
+          "guruIntro": "O Teorema de Frisch-Waugh-Lovell (FWL) — a geometria de toda regressão múltipla e do Double ML:",
+          "title": "FWL, Inferência Robusta (White/Cluster) & Erro de Medida",
+          "formula": "FWL: β̂_k = Cov(Ỹ, X̃_k) / Var(X̃_k)  (onde X̃_k é o resíduo de X_k nos demais controles)\nAtenuação: plim β̂_MQO = β · [σ²_x / (σ²_x + σ²_e)]",
+          "intuitionBridge": "FWL mostra que o coeficiente de X_k em uma regressão múltipla mede apenas o efeito da variação de X_k que é ORTOGONAL aos demais controles — exatamente o princípio por trás da ortogonalização de Neyman no Double Machine Learning!",
+          "canonicalReference": "Wooldridge (Cap. 4) · Angrist & Pischke (Cap. 3 & 8) · Bertrand, Duflo & Mullainathan (QJE, 2004)",
+          "continuePrompt": "Seguir para a Revolução da Credibilidade Causal! 🔬"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d8_l1_b4_ovb_proof",
+          "title": "Demonstração: Fórmula do Viés de Variável Omitida (OVB)",
+          "theoremStatement": "Se o modelo verdadeiro é Y = β₀ + β₁X₁ + β₂X₂ + u (com E[u|X₁,X₂]=0) e você estima a regressão curta Y = α + β̂_curto·X₁ + e omitindo X₂, derive plim β̂_curto.",
+          "canonicalReference": "Angrist & Pischke (MHE, Cap. 3) · Wooldridge (Cap. 3)",
+          "conceptTag": "ovb_formula_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Substitua Y = β₀ + β₁X₁ + β₂X₂ + u na fórmula populacional de MQO simples β_curto = Cov(X₁, Y) / Var(X₁):",
+              "options": [
+                {
+                  "label": "Cov(X₁, β₁X₁ + β₂X₂ + u) / Var(X₁) = β₁ + β₂·[Cov(X₁, X₂)/Var(X₁)] + 0",
+                  "isCorrect": true,
+                  "explanation": "Exato! Pela linearidade da covariância e exogeneidade Cov(X₁, u) = 0, sobra exatamente β₁ mais o termo de omissão!"
+                },
+                {
+                  "label": "β₁ + β₂·Var(X₂)/Var(X₁)",
+                  "isCorrect": false,
+                  "explanation": "O numerador do viés é a COVARIÂNCIA Cov(X₁, X₂), não Var(X₂)!"
+                }
+              ],
+              "revealedLine": "plim β̂_curto = β₁ + β₂ · [Cov(X₁, X₂) / Var(X₁)]"
+            },
+            {
+              "prompt": "Passo 2: Quando o viés de omissão é ZERO?",
+              "options": [
+                {
+                  "label": "Apenas se β₂ = 0 (X₂ não afeta Y) OU se Cov(X₁, X₂) = 0 (X₂ não se correlaciona com X₁ — como num RCT!)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! É por isso que aleatorização (RCT) garante Cov(Tratamento, X_omitida) = 0, zerando o OVB!"
+                },
+                {
+                  "label": "Sempre que o tamanho da amostra N → ∞",
+                  "isCorrect": false,
+                  "explanation": "OVB é inconsistência assintótica: aumentar N para 1 bilhão apenas torna seu erro mais preciso em torno do número ERRADO!"
+                }
+              ],
+              "revealedLine": "OVB = β₂·δ_{21} = 0  ⇔  β₂ = 0  ou  Cov(X₁, X₂) = 0 ∎"
+            }
+          ],
+          "qedConclusion": "A Fórmula OVB ('curto = longo + efeito_omitida × relação_auxiliar') é a bússola de todo econometrista para assinar a direção do viés antes de coletar dados!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d8_l1_b5_atten_calc",
+          "guruPrompt": "CÁLCULO NA MÃO (Viés de Atenuação): O efeito causal verdadeiro de X em Y é β = 2,0 e Var(X) = 12. Porém X é observado com erro de medida clássico independente e de variância Var(e) = 4. Para qual valor converge o estimador MQO plim β̂ = β · [Var(X) / (Var(X) + Var(e))]?",
+          "unit": "β̂",
+          "minVal": 0.5,
+          "maxVal": 2.5,
+          "step": 0.1,
+          "correctAnswer": 1.5,
+          "tolerance": 0.05,
+          "hint": "Calcule a razão sinal/(sinal+ruído) = 12 / (12 + 4) = 0,75 e multiplique por β = 2,0!",
+          "resolutionSteps": "plim β̂ = 2,0 × [12 / (12 + 4)] = 2,0 × 0,75 = 1,50 (atenuação de 25% em direção a zero!).",
+          "successReaction": "Precisão assintótica! 🎯 25% do efeito real sumiu por causa do ruído de medida em X — corrigível usando Variável Instrumental!",
+          "errorReaction": "Multiplique 2,0 por 12 / (12 + 4) = 2,0 × 0,75 = 1,50!",
+          "conceptTag": "attenuation_numeric_calc"
+        }
+      ]
+    },
+    {
+      "id": "d8_l2",
+      "departmentId": "d8",
+      "orderInDepartment": 2,
+      "title": "Inferência Causal Moderna: LATE, Staggered DiD, RDD & Controle Sintético",
+      "subtitle": "Resultados Potenciais (Rubin), Callaway-Sant'Anna, Goodman-Bacon & Abadie",
+      "everydayTheme": "Avaliar se uma bolsa de estudos, lei estadual ou app de delivery realmente causou crescimento",
+      "canonicalBook": "Angrist & Pischke · Cunningham (Mixtape) · Callaway & Sant'Anna (2021) · Abadie (2021)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 125,
+      "conceptKey": "modern_causal_inference",
+      "guruGreeting": "Se você só aprendeu o Diferenças-em-Diferenças (TWFE) clássico de 10 anos atrás, está desatualizado frente à revolução econométrica recente! Vamos dominar **LATE**, **Weak IV**, o colapso do TWFE em **Staggered DiD (Goodman-Bacon / Callaway-Sant'Anna)**, **RDD** e **Controle Sintético (Abadie)**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d8_l2_b1",
+          "everydayTag": "⚠️ O Escândalo do DiD Escalonado (Goodman-Bacon, 2021)",
+          "guruMessage": "Imagine que 10 estados adotaram uma lei em 2015 e outros 10 adotaram a mesma lei em 2020. Durante décadas, economistas rodavam um simples Painel com Efeitos Fixos de estado e ano (TWFE). **Andrew Goodman-Bacon (2021)** provou algo chocante: o TWFE usa os estados JÁ TRATADOS em 2015 como 'grupo de controle' para os tratados em 2020! Se o efeito da lei evolui com o tempo (efeitos dinâmicos), os pesos podem ficar NEGATIVOS e inverter até o SINAL do resultado!",
+          "quickReplies": ["Uau! Como Callaway-Sant'Anna (2021) corrige isso?", "E quando usar RDD vs. Controle Sintético?"],
+          "extraAnalogy": "Solução moderna (**Callaway & Sant'Anna 2021**, **Sun & Abraham 2021**): nunca use grupos já tratados como controle! Estime efeitos grupo-tempo ATT(g, t) comparando cada coorte g apenas contra unidades 'nunca tratadas' ou 'ainda não tratadas' e depois agregue com pesos limpos!",
+          "mathProof": "LATE (Imbens & Angrist 1994): β_IV = (E[Y|Z=1] − E[Y|Z=0]) / (E[D|Z=1] − E[D|Z=0]) = E[Y(1)−Y(0) | Complier]. Exige: (1) Relevância (1º estágio forte: F > 10, ideal Lee et al. tF), (2) Restrição de Exclusão, (3) Independência, (4) Monotonicidade (sem defiers)."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d8_l2_b2",
+          "guruQuestion": "Uma prefeitura dá bolsa integral a todos os alunos que tiram nota ≥ 700 no exame nacional, e zero para quem tira < 700. Você quer o efeito causal da bolsa sobre a renda futura. Qual método quase-experimental é o padrão-ouro aqui, e qual teste de validade é obrigatório?",
+          "conceptTag": "rdd_mccrary_test",
+          "options": [
+            {
+              "text": "Regressão Descontínua Nítida (Sharp RDD) ao redor de 700 + Teste de Manipulação de Densidade (McCrary / Cattaneo) para checar se ninguém fraudou a nota perto do corte!",
+              "isOptimal": true,
+              "guruReaction": "Padrão-ouro absoluto! 🎯 O RDD explora que alunos com 699 e 701 são quase idênticos em habilidades — exceto pela bolsa! Se houver 'empilhamento' suspeito logo acima de 700 (manipulação), o teste de densidade reprova a identificação! (E se apenas a probabilidade de bolsa saltar em 700, usa-se Fuzzy RDD = IV local!)"
+            },
+            {
+              "text": "Rodar MQO comparando todos os alunos acima de 700 com todos abaixo de 700",
+              "isOptimal": false,
+              "guruReaction": "Viés maciço! Quem tirou 950 é muito diferente de quem tirou 400! O poder do RDD está em comparar apenas a vizinhança local (bandwidth ótimo) em torno do limiar 700!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d8_l2_b3",
+          "guruIntro": "O Quarteto Fantástico da Inferência Causal Contemporânea:",
+          "title": "IV/LATE, Staggered DiD, RDD & Controle Sintético (Abadie)",
+          "formula": "LATE = ITT / First-Stage   |   Sharp RDD: τ = lim_{x↓c} E[Y|X=x] − lim_{x↑c} E[Y|X=x]\nSynthetic Control: Y_1t − ∑ w_j* Y_jt   (pesos w_j ≥ 0, ∑w_j = 1 ajustados pré-tratamento)",
+          "intuitionBridge": "Quando apenas UMA unidade grande é tratada (ex: imposto sobre tabaco na Califórnia, Brexit no Reino Unido ou nova regra num único estado), o Controle Sintético de Alberto Abadie constrói um 'gêmeo convexo' combinando estados não tratados que replicam exatamente a trajetória pré-choque — com inferência via testes de placebo!",
+          "canonicalReference": "Imbens & Angrist (1994) · Callaway & Sant'Anna (JoE, 2021) · Abadie (JEL, 2021)",
+          "continuePrompt": "Encarar o Exame de Inferência Causal Moderna! 🎓"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d8_l2_b3_wald_calc",
+          "guruPrompt": "CÁLCULO NA MÃO (Estimador de Wald / LATE): Num sorteio de bolsas técnicas (Z ∈ {0, 1}), o grupo sorteado teve renda média R$ 600 maior que o não sorteado (ITT = +600), e a taxa de matrícula no curso foi 65% entre sorteados vs. 25% entre não sorteados (1º Estágio = 0,40). Calcule o LATE (efeito causal sobre os compliers, em R$):",
+          "unit": "R$",
+          "minVal": 400,
+          "maxVal": 2400,
+          "step": 100,
+          "correctAnswer": 1500,
+          "tolerance": 20,
+          "hint": "LATE = ITT / First-Stage = (E[Y|Z=1] − E[Y|Z=0]) / (E[D|Z=1] − E[D|Z=0])!",
+          "resolutionSteps": "First-Stage = 0,65 − 0,25 = 0,40. LATE = R$ 600 / 0,40 = R$ 1.500!",
+          "successReaction": "Brilhante! 🎯 O efeito médio sobre os sorteados (ITT = R$ 600) é diluído pelos 60% que não mudaram de comportamento; dividindo pelo 1º estágio (0,40), recuperamos o efeito causal real de R$ 1.500 sobre os compliers!",
+          "errorReaction": "Divida o ITT (R$ 600) pelo salto na taxa de matrícula (0,65 − 0,25 = 0,40) ⇒ R$ 1.500!",
+          "conceptTag": "wald_late_numeric_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d8_l2_b4",
+          "guruIntro": "Exame de Qualificação — Staggered DiD (Goodman-Bacon / Callaway-Sant'Anna), Weak IV, Sharp/Fuzzy RDD & Controle Sintético!",
+          "blockId": "qual_d8_02"
+        }
+      ]
+    },
+    {
+      "id": "d8_l3",
+      "departmentId": "d8",
+      "orderInDepartment": 3,
+      "title": "Causal Machine Learning, Demanda Estrutural (BLP), Painel & GMM",
+      "subtitle": "Double/Debiased ML (Chernozhukov), Causal Forests (Athey-Wager), BLP & Nickell Bias",
+      "everydayTheme": "Personalizar cupons de desconto por cliente e simular fusões bilionárias no CADE/FTC",
+      "canonicalBook": "Chernozhukov et al. (2018) · Athey & Wager (2018) · Berry, Levinsohn & Pakes (1995) · Hansen (1982)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 130,
+      "conceptKey": "causal_ml_blp_panel",
+      "guruGreeting": "Esta é a fronteira entre MIT/Stanford e os times de Economistas-Chefes da Amazon, Uber, Netflix e CADE/DOJ: **Double/Debiased Machine Learning (DML)**, **Causal Forests (CATE)** e **Estimação Estrutural de Demanda (BLP)**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d8_l3_b1",
+          "everydayTag": "🤖 Por que ML Puro Erra Causalidade (e Como o DML Salva)",
+          "guruMessage": "Um cientista de dados tenta estimar o efeito causal de um desconto (D) nas vendas (Y) controlando por 500 variáveis X usando apenas LASSO ou Random Forest diretamente em Y ~ D + X. Desastre! A regularização do ML encolhe variáveis de confusão que afetam D e cria **Viés de Regularização** no efeito causal θ̂! **Victor Chernozhukov (MIT)** resolveu isso com o **Double/Debiased Machine Learning (DML)**: usa-se ML em DOIS estágios (prevendo Y de X e D de X) com **Ortogonalização de Neyman** e **Cross-Fitting** (divisão de amostra) para recuperar inferência √N-consistente e não-viesada!",
+          "quickReplies": ["Genial! É o Frisch-Waugh-Lovell turbinado com ML!", "E como o BLP simula fusões no antitruste? 🏭"],
+          "extraAnalogy": "Já as **Causal Forests (Susan Athey & Stefan Wager, Stanford)** estimam efeitos heterogêneos individuais CATE τ(x) = E[Y(1)−Y(0) | X=x] usando árvores 'honestas' (separam a amostra que escolhe os cortes da amostra que estima o efeito) — permitindo a uma empresa saber EXATAMENTE quais clientes respondem ao cupom e quais comprariam de qualquer jeito!",
+          "mathProof": "DML (Partially Linear): Y − m̂(X) = θ·(D − ĝ(X)) + ε, com m̂ e ĝ treinados fora da amostra (cross-fitting). BLP (1995): u_ijt = x_jt·β_i − α_i·p_jt + ξ_jt + ε_ijt (coeficientes aleatórios + IV de Hausman/BLP para endogeneidade de preço ξ_jt!)."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d8_l3_b2",
+          "guruQuestion": "Em um Painel Dinâmico curto (T = 5 anos, N = 2.000 empresas) do tipo y_it = ρ·y_{i,t-1} + α_i + ε_it, por que estimar por Efeitos Fixos (FE) simples produz viés severo em ρ̂ — e como resolver?",
+          "conceptTag": "nickell_bias_gmm",
+          "options": [
+            {
+              "text": "Viés de Nickell (O(1/T)): a transformação within correlaciona (y_{i,t-1} − ȳ_i) com o erro médio ε̄_i; resolve-se com GMM em diferenças / Arellano-Bond usando defasagens mais antigas como instrumentos!",
+              "isOptimal": true,
+              "guruReaction": "Perfeito! 🎯 Em painéis curtos (T pequeno, N grande), FE enviesa ρ̂ para BAIXO (Nickell 1981). O estimador **Arellano-Bond (GMM Dinâmico)** tira a primeira diferença (eliminando α_i) e usa y_{i,t-2}, y_{i,t-3}... como instrumentos válidos sob ausência de autocorrelação de 2ª ordem em Δε_it (teste AR(2) + Teste J de Hansen)!"
+            },
+            {
+              "text": "Não há viés porque N = 2.000 garante consistência automática de Efeitos Fixos",
+              "isOptimal": false,
+              "guruReaction": "Armadilha clássica! Com variável dependente defasada, N → ∞ NÃO elimina o Viés de Nickell enquanto T for fixo e pequeno!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d8_l3_b3",
+          "guruIntro": "Da fronteira de Causal ML à Estimação Estrutural de Mercados:",
+          "title": "DML, Causal Forests, BLP (Antitruste) & GMM de Hansen",
+          "formula": "DML: θ̂ = [∑(D_i − ĝ(X_i))(Y_i − m̂(X_i))] / [∑(D_i − ĝ(X_i))²]\nGMM (Hansen): min_θ g_N(θ)' W g_N(θ)   |   Teste J de Hansen: validade de sobreidentificação",
+          "intuitionBridge": "Enquanto o Logit simples sofre do absurdo da IIA (Independência de Alternativas Irrelevantes — o paradoxo do ônibus azul/vermelho), o **BLP (Berry, Levinsohn & Pakes)** inclui gostos heterogêneos (random coefficients) e instrumentos para preço endógeno, permitindo simular com realismo aumentos de preço pós-fusão (merger simulation)!",
+          "canonicalReference": "Chernozhukov et al. (Econometrics J., 2018) · Wager & Athey (JASA, 2018) · BLP (Econometrica, 1995)",
+          "continuePrompt": "Seguir para Macroeconometria: SVAR, Jordà LP & VECM! 📈"
+        }
+      ]
+    },
+    {
+      "id": "d8_l4",
+      "departmentId": "d8",
+      "orderInDepartment": 4,
+      "title": "Exame Depto VIII: Macroeconometria — SVAR, Projeções Locais (Jordà) & VECM",
+      "subtitle": "Identificação de Choques (Cholesky, Sinais Uhlig, Alta Frequência), Jordà LP & Cointegração",
+      "everydayTheme": "Medir o impacto real de um aumento de juros do BC sobre PIB e inflação — e o bêbado com o cachorro",
+      "canonicalBook": "Hamilton (Time Series) · Kilian & Lütkepohl (SVAR) · Jordà (AER, 2005) · Nakamura & Steinsson (2018)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 140,
+      "isBossExam": true,
+      "conceptKey": "econometrics_causal",
+      "guruGreeting": "Fechamos o Depto VIII na sala de pesquisa dos Bancos Centrais: como descobrir o efeito CAUSAL de um choque de juros sobre inflação e PIB sem cair no 'Price Puzzle' ou em regressões espúrias? Vamos unir **SVAR**, **Identificação de Alta Frequência**, **Projeções Locais de Jordà** e **Cointegração/VECM**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d8_l4_b1",
+          "everydayTag": "⏱️ Alta Frequência (30 Minutos em Torno do Fed) & o Bêbado com o Cachorro",
+          "guruMessage": "Se o BC sobe juros porque prevê inflação alta no trimestre seguinte, uma regressão simples faz parecer que 'subir juros causa inflação' (**Price Puzzle**)! Como **Nakamura & Steinsson (2018)** isolam o choque puro? Medem a variação dos juros futuros numa janela de **30 minutos** ao redor do comunicado do Fed (High-Frequency Identification) e usam essa surpresa como instrumento externo (**Proxy-SVAR** ou **Projeções Locais de Jordà**)! E nas séries não-estacionárias I(1), lembre-se: dois bêbados soltos geram regressão espúria, mas um bêbado e seu cachorro na coleira formam **Cointegração (VECM)**!",
+          "quickReplies": ["Quero comparar SVAR vs. Projeções Locais de Jordà! 📐", "Vamos aos Exames Finais do Depto VIII! 🏆"],
+          "mathProof": "Local Projections (Jordà, 2005): y_{t+h} = α_h + β_h·shock_t + Γ_h·X_t + u_{t+h} (para cada horizonte h = 0,1,...,H). VECM: Δy_t = α(β'y_{t-1}) + ΓΔy_{t-1} + ε_t.",
+          "nuanceTrap": "Em SVAR, a decomposição de Cholesky impõe ordenação recursiva (quem NÃO reage contemporaneamente a quem) — se você inverter a ordem das variáveis, as funções impulso-resposta mudam! Restrições de Sinais (Uhlig 2005) evitam ordenações arbitrárias, mas entregam apenas um conjunto identificado (set identification)."
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d8_l4_b2",
+          "guruIntro": "O mapa completo de identificação em Macroeconometria Contemporânea:",
+          "title": "SVAR, Local Projections (Jordà) & Teorema de Granger (VECM)",
+          "formula": "SVAR: A₀ y_t = ∑ A_j y_{t-j} + ε_t   |   LP (Jordà): y_{t+h} = α_h + β_h·z_t + Γ_h W_t + u_{t+h}\nVECM: Δy_t = α(β'y_{t-1}) + ΓΔy_{t-1} + ε_t   (β'y_{t-1} ~ I(0): equilíbrio de longo prazo)",
+          "intuitionBridge": "Projeções Locais de Jordà são mais robustas a má especificação dinâmica e lidam facilmente com não-linearidades (ex: multiplicador fiscal em recessão vs. expansão), ao custo de maior variância em horizontes longos (erros Newey-West/HAC obrigatórios)!",
+          "canonicalReference": "Hamilton (Cap. 11 & 19) · Jordà (AER, 2005) · Plagborg-Møller & Wolf (Econometrica, 2021)",
+          "continuePrompt": "Encarar os Exames Finais de Econometria! 🎓"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d8_l4_b3",
+          "guruIntro": "Exame de Qualificação I — White, LATE, Atenuação, Hausman & Cointegração/VECM!",
+          "blockId": "qual_d8_01"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d8_l4_b4",
+          "guruIntro": "Exame de Fronteira II — Double/Debiased ML, Causal Forests, BLP, Nickell/GMM, SVAR & Projeções Locais de Jordà!",
+          "blockId": "qual_d8_03"
+        }
+      ]
+    }
+  ]
+}

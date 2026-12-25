@@ -1,0 +1,237 @@
+{
+  "id": "d11",
+  "order": 11,
+  "code": "DEPTO XI",
+  "shortName": "Bancos & RF",
+  "title": "Bancos, Crises, Crédito & Renda Fixa",
+  "subtitle": "Diamond-Dybvig, Caso SVB (2023), Basileia III, Duration/Convexidade & Merton",
+  "canonicalBib": "Freixas & Rochet · Diamond & Dybvig (1983) · Fabozzi · Tuckman & Serrat · Merton (1974)",
+  "description": "Economia bancária e estabilidade financeira: corridas bancárias (Diamond-Dybvig), estudo de caso Silicon Valley Bank (2023), regulação Basileia III (CET1, LCR, NSFR), curva de juros, Duration/Convexidade/DV01, Modelo Estrutural de Crédito de Merton e crises sistêmicas (LTCM e 2008).",
+  "accentHex": "#B91C1C",
+  "secondaryHex": "#7F1D1D",
+  "lessons": [
+    {
+      "id": "d11_l1",
+      "departmentId": "d11",
+      "orderInDepartment": 1,
+      "title": "Corridas Bancárias (Diamond-Dybvig), Caso SVB (2023) & Basileia III",
+      "subtitle": "Transformação de Maturidades, Equilíbrios Múltiplos, HTM vs. AFS & LCR/NSFR",
+      "everydayTheme": "Como um banco com títulos do Tesouro Americano quebrou em 48 horas no celular",
+      "canonicalBook": "Diamond & Dybvig (JPE, 1983 — Nobel 2022) · Freixas & Rochet · BIS / Basileia III",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 125,
+      "conceptKey": "banking_diamond_dybvig_svb",
+      "guruGreeting": "Bem-vindo ao **Depto XI**! Bancos têm um superpoder e uma fragilidade estrutural: transformam **depósitos líquidos de curto prazo** em **empréstimos/títulos ilíquidos de longo prazo**. Vamos dissecar o modelo Nobel de **Diamond & Dybvig (1983)** através do colapso real do **Silicon Valley Bank (SVB) em março de 2023**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d11_l1_b1",
+          "everydayTag": "🏦 Caso Real: A Corrida Digital no Silicon Valley Bank (Março/2023)",
+          "guruMessage": "Em 2021, startups despejaram US$ 100 bi+ no SVB. Com juros perto de zero, o SVB comprou títulos longos do Tesouro/MBS dos EUA (Duration longa, sem risco de calote!) e classificou a maioria como **HTM (Hold-to-Maturity)** para não marcar a mercado no balanço! Em 2022–2023, o Fed subiu juros de 0% para 5%: o valor de mercado desses títulos despencou ~US$ 15–17 bi (zerando o PL econômico do banco!). Como **>85% dos depósitos eram NÃO segurados pelo FDIC** (acima de US$ 250k) e concentrados em VCs conectados no WhatsApp/X, US$ 42 bi foram sacados num ÚNICO DIA — o clássico equilíbrio de corrida bancária de Diamond-Dybvig na era do smartphone!",
+          "quickReplies": ["Mesmo sem risco de calote, risco de taxa de juros (Duration) quebrou o banco!", "Como Basileia III tenta impedir isso? 🛡️"],
+          "extraAnalogy": "No jogo de Diamond-Dybvig existem DOIS equilíbrios de Nash: (1) Equilíbrio Bom (só quem precisa saca, o banco sobrevive e paga juros); (2) Equilíbrio de Corrida (se você acha que os outros vão sacar, você corre primeiro antes que o cofre seque — profecia autorrealizável!). Seguro de depósitos (FDIC/FGC) e Emprestador de Última Instância (Regra de Bagehot) existem para eliminar o equilíbrio de corrida!",
+          "mathProof": "Basileia III: (1) Capital CET1 / RWA ≥ mínimo regulatório (+ buffers contracíclico/sistêmico); (2) LCR = HQLA / Saídas Líquidas 30d ≥ 100% (liquidez de curto prazo); (3) NSFR = Financiamento Estável Disponível / Requerido ≥ 100% (casamento estrutural de prazos).",
+          "nuanceTrap": "A Regra Clássica de Bagehot (1873) para o Banco Central como Emprestador de Última Instância manda: emprestar livremente em crises de liquidez, contra BOM colateral e a uma taxa PENALIZADORA — para salvar bancos solventes sem criar Risco Moral (Too Big to Fail)!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d11_l1_b2",
+          "guruQuestion": "Por que o seguro de depósitos (FDIC nos EUA / FGC no Brasil) resolve o problema de coordenação de corridas bancárias de Diamond-Dybvig, MAS introduz simultaneamente um novo problema econômico sério?",
+          "conceptTag": "deposit_insurance_moral_hazard",
+          "options": [
+            {
+              "text": "Cria Risco Moral (Moral Hazard): depositantes segurados param de monitorar o banco, incentivando gestores a tomar riscos excessivos (apostando com dinheiro garantido pelo Estado) — exigindo regulação prudencial (Basileia)!",
+              "isOptimal": true,
+              "guruReaction": "Análise impecável de Diretor de Banco Central! 🎯 Como o depositante segurado não cobra juros maiores de um banco arriscado, o acionista captura o upside e o fundo garantidor/contribuinte arca com o downside — exatamente por isso seguro de depósito SEM regulação de capital (CET1) e supervisão é uma bomba-relógio!"
+            },
+            {
+              "text": "Porque elimina completamente a necessidade de liquidez no sistema bancário",
+              "isOptimal": false,
+              "guruReaction": "Não! Seguro de depósitos estabiliza depositantes de varejo, mas não impede corridas em passivos atacadistas/não-segurados (como vimos no SVB e em 2008 no mercado de Repo — Gorton & Metrick)!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d11_l1_b3",
+          "guruIntro": "O Tripé da Regulação Prudencial Pós-2008 (Basileia III):",
+          "title": "Diamond-Dybvig, HTM vs. AFS & Arquitetura de Basileia III",
+          "formula": "Índice de Basileia (CET1) = Capital Principal / Ativos Ponderados pelo Risco (RWA)\nLCR (30 dias) = Ativos de Alta Liquidez (HQLA) / Saídas Líquidas Estressadas ≥ 100%\nNSFR (1 ano) = Funding Estável Disponível / Funding Estável Requerido ≥ 100%",
+          "intuitionBridge": "A lição do SVB (2023): títulos soberanos têm ponderação de risco de crédito ZERO no RWA, mas têm altíssimo RISCO DE TAXA DE JUROS (Duration)! Gerir ALM (Asset-Liability Management) exige casar a duration dos ativos com a estabilidade real (beta) dos depósitos!",
+          "canonicalReference": "Diamond & Dybvig (1983) · Freixas & Rochet (Cap. 7) · BIS Basel III Framework",
+          "continuePrompt": "Encarar o Exame de Bancos, SVB & Basileia III! 🎓"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d11_l1_b4",
+          "guruIntro": "Exame de Qualificação — Corridas Bancárias (Diamond-Dybvig), Caso SVB, Regra de Bagehot & Basileia III!",
+          "blockId": "qual_d11_01"
+        }
+      ]
+    },
+    {
+      "id": "d11_l2",
+      "departmentId": "d11",
+      "orderInDepartment": 2,
+      "title": "Renda Fixa Avançada: Curva de Juros, Duration, Convexidade & DV01",
+      "subtitle": "Estrutura a Termo (Nelson-Siegel), Duration Modificada, Imunização & Inversão da Curva",
+      "everydayTheme": "Por que um título prefixado de 10 anos cai quase 8% se os juros sobem apenas 1 ponto percentual",
+      "canonicalBook": "Frank Fabozzi (Fixed Income Analysis) · Tuckman & Serrat (Fixed Income Securities)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "conceptKey": "fixed_income_duration_convexity",
+      "guruGreeting": "Na renda fixa profissional (tesouraria de bancos, gestoras de crédito e Tesouro), 'renda fixa' NÃO é fixa na marcação a mercado! Vamos dominar **Duration Modificada**, **Convexidade**, **DV01** e a **Estrutura a Termo da Taxa de Juros (ETTJ)**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d11_l2_b1",
+          "everydayTag": "📉 A Alavanca Invisível dos Títulos Longos (Duration & Convexidade)",
+          "guruMessage": "A **Duration de Macaulay** é o prazo médio ponderado pelo valor presente dos fluxos de caixa de um título (para um título zero-cupom de 10 anos, Duration de Macaulay = exatamente 10 anos!). Já a **Duration Modificada** (D_mod = D_mac / (1 + y)) mede a elasticidade do preço do título à taxa de juros: se D_mod = 8 e o juro sobe +1% (+100 bps), o preço cai ~−8%! Mas essa é uma aproximação linear (reta tangente): como a curva Preço × Juros é **CONVEXA**, a **Convexidade positiva** sempre joga a FAVOR do investidor (cai MENOS quando o juro sobe e sobe MAIS quando o juro cai)!",
+          "quickReplies": ["Quero calcular a variação de preço com Duration e Convexidade! 🧮", "Por que a inversão da curva de juros prevê recessões?"],
+          "extraAnalogy": "A **Curva de Juros Invertida** (juro de 2 anos > juro de 10 anos) é o indicador antecedente mais respeitado de recessão nos EUA (Estrella & Mishkin): pela Teoria das Expectativas + Prêmio de Prazo, ela sinaliza que o mercado espera que o Banco Central terá de CORTAR fortemente os juros no futuro para combater uma recessão!",
+          "mathProof": "Expansão de Taylor de 2ª ordem: ΔP/P ≈ −D_mod · Δy + ½ · Convexidade · (Δy)². DV01 (Dollar Value of 01 bp) = −(dP/dy) × 0,0001 = P · D_mod · 0,0001."
+        },
+        {
+          "type": "graph_experiment",
+          "id": "d11_l2_b2_svg",
+          "guruPrompt": "Hora de operar a mesa de Renda Fixa ao vivo! Configure um título longo (Duration Modificada ≥ 8 anos) e simule um choque de alta de juros estilo SVB (Δy ≥ +150 bps) para observar a curva Preço-Yield e o ganho verde da Convexidade!",
+          "graphType": "YIELD_CURVE_DURATION",
+          "initialParams": { "bondMaturity": 5, "bondCoupon": 8.0, "bondYield": 6.0, "yieldShockBps": 0 },
+          "target": {
+            "bondRequireDurationMin": 8.0,
+            "bondRequirePositiveShock": true,
+            "targetDescription": "Aumente a Maturidade (ou reduza o Cupom) até D_mod ≥ 8 anos e aplique choque Δy ≥ +150 bps."
+          },
+          "successReaction": "Excelente leitura de tesouraria! 📈 Veja como a linha verde mostra a Convexidade amortecendo a queda frente à reta tracejada da Duration!",
+          "retryReaction": "Suba Maturidade (ex: 15+ anos) para elevar Duration ≥ 8 e deslize o Choque Δy para ≥ +150 bps!",
+          "conceptTag": "duration_convexity_sim"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d11_l2_b2",
+          "guruPrompt": "CHECKPOINT TESOURARIA: Um título público vale R$ 1.000 hoje e possui Duration Modificada D_mod = 6,0 anos e Convexidade C = 50. Se a taxa de juros de mercado (yield) SUBIR subitamente +2,0% (Δy = +0,02), qual a variação percentual aproximada do preço (em %, usando ΔP/P ≈ −D_mod·Δy + ½·C·(Δy)²)?",
+          "unit": "%",
+          "minVal": -20,
+          "maxVal": 5,
+          "step": 0.5,
+          "correctAnswer": -11,
+          "tolerance": 0.25,
+          "resolutionSteps": "Efeito Duration = −6,0 × (+0,02) = −0,12 (−12,0%). Ajuste Convexidade = +0,5 × 50 × (0,02)² = +25 × 0,0004 = +0,01 (+1,0%). Total = −12% + 1% = −11,0%!",
+          "successReaction": "Precisão de mesa de tesouraria! 🎯 A Duration puxou −12%, mas a Convexidade positiva amortecendo o golpe somou +1%, fechando em −11,0%!",
+          "errorReaction": "Calcule: −6 × 2% = −12%; depois some o termo positivo da convexidade: 0,5 × 50 × (0,02)² = +1% ⇒ −11,0%!",
+          "conceptTag": "duration_convexity_calc"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d11_l2_b3_proof",
+          "title": "Demonstração: Derivação da Duration Modificada (dP/P = −D_mod·dy)",
+          "theoremStatement": "Dado P(y) = ∑_{t=1}^n CF_t · (1 + y)^{−t}, derive dP/dy e prove que (1/P)·(dP/dy) = −D_mac / (1 + y) = −D_mod.",
+          "canonicalReference": "Frank Fabozzi · Tuckman & Serrat (Cap. 4)",
+          "conceptTag": "modified_duration_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Derive P(y) = ∑ CF_t · (1 + y)^{−t} em relação à taxa de juros y:",
+              "options": [
+                {
+                  "label": "dP/dy = −∑ t · CF_t · (1 + y)^{−t−1} = −[1/(1 + y)] · ∑ t · [CF_t / (1 + y)^t]",
+                  "isCorrect": true,
+                  "explanation": "Exato! A regra da potência derruba (−t) e transforma o expoente em −t−1!"
+                },
+                {
+                  "label": "dP/dy = +∑ t · CF_t · (1 + y)^{−t}",
+                  "isCorrect": false,
+                  "explanation": "O sinal é NEGATIVO (preço cai quando juro sobe) e o expoente perde 1 unidade (vira −t−1)!"
+                }
+              ],
+              "revealedLine": "dP/dy = −[1/(1+y)] · ∑ t · PV(CF_t)"
+            },
+            {
+              "prompt": "Passo 2: Divida ambos os lados por P e reconheça a Duration de Macaulay D_mac = ∑ t · [PV(CF_t) / P]:",
+              "options": [
+                {
+                  "label": "(dP / P) / dy = −D_mac / (1 + y) ≡ −D_mod   ⇒   ΔP/P ≈ −D_mod · Δy",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! A Duration Modificada é exatamente a semi-elasticidade negativa do preço do título à taxa de juros!"
+                },
+                {
+                  "label": "(dP / P) / dy = −D_mac · (1 + y)",
+                  "isCorrect": false,
+                  "explanation": "O fator (1 + y) está no DENOMINADOR!"
+                }
+              ],
+              "revealedLine": "ΔP/P ≈ −[D_mac/(1+y)]·Δy = −D_mod·Δy ∎"
+            }
+          ],
+          "qedConclusion": "E derivando uma segunda vez (d²P/dy² > 0), nasce a Convexidade — sempre positiva em títulos bullet!"
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d11_l2_b3",
+          "guruIntro": "O kit essencial de gestão de carteiras de Renda Fixa (Imunização & Nelson-Siegel):",
+          "title": "Duration, Convexidade, DV01 & Imunização de Passivos",
+          "formula": "ΔP/P ≈ −D_mod·Δy + ½·C·(Δy)²   |   DV01 = P · D_mod · 10⁻⁴\nImunização de Redington: VP(Ativos) ≥ VP(Passivos), D_Ativos = D_Passivos, C_Ativos > C_Passivos",
+          "intuitionBridge": "Fundos de pensão e seguradoras usam Imunização (casar a Duration dos ativos com os compromissos futuros) para blindar o patrimônio contra deslocamentos paralelos da curva — e títulos com opção embutida de resgate antecipado (Callable Bonds / hipotecas pré-pagáveis) têm **Convexidade NEGATIVA** quando juros caem!",
+          "canonicalReference": "Frank Fabozzi · Tuckman & Serrat · Litterman & Scheinkman (Nível, Inclinação & Curvatura)",
+          "continuePrompt": "Seguir para Risco de Crédito (Merton 1974) & Crises Sistêmicas! 🔥"
+        }
+      ]
+    },
+    {
+      "id": "d11_l3",
+      "departmentId": "d11",
+      "orderInDepartment": 3,
+      "title": "Exame Depto XI: Risco de Crédito (Merton 1974), CDS, LTCM & Crise de 2008",
+      "subtitle": "Equity como Call sobre Ativos, Dívida Arriscada = Título Seguro − Put, MBS & Alavancagem Sistêmica",
+      "everydayTheme": "Como Black-Scholes precifica o risco de calote de uma empresa e por que LTCM e Lehman quebraram",
+      "canonicalBook": "Robert Merton (JF, 1974) · John Hull · Markus Brunnermeier (JEP, 2009)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 135,
+      "isBossExam": true,
+      "conceptKey": "credit_risk_merton_crises",
+      "guruGreeting": "Fechamos o Depto XI com uma das conexões mais brilhantes da história das finanças: **Robert Merton (1974)** provou que **Ações e Dívida Corporativa são na verdade OPÇÕES sobre os ativos da empresa** — e veremos como correlação de cauda e alavancagem detonaram o **LTCM (1998)** e a **Crise de 2008**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d11_l3_b1",
+          "everydayTag": "⚡ A Mágica de Robert Merton (1974): Equity = Call, Dívida = Seguro − Put!",
+          "guruMessage": "Imagine uma empresa com ativos V_T e uma única dívida de face D vencendo no tempo T. No vencimento:\n• Os acionistas têm responsabilidade limitada: recebem **max(V_T − D, 0)** — EXATAMENTE o payoff de uma **Call europeia** sobre os ativos V com strike D!\n• Os credores recebem **min(V_T, D) = D − max(D − V_T, 0)** — EXATAMENTE um **Título Livre de Risco (D) MENOS uma Put vendida aos acionistas** (a opção de dar calote e entregar as chaves da empresa)!\n\nOlha a implicação brutal: quando a volatilidade dos ativos (σ_V) SOBE, a Call (Equity) VALE MAIS e a Put de calote fica MAIS CARA — portanto o valor da Dívida CAI e o **Credit Spread (e o preço do CDS)** EXPLODE!",
+          "quickReplies": ["Isso explica Asset Substitution matematicamente! 🤯", "E como a Crise de 2008 e o LTCM amplificaram isso?"],
+          "extraAnalogy": "No **LTCM (1998)** (fundo com dois Prêmios Nobel!) e na **Crise de 2008** (Brunnermeier 2009), a tragédia veio de **Espirais de Liquidez**: alavancagem extrema (25x–30x) financiada por *Repo* de 1 dia! Quando ativos caíram, os haircuts (margens exigidas) dispararam, forçando vendas desesperadas (*fire sales*) que derrubaram ainda mais os preços — fazendo correlações irem para +1,0 justamente no pânico (destruindo modelos de CDOs baseados em cópulas gaussianas ingênuas)!",
+          "mathProof": "Merton (1974): E_0 = Call(V_0, D, T, r, σ_V) | D_0 = D·e^{-rT} − Put(V_0, D, T, r, σ_V). Credit Spread s = −(1/T)·ln(D_0 / (D·e^{-rT})) cresce com alavancagem (D/V) e com volatilidade σ_V!"
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d11_l3_b2",
+          "guruIntro": "Unificando Derivativos, Finanças Corporativas e Risco Sistêmico:",
+          "title": "Modelo Estrutural de Merton (1974), CDS & Espirais de Liquidez",
+          "formula": "Equity = Call(V, strike=D)   |   Dívida Arriscada = D·e^{-rT} − Put(V, strike=D)\nSpread de Crédito ≈ Probabilidade Neutra ao Risco de Default (PD*) × Severidade (LGD = 1 − R)",
+          "intuitionBridge": "Um Credit Default Swap (CDS) é literalmente um seguro contra a Put de calote: o comprador paga o spread periódico (em bps) e, se houver evento de crédito, recebe (1 − Taxa de Recuperação) sobre o nocional! O modelo KMV (Moody's) aplica Merton diretamente para calcular a 'Distância ao Default' de empresas listadas!",
+          "canonicalReference": "Merton (JF, 1974) · Brunnermeier (JEP, 2009) · Hull (Cap. 24)",
+          "continuePrompt": "Encarar o Exame Final de Renda Fixa, Crédito & Crises! 🎓"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d11_l3_b2_cds_calc",
+          "guruPrompt": "CÁLCULO NA MÃO (Spread de Crédito & CDS): Uma empresa tem probabilidade neutra ao risco de default de PD* = 5,0% ao ano e taxa de recuperação esperada em caso de falência de R = 40% (logo LGD = 1 − R = 60%). Pela aproximação s ≈ PD* × LGD, qual o spread justo anual do CDS (em % a.a.)?",
+          "unit": "%",
+          "minVal": 0.5,
+          "maxVal": 8.0,
+          "step": 0.5,
+          "correctAnswer": 3.0,
+          "tolerance": 0.1,
+          "hint": "Calcule LGD = 1 − 0,40 = 0,60 e multiplique por PD* = 5,0%!",
+          "resolutionSteps": "LGD = 1 − 0,40 = 60%. Spread s ≈ 5,0% × 0,60 = 3,0% a.a. (300 basis points)!",
+          "successReaction": "Precisão de mesa de crédito! 🎯 Um CDS de 300 bps implica perda esperada neutra ao risco de 3% ao ano!",
+          "errorReaction": "Multiplique PD* (5%) por LGD (1 − 40% = 60%) = 3,0% a.a. (300 bps)!",
+          "conceptTag": "cds_credit_spread_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d11_l3_b3",
+          "guruIntro": "Exame Final do Depto XI — Duration, Convexidade, Curva de Juros, Modelo de Merton, CDS & Crises Sistêmicas!",
+          "blockId": "qual_d11_02"
+        }
+      ]
+    }
+  ]
+}

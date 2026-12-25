@@ -1,0 +1,207 @@
+{
+  "id": "d13",
+  "order": 13,
+  "code": "DEPTO XIII",
+  "shortName": "Desenv. & RCTs",
+  "title": "Economia do Desenvolvimento, Instituições & RCTs",
+  "subtitle": "Acemoglu-Robinson (Nobel 2024), Banerjee-Duflo (Nobel 2019), Sen & Rodrik",
+  "canonicalBib": "Acemoglu, Johnson & Robinson · Banerjee & Duflo · Amartya Sen · Ray · Rodrik",
+  "description": "Por que nações enriquecem ou estagnam: instituições inclusivas vs. extrativistas (AJR), armadilhas de pobreza e RCTs de campo (Banerjee-Duflo-Kremer), abordagem das capacidades (Sen), modelo dual de Lewis, Paradoxo de Harris-Todaro e Doença Holandesa.",
+  "accentHex": "#CA8A04",
+  "secondaryHex": "#854D0E",
+  "lessons": [
+    {
+      "id": "d13_l1",
+      "departmentId": "d13",
+      "orderInDepartment": 1,
+      "title": "Instituições Inclusivas vs. Extrativistas & Origens Coloniais",
+      "subtitle": "Acemoglu, Johnson & Robinson (Nobel 2024) · Nogales, Mortalidade de Colonizadores & Reversão da Fortuna",
+      "everydayTheme": "A mesma cidade dividida por uma cerca (Nogales, EUA vs. México) com renda 3x diferente",
+      "canonicalBook": "Acemoglu, Johnson & Robinson (AER, 2001; QJE, 2002) · Why Nations Fail",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "conceptKey": "institutions_ajr",
+      "guruGreeting": "Bem-vindo ao **Depto XIII**! Por que duas metades da MESMA cidade (Nogales, Arizona vs. Nogales, Sonora) — com o mesmo clima, mesma geografia e mesma herança cultural — têm renda per capita 3x diferente? Vamos dissecar o trabalho vencedor do **Nobel de Economia de 2024** (Acemoglu, Johnson & Robinson)!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d13_l1_b1",
+          "everydayTag": "🚧 A Cerca de Nogales & a Reversão da Fortuna",
+          "guruMessage": "Em 1500, os impérios mais ricos e densamente povoados das Américas eram o México (Astecas) e o Peru (Incas), enquanto os EUA e o Canadá eram quase vazios. Hoje ocorreu uma **Reversão da Fortuna**: as regiões mais ricas em 1500 tornaram-se muito mais pobres que o norte! Por quê? **Acemoglu, Johnson & Robinson (2001)** resolveram o problema de causalidade reversa ('instituições geram riqueza ou riqueza gera instituições?') usando a **mortalidade histórica de colonizadores europeus (malária/febre amarela)** como Variável Instrumental: onde europeus morriam menos, criaram **instituições inclusivas** (direitos de propriedade, freios ao poder); onde morriam muito, montaram **instituições extrativistas** que persistiram por séculos (*Path Dependence*)!",
+          "quickReplies": ["Que uso brilhante de Variável Instrumental na história! 📐", "Qual a diferença entre instituições políticas e econômicas?"],
+          "extraAnalogy": "Instituições econômicas inclusivas (contratos seguros, acesso a crédito, livre entrada de empresas inovadoras) só sobrevivem se houver instituições políticas pluralistas — caso contrário, elites bloqueiam inovações (Destruição Criadora de Schumpeter) com medo de perder poder político!",
+          "mathProof": "AJR (2001) 2SLS: 1º Estágio: Risco_Expropriação_i = γ·ln(Mortalidade_Colonizadores_i) + X_i'δ + v_i. 2º Estágio: ln(PIB_pc_i) = α + β·Risco_Expropriação_hat_i + X_i'θ + ε_i. Controlando por latitude/geografia, o efeito direto da geografia desaparece!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d13_l1_b2",
+          "guruQuestion": "Por que uma simples regressão MQO de PIB per capita atual contra um índice de 'qualidade das instituições' NÃO prova que boas instituições causam desenvolvimento?",
+          "conceptTag": "ajr_endogeneity",
+          "options": [
+            {
+              "text": "Endogeneidade dupla: países mais ricos têm mais recursos para construir tribunais e polícia (causalidade reversa) + variáveis omitidas culturais/históricas!",
+              "isOptimal": true,
+              "guruReaction": "Perfeito! 🎯 Foi exatamente para quebrar essa endogeneidade que AJR usaram a mortalidade histórica de soldados/bispos europeus no século XVIII (fator exógeno hoje) como instrumento para o tipo de colonização adotado!"
+            },
+            {
+              "text": "Porque instituições não podem ser medidas em escala numérica",
+              "isOptimal": false,
+              "guruReaction": "Elas podem ser medidas por índices de proteção contra expropriação e Estado de Direito — o verdadeiro problema econométrico é causalidade reversa e erro de medida!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d13_l1_b3",
+          "guruIntro": "Síntese do framework institucional de Acemoglu-Johnson-Robinson:",
+          "title": "Instituições Inclusivas, Reversão da Fortuna & Destruição Criadora",
+          "formula": "Mortalidade Histórica → Estratégia Colonial → Instituições Persistentes → PIB per capita Hoje",
+          "intuitionBridge": "A hipótese geográfica pura prevê que regiões ricas em 1500 continuariam ricas hoje. A Reversão da Fortuna entre ex-colônias refuta o determinismo geográfico e destaca o papel causal das regras do jogo (North & AJR)!",
+          "canonicalReference": "Acemoglu, Johnson & Robinson (AER 2001; QJE 2002) · Douglass North (Nobel 1993)",
+          "continuePrompt": "Seguir para RCTs de Campo & Armadilhas de Pobreza! 🔬"
+        }
+      ]
+    },
+    {
+      "id": "d13_l2",
+      "departmentId": "d13",
+      "orderInDepartment": 2,
+      "title": "Armadilhas de Pobreza, Capacidades (Sen) & RCTs de Campo",
+      "subtitle": "Banerjee, Duflo & Kremer (Nobel 2019) · Vermifugação, Microcrédito & Validade Externa",
+      "everydayTheme": "Por que distribuir mosquiteiros de graça funciona melhor do que cobrar R$ 2 simbólicos",
+      "canonicalBook": "Banerjee & Duflo (Poor Economics) · Miguel & Kremer (Econometrica, 2004) · Amartya Sen (1999)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "conceptKey": "development_rcts_poverty_traps",
+      "guruGreeting": "Se Acemoglu olha o desenvolvimento de helicóptero (instituições nacionais), **Abhijit Banerjee, Esther Duflo e Michael Kremer (Nobel 2019)** desceram ao chão das vilas rurais com **Experimentos Aleatorizados Controlados (RCTs)** para descobrir o que REALMENTE funciona contra a pobreza!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d13_l2_b1",
+          "everydayTag": "💊 O Experimento da Vermifugação no Quênia (Miguel & Kremer, 2004)",
+          "guruMessage": "No Quênia, pesquisadores aleatorizaram escolas (não alunos isolados!) para receber remédios baratos contra vermes. Descoberta dupla: (1) o absenteísmo escolar caiu 25% nas escolas tratadas; (2) **crianças NÃO tratadas nas mesmas escolas e em escolas vizinhas também melhoraram** pela queda na transmissão (externalidade positiva epidemiológica)! Além disso, **Cohen & Dupas (2010)** mostraram com RCTs que cobrar mesmo um preço simbólico minúsculo por mosquiteiros derruba a adesão em ~60% — refutando a intuição de que 'cobrar faz o pobre valorizar mais'!",
+          "quickReplies": ["Por que aleatorizar por ESCOLA e não por aluno?", "Qual a grande crítica metodológica aos RCTs (Deaton)?"],
+          "extraAnalogy": "Se você aleatorizasse por aluno dentro da mesma sala, os alunos tratados reduziriam a infecção dos colegas do grupo de controle (**Violação de SUTVA / Spillovers**), subestimando drasticamente o impacto real da política!",
+          "nuanceTrap": "Angus Deaton (Nobel 2015) e Lant Pritchett destacaram o limite central dos RCTs: altíssima **Validade Interna** (identificação limpa naquele vilarejo), mas **Validade Externa** incerta (funciona em escala nacional com efeitos de equilíbrio geral e burocracia estatal?)!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d13_l2_b2",
+          "guruQuestion": "Em **Armadilhas de Pobreza (Poverty Traps)** com curva em S de renda futura f(y_t), o que diferencia um equilíbrio de armadilha (múltiplos equilíbrios) de uma trajetória neoclássica côncava padrão (como Solow)?",
+          "conceptTag": "poverty_trap_s_curve",
+          "options": [
+            {
+              "text": "Na curva em S (não-convexidade por custos fixos, nutrição mínima ou falha de crédito), quem está abaixo do limiar crítico converge para a pobreza permanente — exigindo um 'Big Push' (transferência única grande) para cruzar o limiar!",
+              "isOptimal": true,
+              "guruReaction": "Exato! 🎯 Numa curva estritamente côncava (Solow sem armadilha), transferências pequenas já colocam qualquer pessoa na mesma convergência única. Numa curva em S (ex: precisar comprar uma vaca ou máquina indivisível sem crédito — Banerjee et al. 'Graduation Program'), ajuda pequena demais se esvai, enquanto um empurrão acima do limiar gera escape permanente!"
+            },
+            {
+              "text": "Na curva em S, qualquer família pobre converge espontaneamente para a renda dos ricos sem intervenção",
+              "isOptimal": false,
+              "guruReaction": "Inverso! A curva em S cria DOIS equilíbrios estáveis (um baixo = armadilha, outro alto) separados por um limiar instável!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d13_l2_b3",
+          "guruIntro": "Amartya Sen (Desenvolvimento como Liberdade) + Microeconomia Empírica do Desenvolvimento:",
+          "title": "Abordagem das Capacidades (Sen), SUTVA & RCTs",
+          "formula": "Armadilha de Pobreza: y_{t+1} = f(y_t) com limiar y* instável  |  SUTVA: Y_i(D_1,...,D_n) = Y_i(D_i)",
+          "intuitionBridge": "Para **Amartya Sen (Nobel 1998)**, o PIB per capita é apenas um MEIO — o fim do desenvolvimento é expandir as **Capacidades (Capabilities)** reais das pessoas (saúde, educação, longevidade, voz política) — base conceitual do IDH da ONU!",
+          "canonicalReference": "Banerjee & Duflo (2011) · Miguel & Kremer (2004) · Amartya Sen (Development as Freedom, 1999)",
+          "continuePrompt": "Seguir para Lewis, Harris-Todaro & Doença Holandesa! 🏙️"
+        }
+      ]
+    },
+    {
+      "id": "d13_l3",
+      "departmentId": "d13",
+      "orderInDepartment": 3,
+      "title": "Exame Depto XIII: Lewis, Paradoxo de Harris-Todaro & Doença Holandesa",
+      "subtitle": "Transformação Estrutural, Migração Rural-Urbana & Trilema da Globalização (Rodrik)",
+      "everydayTheme": "Por que criar empregos industriais na metrópole pode AUMENTAR o desemprego urbano",
+      "canonicalBook": "Arthur Lewis (1954) · Harris & Todaro (AER, 1970) · Dani Rodrik (2011)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 130,
+      "isBossExam": true,
+      "conceptKey": "lewis_harris_todaro_dutch",
+      "guruGreeting": "Fechamos o Depto XIII com três resultados contraintuitivos que todo formulador de políticas econômicas precisa dominar: **Arthur Lewis**, o **Paradoxo de Harris-Todaro** e a **Doença Holandesa**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d13_l3_b1",
+          "everydayTag": "🏙️ O Paradoxo de Harris-Todaro (1970)",
+          "guruMessage": "Imagine o salário rural = R$ 1.000 e o salário urbano formal (rígido acima do equilíbrio) = R$ 2.000. Quantos trabalhadores migram do campo para a cidade? Pela condição de arbitragem de **Harris & Todaro**, migram até o **salário urbano ESPERADO igualar o salário rural**: (L_u / (L_u + U)) × 2.000 = 1.000 ⇒ a taxa de emprego urbano equilibra em 50% (desemprego de 50%!). Agora olhe o paradoxo: se o governo cria 100 novos empregos na cidade sem melhorar o campo, atrai 200 novos migrantes — **AUMENTANDO o número absoluto de desempregados na cidade em +100**!",
+          "quickReplies": ["Nossa! Resolver desemprego urbano exige elevar a produtividade rural!", "Vamos calcular o equilíbrio de Harris-Todaro! 🧮"],
+          "extraAnalogy": "Já a **Doença Holandesa (Corden & Neary 1982)** ocorre quando um boom de commodities (petróleo/gás/minério) gera entrada maciça de dólares, aprecia o câmbio real e encarece bens não-comercializáveis (serviços), esmagando a competitividade da indústria manufatureira exportadora!",
+          "mathProof": "Equilíbrio Harris-Todaro: w_A = [E_M / (E_M + U_M)] · w̄_M. Logo, para cada 1 emprego criado (ΔE_M = 1), a força de trabalho urbana cresce em w̄_M / w_A > 1 e o desemprego urbano varia ΔU_M = (w̄_M / w_A − 1) > 0!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d13_l3_b2",
+          "guruPrompt": "CHECKPOINT HARRIS-TODARO: O salário agrícola é w_A = R$ 1.200 e o salário urbano formal rígido é w̄_M = R$ 2.000. No equilíbrio de migração sem risco (w_A = (1 − u)·w̄_M), qual é a taxa de DESEMPREGO urbano de equilíbrio (u, em %)?",
+          "unit": "%",
+          "minVal": 0,
+          "maxVal": 70,
+          "step": 5,
+          "correctAnswer": 40,
+          "tolerance": 1,
+          "resolutionSteps": "1.200 = (1 − u) × 2.000 ⇒ (1 − u) = 1.200 / 2.000 = 0,60 ⇒ u = 40%!",
+          "successReaction": "Cirúrgico! 🎯 Com 60% de chance de ganhar R$ 2.000, o salário esperado urbano empata em R$ 1.200 com o campo — gerando 40% de desemprego de equilíbrio!",
+          "errorReaction": "Resolva 1.200 / 2.000 = 0,60 (taxa de emprego) ⇒ desemprego u = 1 − 0,60 = 40%!",
+          "conceptTag": "harris_todaro_calc"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d13_l3_b2_proof",
+          "title": "Demonstração: Paradoxo de Harris-Todaro (ΔU_M / ΔE_M > 0)",
+          "theoremStatement": "Dado o equilíbrio de migração w_A = [E_M / (E_M + U_M)]·w̄_M com w̄_M > w_A fixos, prove que criar 1 emprego urbano (ΔE_M = +1) AUMENTA o desemprego urbano absoluto U_M!",
+          "canonicalReference": "Harris & Todaro (AER, 1970) · Debraj Ray (Cap. 10)",
+          "conceptTag": "harris_todaro_paradox_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Isole a força de trabalho urbana total L_M = E_M + U_M a partir de w_A = [E_M / (E_M + U_M)]·w̄_M:",
+              "options": [
+                {
+                  "label": "E_M + U_M = (w̄_M / w_A) · E_M",
+                  "isCorrect": true,
+                  "explanation": "Exato! Multiplicando por (E_M + U_M) e dividindo por w_A, obtemos L_M proporcional a E_M!"
+                },
+                {
+                  "label": "E_M + U_M = (w_A / w̄_M) · E_M",
+                  "isCorrect": false,
+                  "explanation": "Como w̄_M > w_A, o total urbano (empregados + desempregados) tem que ser MAIOR que E_M, logo a razão é w̄_M / w_A > 1!"
+                }
+              ],
+              "revealedLine": "E_M + U_M = (w̄_M / w_A) · E_M"
+            },
+            {
+              "prompt": "Passo 2: Subtraia E_M dos dois lados para isolar o número de desempregados urbanos U_M e derive ∂U_M/∂E_M:",
+              "options": [
+                {
+                  "label": "U_M = (w̄_M / w_A − 1)·E_M   ⇒   ∂U_M / ∂E_M = (w̄_M / w_A − 1) > 0!",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Como w̄_M > w_A, criar 1 vaga formal na metrópole puxa mais de 1 migrante do campo, elevando o número absoluto de desempregados na cidade!"
+                },
+                {
+                  "label": "∂U_M / ∂E_M = −1  (cada vaga elimina 1 desempregado)",
+                  "isCorrect": false,
+                  "explanation": "Isso só valeria se a migração rural-urbana fosse proibida (L_M fixo)!"
+                }
+              ],
+              "revealedLine": "∂U_M / ∂E_M = (w̄_M / w_A) − 1 > 0  (Paradoxo de Harris-Todaro!) ∎"
+            }
+          ],
+          "qedConclusion": "A política ótima para combater desemprego urbano estrutural em países em desenvolvimento combina produtividade/infraestrutura RURAL (elevando w_A) com reformas urbanas!"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d13_l3_b3",
+          "guruIntro": "Exame Final do Depto XIII — Instituições (AJR), RCTs (Banerjee-Duflo), Sen, Lewis, Harris-Todaro & Doença Holandesa!",
+          "blockId": "qual_d13_01"
+        }
+      ]
+    }
+  ]
+}

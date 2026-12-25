@@ -1,0 +1,26 @@
+{
+  "version": "4.0.0",
+  "updatedAt": "2026-12-20",
+  "moduleFiles": [
+    "modules/depto_01.json",
+    "modules/depto_02.json",
+    "modules/depto_03.json",
+    "modules/depto_04.json",
+    "modules/depto_05.json",
+    "modules/depto_06.json",
+    "modules/depto_07.json",
+    "modules/depto_08.json",
+    "modules/depto_09.json",
+    "modules/depto_10.json",
+    "modules/depto_11.json",
+    "modules/depto_12.json",
+    "modules/depto_13.json",
+    "modules/depto_14.json",
+    "modules/depto_15.json",
+    "modules/depto_16.json",
+    "modules/depto_17.json",
+    "modules/depto_18.json"
+  ],
+  "qualifyingExamsFile": "qualifying_exams.json",
+  "glossaryFile": "glossary.json"
+}

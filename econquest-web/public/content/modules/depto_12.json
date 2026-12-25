@@ -1,0 +1,312 @@
+{
+  "id": "d12",
+  "order": 12,
+  "code": "DEPTO XII",
+  "shortName": "M&A, LBO & Clima",
+  "title": "Plataformas, M&A, Private Equity (LBO) & Clima",
+  "subtitle": "Rochet-Tirole, Rosenbaum-Pearl, Kaplan-Strömberg, Nordhaus (DICE) & Weitzman",
+  "canonicalBib": "Rochet & Tirole · Rosenbaum & Pearl · Kaplan & Strömberg · Nordhaus · Weitzman (1974)",
+  "description": "Estratégia corporativa e fronteira econômica do século XXI: Mercados de Dois Lados e antitruste Big Tech, Fusões & Aquisições (Sinergias e Accretion/Dilution), Private Equity & LBO (3 motores da TIR, Covenants e Waterfall) e Economia Climática (Custo Social do Carbono, Taxa de Desconto e Weitzman Preços vs. Quantidades).",
+  "accentHex": "#9333EA",
+  "secondaryHex": "#6B21A8",
+  "lessons": [
+    {
+      "id": "d12_l1",
+      "departmentId": "d12",
+      "orderInDepartment": 1,
+      "title": "Mercados de Dois Lados, Plataformas Digitais & Antitruste Big Tech",
+      "subtitle": "Rochet & Tirole · Externalidades Cruzadas, Subsídio Ótimo, Multi-Homing & Tipping",
+      "everydayTheme": "Por que o cartão te dá pontos de graça enquanto cobra do lojista — e Uber, iFood & App Store",
+      "canonicalBook": "Rochet & Tirole (JEEA, 2003; RAND, 2006) · Armstrong (2006) · Tirole (Economics for the Common Good)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "conceptKey": "two_sided_markets_platforms",
+      "guruGreeting": "Bem-vindo ao **Depto XII — Estratégia, Capital Privado & Fronteira Global**! Começamos desvendando a economia das maiores empresas do planeta (Apple, Google, Visa, Uber, Mercado Livre): os **Mercados de Dois Lados** de **Jean-Charles Rochet & Jean Tirole (Nobel 2014)**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d12_l1_b1",
+          "everydayTag": "💳 Por que o Cartão de Crédito Te Paga Cashback?",
+          "guruMessage": "Num mercado tradicional, vender abaixo do custo marginal é sinal de preço predatório. Num **Mercado de Dois Lados** (como Visa/Mastercard, Uber, iFood ou consoles de videogame), existem **Externalidades de Rede Cruzadas**: cada consumidor extra torna a plataforma muito mais valiosa para o lojista! Por isso, a estrutura ótima de preços subsidia o lado mais sensível a preço (consumidor paga ZERO ou recebe cashback!) e monetiza o lado cuja demanda depende fortemente da presença do outro (lojistas pagam MDR / taxa de intermediação)!",
+          "quickReplies": ["Então preço abaixo do custo de um lado NÃO é automaticamente predatório!", "O que define se um mercado de plataforma vira monopólio ('tipping')?"],
+          "extraAnalogy": "O fator decisivo contra o monopólio total (tipping) é o **Multi-Homing**: motoristas e passageiros usam Uber e 99 ao mesmo tempo; restaurantes estão no iFood e no Rappi. Quando um lado faz *single-homing* (ex: usuário só tem 1 celular iOS) e o outro precisa alcançá-lo, a plataforma vira um **Gargalo Competitivo (Competitive Bottleneck)** com enorme poder de precificação (ex: taxa de 30% na App Store)!",
+          "mathProof": "Rochet-Tirole (2003): O volume total depende não só do preço total (p_B + p_S), mas da ESTRUTURA de preços (p_B vs. p_S). Fórmula de Lerner modificada: p_i − c_i = (p_i/|ε_i|) − (valor da externalidade cruzada gerada ao outro lado) — permitindo p_i < c_i ou até p_i < 0!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d12_l1_b2",
+          "guruQuestion": "Uma autoridade antitruste investiga uma rede de cartões porque ela cobra 0% (ou dá pontos) aos consumidores e 2,5% dos lojistas. Segundo **Rochet & Tirole**, analisar apenas o lado dos lojistas isoladamente (sem considerar os consumidores) é um erro econômico grave. Por quê?",
+          "conceptTag": "two_sided_antitrust",
+          "options": [
+            {
+              "text": "Porque em plataformas bilaterais o preço ótimo em um lado internaliza a externalidade cruzada sobre o outro — limitar artificialmente a tarifa do lado monetizado pode reduzir subsídios e encolher o mercado total!",
+              "isOptimal": true,
+              "guruReaction": "Precisão de Jean Tirole! 🎯 Em mercados de dois lados, o teste SSNIP tradicional e a regra 'preço = custo marginal' falham se aplicados a apenas um lado isolado. O foco antitruste moderno mira barreiras ao *multi-homing*, cláusulas de paridade (MFN), *self-preferencing* e **Killer Acquisitions** (comprar startups nascentes só para matar a concorrência futura — Cunningham, Ederer & Ma, 2021)!"
+            },
+            {
+              "text": "Porque plataformas digitais nunca têm poder de mercado nem precisam de regulação",
+              "isOptimal": false,
+              "guruReaction": "Cuidado! Plataformas podem sim exercer imenso poder de mercado (especialmente em gargalos com single-homing e efeitos de rede fortes) — o ponto de Rochet-Tirole é que a análise precisa ser BILATERAL, não unilateral!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d12_l1_b3",
+          "guruIntro": "Os 4 conceitos-chave da Economia de Plataformas:",
+          "title": "Externalidades Cruzadas, Gargalo Competitivo & Killer Acquisitions",
+          "formula": "Estrutura de Preços (Rochet-Tirole): p_i = c_i + (p_i/|ε_i|) − α_j·(margem do lado j)\nTipping ocorre quando: Efeitos de Rede Fortes + Custos de Troca Altos + Single-Homing",
+          "intuitionBridge": "A mágica da estratégia de plataforma é resolver o dilema do 'ovo e a galinha' (subsidiando o lado certo) e defender a retenção criando ecossistema — enquanto o regulador protege interoperabilidade e portabilidade de dados!",
+          "canonicalReference": "Rochet & Tirole (JEEA 2003; RAND 2006) · Armstrong (2006) · Cunningham, Ederer & Ma (JPE, 2021)",
+          "continuePrompt": "Entrar na mesa de M&A (Fusões & Aquisições)! 🤝"
+        }
+      ]
+    },
+    {
+      "id": "d12_l2",
+      "departmentId": "d12",
+      "orderInDepartment": 2,
+      "title": "Fusões & Aquisições (M&A): Sinergias, Accretion/Dilution & Estrutura",
+      "subtitle": "Rosenbaum & Pearl · Pagamento em Caixa vs. Ações, Earn-Outs & Maldição do Vencedor",
+      "everydayTheme": "Por que 60% das fusões falham em criar valor para o comprador — e a aritmética de LPA",
+      "canonicalBook": "Rosenbaum & Pearl (Investment Banking, Cap. 6) · Koller/McKinsey · Bruner (Applied M&A)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 125,
+      "conceptKey": "ma_synergies_accretion",
+      "guruGreeting": "Bem-vindo à mesa de Investment Banking (M&A)! Quando uma empresa paga um prêmio de +30% sobre a cotação da rival, quem realmente fica com o valor criado — e por que um negócio 'Acretivo em LPA (EPS)' ainda pode DESTRUIR valor econômico?",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d12_l2_b1",
+          "everydayTag": "🤝 A Aritmética Perigosa do P/L em M&A (Bootstrap Game)",
+          "guruMessage": "A Empresa Compradora negocia a **20x P/L** (Lucro/Preço = 5%). Ela compra com AÇÕES a Empresa Alvo que negocia a **10x P/L** (Lucro/Preço = 10%), sem nenhuma sinergia! O Lucro por Ação (LPA/EPS) da combinada SOBE imediatamente (operação **Acretiva / Accretive**!). CEOs adoram anunciar 'M&A acretivo no Ano 1!' — mas atenção: se não há sinergias reais (VPL das sinergias > Prêmio pago), o mercado simplesmente reprecifica o P/L combinado para baixo! A regra econômica de ouro é única: **VPL_M&A = VP(Sinergias) − Prêmio Pago**!",
+          "quickReplies": ["Nunca confunda Accretion contábil com criação de VPL!", "Quando pagar em Caixa vs. Ações? 💵📈"],
+          "extraAnalogy": "A escolha **Caixa vs. Ações** revela o que o comprador pensa e quem carrega o risco: em **Caixa**, o comprador fica com 100% do risco (e 100% do ganho) das sinergias — e sinaliza confiança! Em **Ações**, o vendedor vira sócio da empresa combinada e divide o risco das sinergias — mas, pela seleção adversa (Myers-Majluf), o mercado muitas vezes suspeita que o comprador está usando ações 'caras' como moeda!",
+          "mathProof": "Regra rápida (100% Ações, sem sinergias): Se P/L_Comprador > P/L_Pago_pelo_Alvo ⇒ Acretivo em LPA! Se 100% Caixa/Dívida: Acretivo se Earnings Yield do Alvo (1 / (P/L_pago)) > Custo pós-imposto da dívida ou do caixa (Kd·(1−T))!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d12_l2_b2",
+          "guruQuestion": "Em um processo competitivo de M&A, você estima VP das sinergias de custo (muito prováveis) em R$ 120 mi e VP de sinergias de receita/cross-selling (altamente incertas) em R$ 150 mi. O vendedor exige um prêmio de R$ 200 mi acima do valor standalone. Como um CFO disciplinado estrutura essa oferta?",
+          "conceptTag": "ma_synergies_earnout",
+          "options": [
+            {
+              "text": "Paga no máximo parte das sinergias de custo à vista e usa um EARN-OUT (pagamento contingente a metas futuras de receita/EBITDA) para proteger o comprador contra o risco de execução!",
+              "isOptimal": true,
+              "guruReaction": "Estratégia de M&A nível Managing Director! 🎯 Na literatura empírica (McKinsey), sinergias de CUSTO (cortar duplicidades de TI/escritório/compras) realizam-se com alta frequência, mas sinergias de RECEITA quase sempre falham ou atrasam! Pagar 100% das sinergias antecipadamente transfere todo o VPL para o vendedor (Maldição do Vencedor em M&A)!"
+            },
+            {
+              "text": "Paga R$ 270 mi de prêmio à vista, já que 120 + 150 = 270 mi empata o VPL",
+              "isOptimal": false,
+              "guruReaction": "Armadilha clássica! Pagar 100% do valor estimado das sinergias dá VPL ZERO para o seu acionista no melhor cenário — e prejuízo gigante se o cross-selling não se concretizar ou houver perda de clientes na integração!"
+            }
+          ]
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d12_l2_b2_ma_npv",
+          "guruPrompt": "CÁLCULO NA MÃO (Criação de Valor em M&A): A Empresa Alvo vale R$ 500 mi standalone. Sua companhia estima sinergias de custo com Valor Presente de R$ 200 mi e faz uma oferta 100% em caixa de R$ 620 mi (prêmio de R$ 120 mi). Qual é o VPL líquido capturado pelos acionistas do COMPRADOR (em R$ milhões)?",
+          "unit": "R$ mi",
+          "minVal": -50,
+          "maxVal": 200,
+          "step": 10,
+          "correctAnswer": 80,
+          "tolerance": 2,
+          "hint": "VPL_Comprador = VP(Sinergias) − Prêmio Pago = 200 − (620 − 500)!",
+          "resolutionSteps": "Prêmio = 620 − 500 = R$ 120 mi. VPL_Comprador = 200 − 120 = +R$ 80 milhões (o vendedor capturou 60% das sinergias e o comprador 40%!).",
+          "successReaction": "Disciplina de M&A impecável! 🎯 Pagar até R$ 620 mi ainda gera +R$ 80 mi de VPL — mas qualquer oferta acima de R$ 700 mi destruiria valor!",
+          "errorReaction": "Calcule Prêmio = 620 − 500 = 120; depois VPL = Sinergias (200) − Prêmio (120) = R$ 80 milhões!",
+          "conceptTag": "ma_buyer_npv_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d12_l2_b3",
+          "guruIntro": "Exame de Qualificação — Mercados de Dois Lados (Rochet-Tirole), Antitruste Digital & M&A (Sinergias, Accretion/Dilution e Caixa vs. Ações)!",
+          "blockId": "qual_d12_01"
+        }
+      ]
+    },
+    {
+      "id": "d12_l3",
+      "departmentId": "d12",
+      "orderInDepartment": 3,
+      "title": "Private Equity & Leveraged Buyout (LBO): Os 3 Motores da TIR",
+      "subtitle": "Kaplan & Strömberg · Sources & Uses, Desalavancagem, Covenants & Waterfall (2/20)",
+      "everydayTheme": "Comprar uma empresa com 60% de dívida e usar o próprio caixa dela para quitar o empréstimo",
+      "canonicalBook": "Rosenbaum & Pearl (Cap. 4–5) · Kaplan & Strömberg (JEP, 2009)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 130,
+      "conceptKey": "private_equity_lbo",
+      "guruGreeting": "Como fundos de **Private Equity** (KKR, Blackstone, 3G, Advent) buscam TIRs de 20%–25% ao ano em empresas maduras? Vamos abrir a caixa-preta do **Leveraged Buyout (LBO)** e calcular um retorno real na ponta do lápis!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d12_l3_b1",
+          "everydayTag": "🏠 O LBO Explicado Como Um Imóvel Alugado Financiado",
+          "guruMessage": "Imagine comprar um imóvel de R$ 100 mi colocando só R$ 40 mi do bolso (Equity) e financiando R$ 60 mi (Dívida). Durante 5 anos, o próprio aluguel (Fluxo de Caixa Livre da empresa!) quita R$ 40 mi da dívida (sobram só R$ 20 mi de dívida!). No Ano 5, você vende o imóvel por R$ 120 mi (porque reformou e elevou o aluguel!). Paga os R$ 20 mi restantes de dívida e coloca **R$ 100 mi no bolso**! Seu Equity saltou de R$ 40 mi para R$ 100 mi (**2,5x MoIC**, ~20% TIR a.a.)!\n\nEsses são os **3 Motores de Criação de Retorno no LBO**:\n1️⃣ **Desalavancagem via FCF** (quitar dívida com o caixa da própria empresa-alvo);\n2️⃣ **Crescimento de EBITDA** (corte de custos/OBZ + expansão operacional);\n3️⃣ **Expansão de Múltiplo** (comprar a 7x EV/EBITDA e vender a 9x — o mais arriscado para depender!).",
+          "quickReplies": ["Qual o perfil ideal de empresa-alvo para LBO?", "Quero calcular um LBO real agora! 🧮"],
+          "extraAnalogy": "O candidato perfeito para LBO tem: **Fluxo de Caixa Livre previsível e recorrente**, **baixo CapEx de manutenção**, margens melhoráveis, forte base de ativos colaterais e baixa ciclicidade (nunca faça LBO alavancado 6x numa empresa altamente cíclica ou de P&D incerto!).",
+          "mathProof": "MoIC (Multiple on Invested Capital) = Equity_Saída / Equity_Entrada. TIR (IRR) = (MoIC)^(1/T) − 1. Exemplo: 2,0x em 5 anos ≈ 14,9% a.a.; 2,5x em 5 anos ≈ 20,1% a.a.; 3,0x em 5 anos ≈ 24,6% a.a.!"
+        },
+        {
+          "type": "graph_experiment",
+          "id": "d12_l3_b2_svg",
+          "guruPrompt": "Sente na cadeira de sócio de Private Equity! No Simulador de Paper LBO abaixo, construa uma tese que entregue TIR (IRR) ≥ 22% a.a. e MoIC ≥ 2,7x observando os 3 motores na Ponte de Valor!",
+          "graphType": "LBO_SIMULATOR",
+          "initialParams": { "lboEntryMultiple": 9.0, "lboExitMultiple": 8.0, "lboDebtRatio": 0.40, "lboEbitdaGrowth": 4.0 },
+          "target": {
+            "lboRequireIrrMin": 22.0,
+            "lboRequireMoicMin": 2.7,
+            "targetDescription": "Ajuste alavancagem, crescimento de EBITDA e múltiplos até atingir TIR ≥ 22% e MoIC ≥ 2,7x."
+          },
+          "successReaction": "Deal aprovado pelo Comitê de Investimentos! 🏆 Veja na Ponte como Desalavancagem + Crescimento de EBITDA multiplicaram o Equity inicial!",
+          "retryReaction": "Tente melhorar o crescimento de EBITDA (≥ 10%), disciplinar o múltiplo de entrada ou usar alavancagem eficiente (55%–65%) até TIR ≥ 22% e MoIC ≥ 2,7x!",
+          "conceptTag": "paper_lbo_sim"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d12_l3_b2",
+          "guruPrompt": "CHECKPOINT PRIVATE EQUITY (Paper LBO!): Um fundo compra uma empresa com EBITDA de R$ 100 mi a um múltiplo de 8,0x EV/EBITDA (EV = R$ 800 mi), usando R$ 500 mi de Dívida e R$ 300 mi de Equity. Em 5 anos, o EBITDA cresce para R$ 130 mi, a empresa gera FCF acumulado que reduz a Dívida Líquida para R$ 140 mi, e o fundo vende ao MESMO múltiplo de 8,0x (sem expansão de múltiplo!). Qual foi o MoIC (múltiplo sobre o Equity investido, em x)?",
+          "unit": "x",
+          "minVal": 1.0,
+          "maxVal": 5.0,
+          "step": 0.2,
+          "correctAnswer": 3.0,
+          "tolerance": 0.1,
+          "resolutionSteps": "EV de Saída = 130 × 8,0x = R$ 1.040 mi. Equity de Saída = EV (1.040) − Dívida Líquida final (140) = R$ 900 mi. MoIC = 900 / 300 = 3,0x (TIR ≈ 24,6% a.a. em 5 anos!).",
+          "successReaction": "Aprovado na entrevista de Private Equity! 🏆 3,0x de MoIC (~24,6% de TIR) com ZERO dependência de expansão de múltiplo — puro crescimento de EBITDA (+R$ 240 mi no EV) + desalavancagem (+R$ 360 mi)!",
+          "errorReaction": "Calcule EV saída = 130 × 8 = 1.040; subtraia a dívida restante (140) ⇒ Equity saída = 900. Divida 900 pelo Equity inicial (300) = 3,0x!",
+          "conceptTag": "paper_lbo_moic_calc"
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d12_l3_b3",
+          "guruIntro": "A governança e o alinhamento de incentivos no Private Equity (Kaplan & Strömberg, 2009):",
+          "title": "Paper LBO, Covenants & Waterfall de Carried Interest",
+          "formula": "Equity_Saída = (EBITDA_T × Múltiplo_Saída) − Dívida Líquida_T   |   IRR = (Equity_Saída / Equity_0)^(1/T) − 1\nGovernança: Dívida força disciplina de caixa (Jensen 1986) + Gestão com co-investimento (Sweet Equity)",
+          "intuitionBridge": "Os bancos controlam o risco com **Covenants** (ex: Dívida Líquida/EBITDA ≤ 4,5x; Cobertura de Juros EBITDA/Juros ≥ 2,5x). E os sócios do fundo (GPs) cobram ~2% de taxa de gestão + **20% de Carried Interest** (performance), mas normalmente só após devolver o capital aos investidores (LPs) mais um **Hurdle Rate (Preferred Return)** de ~8% a.a.!",
+          "canonicalReference": "Kaplan & Strömberg (JEP, 2009) · Rosenbaum & Pearl (Cap. 4–5) · Jensen (AER, 1986)",
+          "continuePrompt": "Fechar a Faculdade com Economia Climática (Nordhaus & Weitzman)! 🌍"
+        }
+      ]
+    },
+    {
+      "id": "d12_l4",
+      "departmentId": "d12",
+      "orderInDepartment": 4,
+      "title": "Exame Depto XII: Economia Climática, Carbono & Regulação (Nordhaus & Weitzman)",
+      "subtitle": "Custo Social do Carbono (DICE), Debate Stern vs. Nordhaus & Preços vs. Quantidades (1974)",
+      "everydayTheme": "Imposto sobre carbono vs. mercado de créditos (Cap-and-Trade) e quanto vale o futuro em 2100",
+      "canonicalBook": "William Nordhaus (Nobel 2018 · DICE) · Martin Weitzman (REStud, 1974) · Nicholas Stern (2007)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 140,
+      "isBossExam": true,
+      "conceptKey": "climate_economics_weitzman_nordhaus",
+      "guruGreeting": "Fechamos o 12º e último Departamento da sua Faculdade Portátil com um dos temas mais sofisticados da economia contemporânea e das decisões de conselho (ESG/Regulação): **William Nordhaus (Nobel 2018)** e o teorema imortal de **Martin Weitzman (1974) — Prices vs. Quantities**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d12_l4_b1",
+          "everydayTag": "🌍 Imposto de Carbono vs. Mercado de Créditos (Cap-and-Trade)",
+          "guruMessage": "A mudança climática é a maior **externalidade global intergeracional** da história. Para precificá-la, governos escolhem entre dois instrumentos de mercado: (A) **Imposto de Carbono** (fixa o PREÇO por tonelada de CO₂, deixando a quantidade variar); ou (B) **Cap-and-Trade / ETS** (fixa a QUANTIDADE máxima de emissões com licenças negociáveis, deixando o preço variar).\n\nSob certeza perfeita, os dois são 100% equivalentes! Mas sob **INCERTEZA nos custos de abatimento** das empresas, **Martin Weitzman (1974)** provou um resultado genial: se a curva de Dano Marginal for relativamente PLANA no curto prazo (como estoque de CO₂ acumulado na atmosfera) e o Custo Marginal de Abatimento for ÍNGREME, **PREÇOS (Imposto de Carbono) vencem Quantidades** em bem-estar esperado! Mas se existir um **limiar catastrófico (tipping point)** onde o dano marginal dispara verticalmente, **QUANTIDADES (Cap-and-Trade)** vencem!",
+          "quickReplies": ["Que elegância o Teorema de Weitzman (1974)! 📐", "E por que Stern e Nordhaus divergiram tanto na Taxa de Desconto?"],
+          "extraAnalogy": "O famoso debate **Stern vs. Nordhaus** sobre o Custo Social do Carbono (SCC) resume-se à **Equação de Ramsey: r = ρ + η·g**! Nicholas Stern usou impaciência ética quase zero (ρ ≈ 0,1%, r ≈ 1,4%), valorizando muito danos em 2100 e exigindo SCC altíssimo hoje; William Nordhaus calibrou ρ e η pelos juros observados de mercado (r ≈ 4%–5%), gerando uma rampa gradual de preço do carbono!",
+          "mathProof": "Weitzman (1974): Ganho de Preço sobre Quantidade Δ_PQ = [σ² / (2·C''²)] · (C'' − D''), onde C'' é a inclinação do Custo Marginal de Abatimento e D'' é a inclinação do Dano Marginal! Se C'' > D'' ⇒ Imposto (Preço) é superior; se D'' > C'' ⇒ Cota/Cap-and-Trade (Quantidade) é superior!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d12_l4_b2",
+          "guruQuestion": "Uma empresa industrial avalia investir em energia limpa sob um sistema de **Cap-and-Trade** (mercado regulado de carbono como o EU ETS) versus um **Imposto de Carbono** fixo. Por que o **Teorema de Weitzman** favorece o Imposto de Carbono (ou Cap-and-Trade com teto e piso de preço — 'price collar') para poluentes de ESTOQUE como o CO₂ longe de pontos de ruptura imediatos?",
+          "conceptTag": "weitzman_prices_vs_quantities",
+          "options": [
+            {
+              "text": "Porque emissões de 1 ano alteram pouco o estoque acumulado na atmosfera (Dano Marginal quase plano no ano, D'' pequeno), enquanto travar a quantidade rígida pode causar explosão de custos industriais (C'' alto)!",
+              "isOptimal": true,
+              "guruReaction": "Resposta de gabarito MIT/Harvard! 🎯 Como C'' > D'', fixar o preço (ou usar um 'price collar' híbrido — Roberts & Spence 1976) evita que um erro na cota gere choques brutais de custo de energia sem ganho climático equivalente!"
+            },
+            {
+              "text": "Porque impostos de carbono sempre garantem quantidade exata de emissões sob qualquer incerteza",
+              "isOptimal": false,
+              "guruReaction": "Inverso! Quem fixa a quantidade exata é o Cap-and-Trade; o Imposto de Carbono fixa o PREÇO marginal de abatimento e deixa a quantidade se ajustar ao custo real das empresas!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d12_l4_b3",
+          "guruIntro": "As duas equações fundamentais da Economia Climática Moderna:",
+          "title": "Regra de Ramsey (Desconto Climático) & Teorema de Weitzman (1974)",
+          "formula": "Taxa de Desconto (Ramsey): r = ρ + η·g   |   SCC = VP dos danos marginais de +1 ton CO₂\nWeitzman (1974): Δ(Preço vs. Quantidade) = [σ² / (2·(C'')²)] · (C'' − D'')",
+          "intuitionBridge": "A fronteira da regulação climática também inclui o **CBAM** (Mecanismo de Ajuste de Carbono na Fronteira da União Europeia) para combater o **Carbon Leakage** (fuga de indústrias poluentes para países sem precificação de carbono — problema clássico de Carona / Free-Rider global!).",
+          "canonicalReference": "William Nordhaus (AER, 2019 · Nobel Lecture) · Martin Weitzman (REStud, 1974) · Stern (2007)",
+          "continuePrompt": "Encarar o Exame Final de LBO & Economia Climática! 🏆"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d12_l4_b3_proof",
+          "title": "Demonstração: Equação de Ramsey para Desconto Climático (r = ρ + η·g)",
+          "theoremStatement": "Com bem-estar intertemporal U = ∫ e^{−ρt}·[c(t)^{1−η}/(1−η)]dt e crescimento do consumo per capita ċ/c = g, derive a taxa social de desconto r = ρ + η·g.",
+          "canonicalReference": "Frank Ramsey (1928) · William Nordhaus · Nicholas Stern (2007)",
+          "conceptTag": "climate_ramsey_rule_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: A taxa social de desconto r mede a taxa de queda da utilidade marginal descontada λ(t) = e^{−ρt}·c(t)^{−η}, isto é, r = −λ̇(t)/λ(t). Tire o log natural ln λ(t):",
+              "options": [
+                {
+                  "label": "ln λ(t) = −ρ·t − η·ln c(t)",
+                  "isCorrect": true,
+                  "explanation": "Exato! O log transforma o produto exponencial numa soma linear limpinha!"
+                },
+                {
+                  "label": "ln λ(t) = +ρ·t + η·ln c(t)",
+                  "isCorrect": false,
+                  "explanation": "Os expoentes são NEGATIVOS (−ρt e −η)!"
+                }
+              ],
+              "revealedLine": "ln λ(t) = −ρ·t − η·ln c(t)"
+            },
+            {
+              "prompt": "Passo 2: Derive ln λ(t) em relação ao tempo t e multiplique por (−1) para obter r = −d[ln λ(t)]/dt:",
+              "options": [
+                {
+                  "label": "r = ρ + η·(ċ/c) = ρ + η·g   (Impaciência pura + Efeito Riqueza Futura!)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Mesmo com impaciência ética ρ ≈ 0 (Stern), se gerações futuras serão mais ricas (g > 0), 1 dólar extra em 2100 vale menos na margem (η·g > 0)!"
+                },
+                {
+                  "label": "r = ρ − η·g",
+                  "isCorrect": false,
+                  "explanation": "Ao multiplicar (−ρ − ηg) por (−1), ambos os termos ficam POSITIVOS: r = ρ + η·g!"
+                }
+              ],
+              "revealedLine": "r = −(d/dt)ln λ(t) = ρ + η·g ∎"
+            }
+          ],
+          "qedConclusion": "Essa pequena equação explica todo o debate mundial sobre o Custo Social do Carbono: pequenas mudanças em ρ ou η alteram o SCC de US$ 40 para mais de US$ 200/ton CO₂!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d12_l4_b3_num",
+          "guruPrompt": "CÁLCULO NA MÃO (Regra de Ramsey Climática): Num modelo calibrado à Nordhaus com impaciência ρ = 1,5% a.a., elasticidade da utilidade marginal η = 1,5 e crescimento esperado do consumo per capita g = 2,0% a.a., qual é a taxa social de desconto r = ρ + η·g (em % a.a.)?",
+          "unit": "%",
+          "minVal": 1.0,
+          "maxVal": 8.0,
+          "step": 0.5,
+          "correctAnswer": 4.5,
+          "tolerance": 0.1,
+          "hint": "Substitua direto em r = 1,5% + 1,5 × 2,0%!",
+          "resolutionSteps": "r = 1,5% + 1,5 × 2,0% = 1,5% + 3,0% = 4,5% a.a. (compare com Stern: ρ = 0,1%, η = 1, g = 1,3% ⇒ r = 1,4% a.a.!).",
+          "successReaction": "Na mosca! 🎯 4,5% a.a. (calibração Nordhaus) vs. 1,4% a.a. (Stern) — essa diferença de 3,1 p.p. ao longo de 100 anos muda o fator de desconto em mais de 20 vezes!",
+          "errorReaction": "Faça 1,5 + (1,5 × 2,0) = 1,5 + 3,0 = 4,5%!",
+          "conceptTag": "climate_ramsey_numeric_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d12_l4_b4",
+          "guruIntro": "Exame Final do Depto XII — Private Equity (LBO), Covenants, Nordhaus (DICE), Taxa de Desconto & Weitzman (Prices vs. Quantities)!",
+          "blockId": "qual_d12_02"
+        }
+      ]
+    }
+  ]
+}

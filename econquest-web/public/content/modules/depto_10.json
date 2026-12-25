@@ -1,0 +1,306 @@
+{
+  "id": "d10",
+  "order": 10,
+  "code": "DEPTO X",
+  "shortName": "CapEx & Valor",
+  "title": "CapEx, Valuation Aplicado & Criação de Valor",
+  "subtitle": "VPL/TIR, WACC, Risco & Diversificação, FCFF/Múltiplos & Caso ROIC vs. WACC",
+  "canonicalBib": "Brealey-Myers · Ross-Westerfield-Jaffe · Damodaran · Koller/McKinsey (Valuation)",
+  "description": "Tomada de decisão corporativa de alto impacto: orçamento de CapEx, Payback Descontado, WACC aplicado, risco/correlação, ponte EBIT→FCFF e EV→Equity, múltiplos (EV/EBITDA, P/L) e Estudo de Caso Integrado ROIC vs. WACC (EVA).",
+  "accentHex": "#059669",
+  "secondaryHex": "#065F46",
+  "lessons": [
+    {
+      "id": "d10_l1",
+      "departmentId": "d10",
+      "orderInDepartment": 1,
+      "title": "Avaliação de Investimentos (CapEx): VPL, TIR & Payback",
+      "subtitle": "Sessão 04 · Fluxos Incrementais, NCG no Ano 0, Escudo Fiscal & Armadilhas",
+      "everydayTheme": "Decidir se vale a pena investir R$ 10 milhões numa nova linha de fábrica",
+      "canonicalBook": "Brealey, Myers & Allen (Cap. 5–6) · Ross-Westerfield-Jaffe",
+      "difficulty": "INTERMEDIARIO",
+      "xpReward": 90,
+      "conceptKey": "capex_npv_irr",
+      "guruGreeting": "Na **Sessão 04**, você senta no Comitê de Investimentos! Vamos separar projetos que criam riqueza real (VPL > 0) de armadilhas que parecem atraentes no papel.",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d10_l1_b1",
+          "everydayTag": "🏭 A Nova Linha de Produção (CapEx)",
+          "guruMessage": "Ao avaliar uma fábrica nova, 4 regras de ouro salvam milhões:\n1️⃣ Ignore **sunk costs** (pesquisa de mercado já paga não entra!).\n2️⃣ Inclua **custos de oportunidade** (o galpão próprio que seria alugado) e **canibalização** de outros produtos.\n3️⃣ Some o **escudo fiscal da depreciação** (+Depr. × T) e a **variação de NCG** (investida no Ano 0 e recuperada no final do projeto!).\n4️⃣ Nunca decida apenas por Payback Simples (ignora juros e tudo que acontece depois do empate!) ou por TIR em projetos de escalas diferentes!",
+          "quickReplies": ["Quero calcular um VPL de CapEx agora! 🧮"],
+          "nuanceTrap": "Fluxos de projeto (FCFF do projeto) NUNCA incluem despesas de juros — o custo do financiamento já está embutido na taxa de desconto (WACC)!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d10_l1_b2",
+          "guruPrompt": "CHECKPOINT CAPEX: Um projeto exige CapEx inicial de R$ 100 mi hoje (Ano 0) e gera exatamente R$ 121 mi líquidos no Ano 2 (fluxo zero no Ano 1). Se o WACC da empresa é 10% ao ano, qual é o VPL (em R$ milhões)?",
+          "unit": "R$ mi",
+          "minVal": -30,
+          "maxVal": 40,
+          "step": 2,
+          "correctAnswer": 0,
+          "tolerance": 0.5,
+          "resolutionSteps": "VP das entradas = 121 / (1,10)² = 121 / 1,21 = R$ 100 mi. VPL = 100 − 100 = R$ 0 (o projeto paga exatamente o custo de capital de 10%, TIR = WACC!).",
+          "successReaction": "Cirúrgico! 🎯 VPL = R$ 0 significa que a TIR do projeto é exatamente 10% (= WACC): remunera o custo de capital, sem criar nem destruir riqueza adicional!",
+          "errorReaction": "Desconte R$ 121 mi por (1,10)² = 1,21 → VP = R$ 100 mi. Subtraindo o investimento inicial de R$ 100 mi, VPL = R$ 0!",
+          "conceptTag": "capex_npv_calc"
+        }
+      ]
+    },
+    {
+      "id": "d10_l2",
+      "departmentId": "d10",
+      "orderInDepartment": 2,
+      "title": "Estrutura & Custo de Capital Aplicado: Kd, Ke & WACC",
+      "subtitle": "Sessão 06 · Benefício Fiscal da Dívida (1−T), CAPM & Otimização no Simulador",
+      "everydayTheme": "Montar o WACC real de uma empresa com 40% de dívida e 60% de capital próprio",
+      "canonicalBook": "Brealey, Myers & Allen (Cap. 17–19) · Damodaran",
+      "difficulty": "AVANCADO",
+      "xpReward": 100,
+      "conceptKey": "wacc_applied",
+      "guruGreeting": "Na **Sessão 06**, vamos montar o **WACC** na prática — a régua mínima de retorno que separa criação de destruição de valor!",
+      "beats": [
+        {
+          "type": "numeric_solve",
+          "id": "d10_l2_b1",
+          "guruPrompt": "CHECKPOINT WACC: Uma empresa é financiada por 60% Equity (Ke = 15% a.a.) e 40% Dívida (Kd pré-imposto = 10% a.a.), com alíquota de IR/CSLL = 30%. Qual é o WACC (em % a.a.)?",
+          "unit": "%",
+          "minVal": 6,
+          "maxVal": 18,
+          "step": 0.2,
+          "correctAnswer": 11.8,
+          "tolerance": 0.2,
+          "resolutionSteps": "Kd pós-imposto = 10% × (1 − 0,30) = 7,0%. WACC = 0,60 × 15% + 0,40 × 7,0% = 9,0% + 2,8% = 11,8%.",
+          "successReaction": "Na mosca! 🎯 9,0% (parcela do equity) + 2,8% (dívida líquida do escudo fiscal) = 11,8%!",
+          "errorReaction": "Primeiro aplique o benefício fiscal na dívida: Kd(1−T) = 10% × 0,7 = 7%. Depois pondere: 0,6×15% + 0,4×7% = 11,8%!",
+          "conceptTag": "wacc_calc"
+        },
+        {
+          "type": "graph_experiment",
+          "id": "d10_l2_b2",
+          "guruPrompt": "Agora pratique como CFO no simulador: ajuste a Alavancagem D/V até atingir o ponto mínimo da curva WACC (Zona Ótima de Trade-Off)!",
+          "graphType": "CORPORATE_FINANCE",
+          "initialParams": { "debtRatio": 0.05, "riskFreeRate": 6.0, "assetBeta": 1.0, "taxRate": 34.0 },
+          "target": {
+            "requireOptimalLeverageZone": true,
+            "targetDescription": "Mova D/V para a zona ótima que minimiza o WACC e maximiza o Enterprise Value."
+          },
+          "successReaction": "Excelente! Você equilibrou Tax Shield contra estresse financeiro!",
+          "retryReaction": "Aproxime D/V da linha tracejada verde (entre 30% e 55%)!",
+          "conceptTag": "wacc_optimal_leverage"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d10_l2_b3",
+          "guruIntro": "Exame de Qualificação — Orçamento de CapEx, WACC, Pesos a Valor de Mercado & CAPM!",
+          "blockId": "qual_d10_01"
+        }
+      ]
+    },
+    {
+      "id": "d10_l3",
+      "departmentId": "d10",
+      "orderInDepartment": 3,
+      "title": "Risco, Retorno, Correlação & Diversificação Prática",
+      "subtitle": "Sessão 07 · Risco Sistemático vs. Idiossincrático, Beta & Volatilidade",
+      "everydayTheme": "Por que juntar uma exportadora em dólar com uma varejista doméstica derruba o risco da carteira",
+      "canonicalBook": "Markowitz · Brealey-Myers (Cap. 7–8) · Berk & DeMarzo",
+      "difficulty": "INTERMEDIARIO",
+      "xpReward": 85,
+      "conceptKey": "risk_return_diversification",
+      "guruGreeting": "Na **Sessão 07**, vamos entender por que o risco de uma carteira NÃO é a média ponderada dos riscos individuais — graças à mágica da correlação ρ < 1!",
+      "beats": [
+        {
+          "type": "socratic_turn",
+          "id": "d10_l3_b1",
+          "guruQuestion": "Você monta uma carteira 50/50 com duas ações que têm volatilidade individual de 30% ao ano cada, mas correlação ρ = 0 entre si. O risco (volatilidade) da carteira será:",
+          "conceptTag": "portfolio_diversification",
+          "options": [
+            {
+              "text": "Menor que 30% (~21,2%), pois choques específicos de cada empresa se compensam parcialmente",
+              "isOptimal": true,
+              "guruReaction": "Exato! 🎯 σ_p = √(0,5²·30² + 0,5²·30² + 0) = √450 ≈ 21,2%! Sempre que ρ < 1, diversificar reduz risco sem reduzir o retorno esperado médio!"
+            },
+            {
+              "text": "Exatamente 30%, pois a média ponderada das volatilidades é 30%",
+              "isOptimal": false,
+              "guruReaction": "Apenas se a correlação fosse perfeita (ρ = +1) a volatilidade seria 30%! Com ρ = 0, a variância cai pela metade e a volatilidade cai para ~21,2%!"
+            }
+          ],
+          "mathProof": "σ_p² = w₁²σ₁² + w₂²σ₂² + 2·w₁w₂·ρ₁₂·σ₁σ₂."
+        }
+      ]
+    },
+    {
+      "id": "d10_l4",
+      "departmentId": "d10",
+      "orderInDepartment": 4,
+      "title": "Valuation Prático: FCFF, Gordon & Múltiplos (EV/EBITDA, P/L)",
+      "subtitle": "Sessão 09 · Ponte EBIT → FCFF, Ponte EV → Equity Value & Armadilhas de Múltiplos",
+      "everydayTheme": "Como analistas de banco de investimento precificam uma ação do EBIT até o preço-alvo",
+      "canonicalBook": "Aswath Damodaran · Koller/McKinsey (Valuation) · Rosenbaum & Pearl",
+      "difficulty": "AVANCADO",
+      "xpReward": 105,
+      "conceptKey": "valuation_fcff_multiples",
+      "guruGreeting": "Na **Sessão 09**, vamos percorrer o caminho completo do Valuation real: sair da DRE (EBIT), chegar ao **FCFF**, calcular o **Enterprise Value (EV)** e fazer a ponte até o **Equity Value**!",
+      "beats": [
+        {
+          "type": "theory_reveal",
+          "id": "d10_l4_b1",
+          "guruIntro": "Estas duas pontes são o pão diário de todo analista de M&A, Private Equity e Research:",
+          "title": "As Duas Pontes Sagradas do Valuation",
+          "formula": "1) Ponte do Fluxo: FCFF = EBIT·(1 − T) + Depreciação − CapEx − ΔNCG\n2) Ponte de Valor: Equity Value = Enterprise Value (EV) − Dívida Bruta + Caixa\n   (Logo: EV = Market Cap + Dívida Líquida!)",
+          "intuitionBridge": "Pensa em comprar uma casa que vale R$ 1 milhão (EV) mas tem R$ 300 mil de hipoteca (Dívida) e R$ 100 mil em dinheiro vivo no cofre (Caixa): quanto vale a parte do dono (Equity)? 1.000 − 300 + 100 = R$ 800 mil!",
+          "canonicalReference": "Aswath Damodaran · Koller, Goedhart & Wessels (McKinsey)",
+          "continuePrompt": "Calcular o FCFF no Checkpoint! 🧮"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d10_l4_b2",
+          "guruPrompt": "CHECKPOINT FCFF: Uma companhia apresenta EBIT = R$ 200 mi, IR/CSLL = 30%, Depreciação = R$ 40 mi, CapEx = R$ 50 mi e aumento de NCG (ΔNCG) = +R$ 10 mi. Qual é o Fluxo de Caixa Livre da Firma (FCFF, em R$ milhões)?",
+          "unit": "R$ mi",
+          "minVal": 60,
+          "maxVal": 200,
+          "step": 5,
+          "correctAnswer": 120,
+          "tolerance": 1,
+          "resolutionSteps": "NOPAT = 200 × 0,70 = 140. FCFF = 140 + 40 (Depr.) − 50 (CapEx) − 10 (↑NCG) = R$ 120 milhões.",
+          "successReaction": "Impecável! 🎯 R$ 120 milhões livres para remunerar credores e acionistas após reinvestir na manutenção e giro do negócio!",
+          "errorReaction": "Some: NOPAT (200×0,70 = 140) + Depreciação (40) − CapEx (50) − ΔNCG (10) = R$ 120 mi!",
+          "conceptTag": "fcff_calc"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d10_l4_b2_target_price",
+          "guruPrompt": "CÁLCULO NA MÃO (Ponte EV → Preço-Alvo): Seu DCF chegou a Enterprise Value EV = R$ 1.500 mi. A empresa tem Dívida Bruta = R$ 500 mi, Caixa = R$ 200 mi e 100 milhões de ações emitidas. Qual é o Preço-Alvo justo por ação (em R$)?",
+          "unit": "R$/ação",
+          "minVal": 4,
+          "maxVal": 22,
+          "step": 1,
+          "correctAnswer": 12,
+          "tolerance": 0.2,
+          "hint": "Equity Value = EV − Dívida Bruta + Caixa = 1.500 − 500 + 200 = 1.200 mi. Depois divida pelas 100 mi de ações!",
+          "resolutionSteps": "Dívida Líquida = 500 − 200 = R$ 300 mi. Equity Value = 1.500 − 300 = R$ 1.200 mi. Preço-Alvo = 1.200 / 100 = R$ 12,00 por ação!",
+          "successReaction": "Relatório de Equity Research pronto para publicar! 🎯 EV = 1.500 → Equity = 1.200 → Target Price = R$ 12,00!",
+          "errorReaction": "Faça Equity = 1.500 − 500 + 200 = R$ 1.200 mi; dividido por 100 mi de ações = R$ 12,00!",
+          "conceptTag": "ev_to_share_price_calc"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d10_l4_b2_qoe",
+          "guruQuestion": "DUE DILIGENCE & QUALITY OF EARNINGS (QoE): Você está analisando uma empresa à venda cujo EBITDA cresceu +40% em 2 anos, mas o Fluxo de Caixa Operacional (FCO) caiu −25%, Contas a Receber dobrou muito acima da receita e o CapEx de 'desenvolvimento de software' triplicou. Qual a maior bandeira vermelha (Red Flag)?",
+          "conceptTag": "quality_of_earnings_redflags",
+          "options": [
+            {
+              "text": "Lucros artificiais: possível 'channel stuffing' (empurrar vendas no fim do trimestre que não viram caixa) e capitalização agressiva de OpEx como CapEx para inflar o EBITDA (como no escândalo WorldCom)!",
+              "isOptimal": true,
+              "guruReaction": "Olho clínico de Private Equity / M&A! 🎯 A métrica-rainha de Quality of Earnings é a Conversão de Caixa (FCO / EBITDA). Lucro na DRE é opinião; caixa gerado na DFC é fato! Capitalizar despesas rotineiras em CapEx infla o EBITDA artificialmente, mas NÃO engana o Fluxo de Caixa Livre (FCFF)!"
+            },
+            {
+              "text": "Ótimo sinal de crescimento acelerado — basta aplicar um múltiplo EV/EBITDA maior na proposta",
+              "isOptimal": false,
+              "guruReaction": "Cuidado! Pagar múltiplo de EBITDA sem auditar a conversão em caixa e a qualidade dos ajustes não-recorrentes (add-backs) é a receita mais rápida para destruir capital em M&A!"
+            }
+          ],
+          "nuanceTrap": "Em M&A, desconfie sempre de 'EBITDA Ajustado' cheio de despesas recorrentes disfarçadas de 'não-recorrentes' (reestruturações todo ano!) e de Stock-Based Compensation (SBC) ignorada como se não diluísse os acionistas!"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d10_l4_b3",
+          "guruIntro": "Exame de Qualificação — FCFF, Ponte EV → Equity & Múltiplos (EV/EBITDA vs. P/L)!",
+          "blockId": "qual_d10_02"
+        }
+      ]
+    },
+    {
+      "id": "d10_l5",
+      "departmentId": "d10",
+      "orderInDepartment": 5,
+      "title": "Estudo de Caso Integrado: ROIC vs. WACC & Criação de Valor",
+      "subtitle": "Sessão 10 · Síntese Estratégica, EVA & Quando Crescer DESTRÓI Valor!",
+      "everydayTheme": "Por que uma empresa que cresce 25% ao ano pode estar destruindo a riqueza dos acionistas",
+      "canonicalBook": "Koller, Goedhart & Wessels (McKinsey · Valuation) · Stern Stewart (EVA)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 135,
+      "isBossExam": true,
+      "conceptKey": "roic_vs_wacc_eva",
+      "guruGreeting": "Chegamos à **Sessão 10 — Síntese Estratégica Final**! Vamos juntar Contabilidade, Giro, CapEx, WACC e Valuation numa única lente suprema: **ROIC vs. WACC (EVA)**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d10_l5_b1",
+          "everydayTag": "⚖️ Duelo de Empresas: Alpha Varejo vs. Beta Indústria",
+          "guruMessage": "Compare duas empresas com R$ 1.000 mi de Capital Investido:\n• **Alpha Varejo:** cresce a receita em 25% ao ano! Mas exige muito estoque e lojas caras — seu **ROIC é 9%** enquanto seu **WACC é 13%** (Spread = −4%!).\n• **Beta Indústria:** cresce modestos 8% ao ano, mas com forte disciplina de capital e margem — seu **ROIC é 21%** contra **WACC de 12%** (Spread = +9%!).\n\nQual empresa o Conselho deve autorizar a investir mais capital para crescer, e qual deve FREAR o crescimento e consertar margem/giro primeiro?",
+          "quickReplies": ["Alpha está DESTRUINDO valor ao crescer! 🚨", "Mostra a fórmula do EVA e do Value Driver!"],
+          "mathProof": "EVA = (ROIC − WACC) × Capital Investido. Fórmula de Value Driver (McKinsey): EV = NOPAT₁ · (1 − g/ROIC) / (WACC − g). Se ROIC < WACC, ∂EV/∂g < 0 (crescer DESTRÓI valor!).",
+          "nuanceTrap": "A falácia mais cara do mundo corporativo é confundir 'crescimento de receita/EBITDA' com 'criação de valor': crescer com ROIC < WACC empobrece os acionistas!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d10_l5_b2",
+          "guruPrompt": "CHECKPOINT FINAL (EVA): A Beta Indústria tem Capital Investido = R$ 1.000 mi, ROIC = 21% e WACC = 12%. Qual é o Valor Econômico Adicionado (EVA) anual criado acima do custo de capital (em R$ milhões)?",
+          "unit": "R$ mi",
+          "minVal": -50,
+          "maxVal": 150,
+          "step": 10,
+          "correctAnswer": 90,
+          "tolerance": 2,
+          "resolutionSteps": "EVA = (ROIC − WACC) × Capital Investido = (21% − 12%) × 1.000 = 9% × 1.000 = +R$ 90 milhões/ano!",
+          "successReaction": "Brilhante! 🏆 +R$ 90 milhões de riqueza econômica líquida gerada em um único ano ACIMA do custo de capital de credores e acionistas!",
+          "errorReaction": "Multiplique o spread (21% − 12% = 9%) pelo Capital Investido (1.000) = +R$ 90 milhões!",
+          "conceptTag": "eva_calc"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d10_l5_b2_proof",
+          "title": "Demonstração: Equação de Value Driver da McKinsey (ROIC vs. WACC)",
+          "theoremStatement": "Dado FCFF₁ = NOPAT₁·(1 − IR), onde a Taxa de Reinvestimento é IR = g / ROIC, prove que se ROIC = WACC, crescer (↑g) NÃO cria valor algum!",
+          "canonicalReference": "Koller, Goedhart & Wessels (McKinsey · Valuation, Cap. 3)",
+          "conceptTag": "mckinsey_value_driver_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Substitua FCFF₁ = NOPAT₁·(1 − g/ROIC) na fórmula de Gordon EV = FCFF₁ / (WACC − g):",
+              "options": [
+                {
+                  "label": "EV = NOPAT₁ · (1 − g / ROIC) / (WACC − g)",
+                  "isCorrect": true,
+                  "explanation": "Exato! Essa é a equação mais famosa da avaliação corporativa moderna!"
+                },
+                {
+                  "label": "EV = NOPAT₁ · (1 + g / ROIC) / (WACC − g)",
+                  "isCorrect": false,
+                  "explanation": "Reinvestir CONSOME parte do NOPAT (sinal negativo: 1 − g/ROIC)!"
+                }
+              ],
+              "revealedLine": "EV = NOPAT₁ · (1 − g/ROIC) / (WACC − g)"
+            },
+            {
+              "prompt": "Passo 2: Agora substitua ROIC = WACC no numerador (1 − g/WACC) = (WACC − g)/WACC e simplifique:",
+              "options": [
+                {
+                  "label": "EV = NOPAT₁ · [(WACC − g)/WACC] / (WACC − g) = NOPAT₁ / WACC  (g CANCELA totalmente!)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Quando ROIC = WACC, o termo (WACC − g) cancela: crescer 2% ou 20% gera o EXATO mesmo Valuation — e se ROIC < WACC, ∂EV/∂g < 0 (crescer DESTRÓI riqueza)!"
+                },
+                {
+                  "label": "EV = NOPAT₁ / (WACC − g)",
+                  "isCorrect": false,
+                  "explanation": "Faltou multiplicar pelo fator (1 − g/WACC) = (WACC − g)/WACC que cancela o denominador (WACC − g)!"
+                }
+              ],
+              "revealedLine": "Se ROIC = WACC: EV / NOPAT₁ = 1 / WACC (independe de g!) ∎"
+            }
+          ],
+          "qedConclusion": "Nunca aprove um plano estratégico baseado apenas em crescimento de receita: o crescimento é um amplificador que cria riqueza quando ROIC > WACC e destrói riqueza quando ROIC < WACC!"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d10_l5_b3",
+          "guruIntro": "Grande Exame Integrado Final (Sessão 10) — ROIC vs. WACC, EVA, Value Drivers & Diagnóstico de CFO!",
+          "blockId": "qual_d10_03"
+        }
+      ]
+    }
+  ]
+}

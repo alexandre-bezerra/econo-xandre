@@ -1,0 +1,207 @@
+{
+  "id": "d14",
+  "order": 14,
+  "code": "DEPTO XIV",
+  "shortName": "HPE & Metod.",
+  "title": "História do Pensamento Econômico & Metodologia",
+  "subtitle": "Smith, Ricardo, Marx, Marginalistas, Marshall, Keynes vs. Hayek, Friedman & Lakatos",
+  "canonicalBib": "Mark Blaug · Schumpeter · Brue & Grant · Keynes (1936) · Hayek (1945) · Friedman (1953)",
+  "description": "A evolução intelectual da Ciência Econômica: Clássicos (Smith, Ricardo e Marx), Revolução Marginalista (Jevons, Menger e Walras), síntese de Marshall, o duelo Keynes vs. Hayek, Monetarismo e Crítica de Lucas, além de Filosofia da Ciência (Popper, Kuhn, Lakatos e Friedman 1953).",
+  "accentHex": "#9A3412",
+  "secondaryHex": "#7C2D12",
+  "lessons": [
+    {
+      "id": "d14_l1",
+      "departmentId": "d14",
+      "orderInDepartment": 1,
+      "title": "Dos Clássicos (Smith, Ricardo & Marx) à Revolução Marginalista (1871)",
+      "subtitle": "Valor-Trabalho vs. Utilidade Marginal, Renda da Terra, Mais-Valia & a Tesoura de Marshall",
+      "everydayTheme": "Por que a água (essencial à vida) custa centavos enquanto um diamante custa uma fortuna",
+      "canonicalBook": "Adam Smith (1776) · David Ricardo (1817) · Karl Marx (1867) · Alfred Marshall (1890)",
+      "difficulty": "AVANCADO",
+      "xpReward": 110,
+      "conceptKey": "hpe_classics_marginalists",
+      "guruGreeting": "Bem-vindo ao **Depto XIV — História do Pensamento Econômico (HPE)**! Quem não conhece a história das ideias econômicas repete debates de 1820 achando que inventou a roda! Vamos começar pelo enigma que paralisou Adam Smith e só foi resolvido 95 anos depois!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d14_l1_b1",
+          "everydayTag": "💎 O Paradoxo da Água e do Diamante",
+          "guruMessage": "Em *A Riqueza das Nações* (1776), **Adam Smith** ficou intrigado: nada é mais útil que a água, mas ela quase nada compra; um diamante tem pouco uso prático, mas vale uma fortuna! Sem conhecer cálculo marginal, Smith, **Ricardo** (Princípios, 1817) e **Marx** (*O Capital*, 1867) focaram na **Teoria do Valor-Trabalho** (custos de produção / trabalho socialmente necessário). Apenas em **1871–1874**, **Jevons, Menger e Walras** detonaram a **Revolução Marginalista**: o preço não depende da utilidade TOTAL, mas da **Utilidade MARGINAL** da última unidade! A água é abundante (UMg baixíssima); o diamante é escasso (UMg altíssima)!",
+          "quickReplies": ["E como Alfred Marshall (1890) encerrou a briga entre custo e utilidade?", "Qual era o 'Problema da Transformação' em Marx e o Estado Estacionário em Ricardo?"],
+          "extraAnalogy": "**Alfred Marshall** (1890) encerrou a disputa com a metáfora imortal das **duas lâminas de uma tesoura**: perguntar se é a Utilidade Marginal (Demanda) ou o Custo de Produção (Oferta) que determina o preço é como perguntar qual lâmina da tesoura corta o papel — no curto prazo pesa mais a demanda; no longo prazo competitivo, pesam os custos!",
+          "mathProof": "Ricardo (Renda Diferencial da Terra): terras menos férteis entram em cultivo ⇒ preço dos alimentos sobe ⇒ salários nominais sobem ⇒ lucros comprimem até o Estado Estacionário! Marx: Taxa de lucro r = s / (c + v) = (s/v) / (c/v + 1); aumento da composição orgânica do capital (c/v) gera tendência declinante da taxa de lucro — e converter valores-trabalho em preços de produção com taxa de lucro uniforme cria o famoso 'Problema da Transformação'."
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d14_l1_b2",
+          "guruQuestion": "Qual diferença metodológica essencial separou **Léon Walras** (Escola de Lausanne) de **Alfred Marshall** (Escola de Cambridge) na consolidação da teoria neoclássica?",
+          "conceptTag": "walras_vs_marshall",
+          "options": [
+            {
+              "text": "Walras construiu o Equilíbrio Geral simultâneo de todos os mercados interligados (leiloeiro/tâtonnement); Marshall desenvolveu o Equilíbrio Parcial (ceteris paribus) focado em um mercado por vez!",
+              "isOptimal": true,
+              "guruReaction": "Brilhante! 🎯 Walras abriu caminho para Arrow-Debreu e os modelos DSGE modernos; Marshall criou as ferramentas práticas de oferta/demanda, elasticidade, excedente do consumidor e curto vs. longo prazo usadas todo dia em negócios!"
+            },
+            {
+              "text": "Walras rejeitava o uso de matemática, enquanto Marshall formalizou a economia apenas com álgebra matricial",
+              "isOptimal": false,
+              "guruReaction": "Inverso! Walras era o grande arquiteto matemático do equilíbrio geral simultâneo, enquanto Marshall escondia a matemática nas notas de rodapé e apêndices para manter o texto acessível aos homens de negócios!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d14_l1_b3",
+          "guruIntro": "Linha do tempo sintética da Teoria do Valor e Distribuição:",
+          "title": "Clássicos, Marginalistas (1871) & Síntese Marshalliana (1890)",
+          "formula": "Clássicos (Smith/Ricardo/Marx): Valor-Trabalho & Excedente\nMarginalistas (Jevons/Menger/Walras): P ∝ UMg(q)   |   Marshall: Tesoura (Oferta ∩ Demanda)",
+          "intuitionBridge": "Nota de HPE avançada: a Revolução Marginalista não foi monolítica! **Carl Menger** (Escola Austríaca) rejeitou a matemática diferencial contínua e enfatizou tempo, incerteza e subjetivismo — preparando o terreno para Mises e Hayek!",
+          "canonicalReference": "Mark Blaug (Economic Theory in Retrospect) · Schumpeter (History of Economic Analysis)",
+          "continuePrompt": "Partir para o duelo do século: Keynes vs. Hayek & Crítica de Lucas! ⚔️"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d14_l1_b4_proof",
+          "title": "Demonstração: Solução Marginalista do Paradoxo Água vs. Diamante",
+          "theoremStatement": "Para um consumidor otimizador com utilidade separável U(A, D) = u_A(A) + u_D(D) sob orçamento p_A·A + p_D·D = M, prove que o preço relativo depende da Utilidade MARGINAL (e não da Total).",
+          "canonicalReference": "Jevons (1871) · Menger (1871) · Walras (1874) · Mark Blaug",
+          "conceptTag": "marginalist_paradox_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Nas CPOs do Lagrangiano L = u_A(A) + u_D(D) + λ(M − p_A·A − p_D·D), igualando as derivadas parciais a zero obtemos:",
+              "options": [
+                {
+                  "label": "u'_A(A) = λ·p_A   e   u'_D(D) = λ·p_D   ⇒   u'_A(A)/p_A = u'_D(D)/p_D = λ",
+                  "isCorrect": true,
+                  "explanation": "Exato! A 2ª Lei de Gossen: no ótimo, a utilidade marginal por real gasto é igual em todos os bens!"
+                },
+                {
+                  "label": "u_A(A)/p_A = u_D(D)/p_D = λ  (utilidade TOTAL por real)",
+                  "isCorrect": false,
+                  "explanation": "Na maximização entram as DERIVADAS (utilidades marginais u'_A e u'_D), não os totais u_A e u_D!"
+                }
+              ],
+              "revealedLine": "CPO (2ª Lei de Gossen): u'_A(A)/p_A = u'_D(D)/p_D = λ"
+            },
+            {
+              "prompt": "Passo 2: Reorganize para isolar a razão de preços p_D / p_A:",
+              "options": [
+                {
+                  "label": "p_D / p_A = u'_D(D) / u'_A(A)   (com água abundante u'_A ≈ 0 e diamante escasso u'_D alto ⇒ p_D >> p_A!)",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Assim a Revolução Marginalista de 1871 resolveu o enigma deixado em aberto por Adam Smith em 1776!"
+                },
+                {
+                  "label": "p_D / p_A = u_D(D) / u_A(A)",
+                  "isCorrect": false,
+                  "explanation": "Se dependesse da utilidade total u_A >> u_D, a água seria muito mais cara que o diamante!"
+                }
+              ],
+              "revealedLine": "p_D / p_A = u'_D(D) / u'_A(A) >> 1  mesmo com u_A(A) >> u_D(D) ∎"
+            }
+          ],
+          "qedConclusion": "A utilidade total gera o Excedente do Consumidor (imenso na água!), mas o PREÇO de mercado é determinado exclusivamente na margem!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d14_l1_b5_marx_calc",
+          "guruPrompt": "CÁLCULO NA MÃO (Taxa de Lucro em Marx): Numa economia marxiana, a taxa de mais-valia é s/v = 100% (1,0) e a composição orgânica do capital é c/v = 3,0. Pela fórmula r = (s/v) / (c/v + 1), qual é a taxa de lucro r (em %)?",
+          "unit": "%",
+          "minVal": 5,
+          "maxVal": 60,
+          "step": 5,
+          "correctAnswer": 25,
+          "tolerance": 1,
+          "hint": "Substitua s/v = 1,0 e c/v = 3,0 em r = 1,0 / (3,0 + 1) = 1/4!",
+          "resolutionSteps": "r = (s/v) / (c/v + 1) = 1,0 / (3,0 + 1) = 0,25 = 25%! (Note como em Marx, se a mecanização eleva c/v mantendo s/v constante, r tende a cair!)",
+          "successReaction": "Na ponta do lápis! 🎯 25% — e se c/v subir para 4 com s/v fixo, r cai para 20% (a famosa Lei da Tendência Declinante da Taxa de Lucro em O Capital Vol. III)!",
+          "errorReaction": "Divida s/v (1,0) por (c/v + 1 = 4,0) = 0,25 = 25%!",
+          "conceptTag": "marx_profit_rate_calc"
+        }
+      ]
+    },
+    {
+      "id": "d14_l2",
+      "departmentId": "d14",
+      "orderInDepartment": 2,
+      "title": "O Duelo do Século XX: Keynes vs. Hayek, Friedman & Crítica de Lucas",
+      "subtitle": "Teoria Geral (1936), Conhecimento Disperso (1945), Monetarismo & Revolução das Expectativas Racionais",
+      "everydayTheme": "Na Grande Depressão ou na pandemia: estimular a demanda ou preservar sinais de preço?",
+      "canonicalBook": "Keynes (1936) · Hayek (AER, 1945) · Friedman (AER, 1968) · Lucas (1976)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "conceptKey": "hpe_keynes_hayek_lucas",
+      "guruGreeting": "Se existe um debate que moldou todos os bancos centrais e ministérios da fazenda do último século, foi o choque entre **John Maynard Keynes** e **Friedrich Hayek** — seguido pela contrarrevolução de **Milton Friedman** e **Robert Lucas**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d14_l2_b1",
+          "everydayTag": "⚔️ Cambridge (Keynes) vs. LSE/Viena (Hayek) → Chicago (Friedman & Lucas)",
+          "guruMessage": "Na Grande Depressão (1930s), **Keynes** (*Teoria Geral*, 1936) atacou a **Lei de Say** ('a oferta cria sua própria demanda'): sob incerteza radical (*animal spirits*) e **Preferência pela Liquidez**, famílias entesouram moeda, a **Demanda Efetiva** desaba e a economia pode travar em equilíbrio com desemprego involuntário crônico — exigindo política fiscal contracíclica!\n\n**Hayek** (1931; *The Use of Knowledge in Society*, 1945) contra-atacou: crises nascem de expansões artificiais de crédito (juros abaixo da taxa natural de Wicksell) que distorcem a estrutura intertemporal de capital (*malinvestment*), e nenhum planejador central consegue substituir o sistema de preços como agregador de conhecimento disperso!\n\nNos anos 1970, a **estagflação** destruiu a Curva de Phillips estável: **Milton Friedman (1968)** e **Edmund Phelps** provaram que no longo prazo a Curva de Phillips é VERTICAL na taxa natural de desemprego (NAIRU), e **Robert Lucas (1976)** lançou a **Crítica de Lucas**!",
+          "quickReplies": ["O que exatamente diz a Crítica de Lucas (1976)? 📐", "Como surgiu a Nova Síntese Neoclássica (Woodford/Galí)?"],
+          "extraAnalogy": "A **Crítica de Lucas (1976)** é genial e simples: você não pode prever o efeito de uma mudança de política econômica usando correlações históricas reduzidas, porque quando o governo muda a regra do jogo, os agentes racionais MUDAM seu comportamento (parâmetros comportamentais não são invariantes à política)! Daí a exigência moderna de **microfundamentos profundos** (preferências e tecnologia) nos modelos DSGE/HANK!",
+          "nuanceTrap": "A Síntese Neoclássica (Hicks 1937 — IS-LM) traduziu Keynes para equilíbrio simultâneo, mas os Pós-Keynesianos (Joan Robinson, Paul Davidson, Hyman Minsky) argumentam que o IS-LM domesticou demais Keynes ao ignorar a incerteza não-ergódica (incerteza Knightiana) e a fragilidade financeira endógena (Hipótese de Instabilidade Financeira de Minsky)!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d14_l2_b2",
+          "guruQuestion": "Segundo a **Hipótese de Instabilidade Financeira de Hyman Minsky** (herdeiro de Keynes), por que períodos prolongados de calma econômica e juros baixos plantam as sementes da próxima grande crise financeira?",
+          "conceptTag": "minsky_moment",
+          "options": [
+            {
+              "text": "'A estabilidade é desestabilizadora': na bonança, empresas e bancos migram de estruturas Hedge (pagam principal + juros) para Especulativas e Ponzi (precisam rolar dívida continuamente), até um choque detonar o Momento Minsky!",
+              "isOptimal": true,
+              "guruReaction": "Clássico indispensável! 🎯 O Momento Minsky explica perfeitamente 2008: anos de volatilidade baixa (Grande Moderação) levaram à subestimação do risco e alavancagem Ponzi em hipotecas subprime!"
+            },
+            {
+              "text": "Porque bancos centrais sempre mantêm taxas de juros reais excessivamente altas em expansões",
+              "isOptimal": false,
+              "guruReaction": "Pelo contrário! Em Minsky a fragilidade cresce endogenamente durante a euforia e o crédito farto, tornando o sistema hipersensível a qualquer reversão de juros ou preços de ativos!"
+            }
+          ]
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d14_l2_b3",
+          "guruIntro": "Como o debate do século XX convergiu para a macroeconomia moderna:",
+          "title": "De Keynes & Hayek à Crítica de Lucas e Nova Síntese",
+          "formula": "Keynes: Y = C(Y) + I(r, animal spirits) + G   |   Friedman: π = πᵉ − α(u − u_n)\nLucas (1976): Parâmetros reduzidos dependem da regra de política ⇒ Exigir Microfundamentos!",
+          "intuitionBridge": "A Nova Síntese Neoclássica (Woodford/Galí/HANK) combinou a metodologia de otimização dinâmica e expectativas racionais (Lucas/RBC) com rigidez nominal e falhas de demanda (Keynes) e fricções financeiras (Minsky/Bernanke)!",
+          "canonicalReference": "Keynes (1936) · Hayek (AER 1945) · Friedman (AER 1968) · Lucas (1976) · Minsky (1986)",
+          "continuePrompt": "Fechar HPE com Filosofia da Ciência Econômica! 🔬"
+        }
+      ]
+    },
+    {
+      "id": "d14_l3",
+      "departmentId": "d14",
+      "orderInDepartment": 3,
+      "title": "Exame Depto XIV: Metodologia Econômica — Popper, Kuhn, Lakatos & Friedman (1953)",
+      "subtitle": "Falseacionismo, Problema de Duhem-Quine, Núcleo Duro & Irrealismo das Hipóteses",
+      "everydayTheme": "Se 'consumidor perfeitamente racional' é irrealista, por que economistas ainda usam o modelo?",
+      "canonicalBook": "Milton Friedman (1953) · Karl Popper · Thomas Kuhn · Imre Lakatos · Bruce Caldwell",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 130,
+      "isBossExam": true,
+      "conceptKey": "economic_methodology",
+      "guruGreeting": "Por que uma teoria econômica cheia de simplificações ('como se' um jogador de sinuca soubesse física quântica) pode ser cientificamente poderosa — e quando o irrealismo vira dogma perigoso? Vamos dominar a **Metodologia Econômica**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d14_l3_b1",
+          "everydayTag": "🎱 O Jogador de Sinuca de Milton Friedman (1953)",
+          "guruMessage": "No ensaio mais debatido da metodologia econômica (*The Methodology of Positive Economics*, 1953), **Milton Friedman** propôs a tese instrumentalista ('*as if*'): um jogador especialista de sinuca não resolve equações diferenciais na cabeça, mas joga **COMO SE** resolvesse! Logo, uma teoria NÃO deve ser julgada pelo realismo descritivo de suas hipóteses, mas exclusivamente pelo **poder preditivo** sobre os fenômenos que pretende explicar!\n\nJá **Karl Popper** exigia **Falseabilidade** (uma hipótese científica precisa especificar que dado a refutaria); **Imre Lakatos** mostrou que na prática ciências funcionam como **Programas de Pesquisa** com um **Núcleo Duro** protegido por um **Cinturão Protetor** de hipóteses auxiliares (ligado à **Tese de Duhem-Quine**: você nunca testa uma hipótese isolada, mas sim um conjunto de hipóteses + dados + econometria)!",
+          "quickReplies": ["Então um programa é 'progressivo' em Lakatos quando prevê fatos NOVOS!", "Bora pro Exame de HPE & Metodologia! 🎓"],
+          "nuanceTrap": "A crítica de **Paul Samuelson** (chamada de *F-Twist*) e de **Herbert Simon** ao ensaio de Friedman aponta que se uma hipótese falsa gera previsões ruins fora da amostra ou sob mudança de regime (como ignorar fricções bancárias antes de 2008!), o realismo dos mecanismos causais importa sim!"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d14_l3_b2",
+          "guruIntro": "Exame Final do Depto XIV — Clássicos, Revolução Marginalista, Keynes vs. Hayek, Crítica de Lucas & Metodologia (Popper/Lakatos/Friedman)!",
+          "blockId": "qual_d14_01"
+        }
+      ]
+    }
+  ]
+}

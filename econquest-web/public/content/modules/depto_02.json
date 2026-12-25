@@ -1,0 +1,298 @@
+{
+  "id": "d2",
+  "order": 2,
+  "code": "DEPTO II",
+  "shortName": "Mercados",
+  "title": "Mercados, Tributação & Comércio",
+  "subtitle": "Oferta, Demanda, Elasticidade, Harberger & Vantagem Comparativa",
+  "canonicalBib": "Varian · Pindyck & Rubinfeld · Krugman · Ramsey (1927)",
+  "description": "Manipule curvas reais de oferta e demanda, meça elasticidades, simule cunha fiscal (Triângulo de Harberger), controles de preço, Regra de Ramsey e ganhos do comércio (Ricardo).",
+  "accentHex": "#2563EB",
+  "secondaryHex": "#0284C7",
+  "lessons": [
+    {
+      "id": "d2_l1",
+      "departmentId": "d2",
+      "orderInDepartment": 1,
+      "title": "Oferta, Demanda & Estática Comparativa",
+      "subtitle": "Preços como sinais descentralizados de escassez",
+      "everydayTheme": "Preço dinâmico do Uber na chuva, cambistas e geada no cafezal",
+      "canonicalBook": "Varian · Pindyck & Rubinfeld · Hayek (1945)",
+      "difficulty": "BASICO",
+      "xpReward": 70,
+      "conceptKey": "supply_demand",
+      "guruGreeting": "Já pegou Uber numa sexta de temporal e viu tarifa 2,5x? Vamos transformar essa cena em estática comparativa pura — e entender o argumento de Hayek sobre preços como sistema de informação!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d2_l1_b1",
+          "everydayTag": "🌧️ Uber na Sexta de Chuva",
+          "guruMessage": "Na chuva forte, a DEMANDA salta para a direita e a OFERTA retrai para a esquerda. O preço dinâmico (surge pricing) não é 'maldade' do algoritmo: ele transmite informação em tempo real que tira motoristas do sofá e raciona carros para quem realmente tem urgência!",
+          "quickReplies": ["Quero mexer nas curvas agora! 📈", "Qual a pegadinha clássica disso?"],
+          "extraAnalogy": "O mesmo ocorre com ingressos de shows gigantes vendidos abaixo do equilíbrio: a escassez artificial cria filas quilométricas e mercado secundário (cambistas) que capturam a renda econômica entre o preço oficial e a disposição a pagar.",
+          "nuanceTrap": "Alteração no preço do próprio bem move o ponto SOBRE a curva (quantidade demandada) — jamais desloca a curva (demanda)!"
+        },
+        {
+          "type": "graph_experiment",
+          "id": "d2_l1_b2",
+          "guruPrompt": "Uma geada histórica destrói 30% da safra de café. Desloque a curva certa na direção certa!",
+          "graphType": "SUPPLY_DEMAND",
+          "initialParams": { "demandShift": 0, "supplyShift": 0 },
+          "target": {
+            "demandShiftDir": "NONE",
+            "supplyShiftDir": "LEFT",
+            "targetDescription": "Desloque a Oferta (S) para a esquerda (negativo), mantendo Demanda (D) estável."
+          },
+          "successReaction": "Perfeito! 📈 A oferta retrai para a esquerda, elevando P* e reduzindo Q*!",
+          "retryReaction": "A geada atinge os produtores (curva de OFERTA S): deslize Oferta para valores negativos mantendo Demanda perto de 0!",
+          "conceptTag": "supply_demand_shift"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d2_l1_b3",
+          "guruPrompt": "Com Qd = 120 − 2P e Qs = 20 + 3P, qual é o preço de equilíbrio P* (em R$)?",
+          "unit": "R$",
+          "minVal": 5,
+          "maxVal": 45,
+          "step": 1,
+          "correctAnswer": 20,
+          "tolerance": 0.2,
+          "resolutionSteps": "120 − 2P = 20 + 3P ⇒ 5P = 100 ⇒ P* = R$ 20 (Q* = 80).",
+          "successReaction": "Exato! P* = R$ 20 e Q* = 80 unidades.",
+          "errorReaction": "Iguale Qd = Qs: 100 = 5P ⇒ P* = R$ 20!",
+          "conceptTag": "market_equilibrium_algebra"
+        }
+      ]
+    },
+    {
+      "id": "d2_l2",
+      "departmentId": "d2",
+      "orderInDepartment": 2,
+      "title": "Elasticidades, Receita Total & Poder de Precificação",
+      "subtitle": "Quando aumentar preço eleva ou derruba o faturamento (e o EBITDA!)",
+      "everydayTheme": "Reajuste do streaming, insulina, café e Lei de Amoroso-Robinson",
+      "canonicalBook": "Varian · Pindyck & Rubinfeld",
+      "difficulty": "BASICO",
+      "xpReward": 70,
+      "conceptKey": "elasticity",
+      "guruGreeting": "Se um CFO sobe o preço em 10%, o faturamento sobe ou cai? E o lucro? A resposta depende da elasticidade — e da relação exata de Amoroso-Robinson!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d2_l2_b0",
+          "everydayTag": "📺 Reajuste de Assinatura vs. Bomba de Gasolina",
+          "guruMessage": "Quando a Netflix sobe a assinatura 15% e quase ninguém cancela (|ε| < 1), a receita SOBE. Mas se uma lanchonete num shopping cheio de concorrentes sobe o hambúrguer 15% e perde 35% dos clientes (|ε| > 1), a receita DESABA!",
+          "quickReplies": ["E um monopolista racional opera onde na curva?", "Quero calcular elasticidade agora! 🧮"],
+          "mathProof": "RMg = P·(1 − 1/|ε_p|). Como CMg ≥ 0, um monopolista maximizador de lucro SEMPRE opera no trecho elástico (|ε_p| > 1)!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d2_l2_b0_soc",
+          "guruQuestion": "Um gestor descobre que a demanda atual do seu produto exclusivo tem elasticidade |ε_p| = 0,6 (inelástica) e CMg > 0. Para maximizar o LUCRO, ele deveria subir ou baixar o preço?",
+          "conceptTag": "monopoly_elastic_region",
+          "options": [
+            {
+              "text": "Subir o preço! No trecho inelástico, subir P aumenta a receita E reduz o custo total (menos unidades)",
+              "isOptimal": true,
+              "guruReaction": "Brilhante! 🎯 Com |ε_p| = 0,6 < 1, RMg = P(1 − 1/0,6) < 0! Subir o preço gera dupla vitória: mais receita e menor custo total — só pare quando chegar ao trecho elástico |ε_p| > 1!"
+            },
+            {
+              "text": "Baixar o preço para vender mais volume e diluir custos",
+              "isOptimal": false,
+              "guruReaction": "Armadilha! Com |ε_p| = 0,6, baixar preço faz a receita CAIR enquanto você produz MAIS unidades (mais custo) — destrói lucro pelos dois lados!"
+            }
+          ]
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d2_l2_b1",
+          "guruPrompt": "Um streaming sobe o preço em 20% e a base de assinantes cai 10%. Qual o módulo da elasticidade-preço da demanda |ε_p|?",
+          "unit": "|ε|",
+          "minVal": 0,
+          "maxVal": 3,
+          "step": 0.1,
+          "correctAnswer": 0.5,
+          "tolerance": 0.05,
+          "resolutionSteps": "|ε_p| = |−10% / +20%| = 0,5 (demanda inelástica ⇒ receita total cresceu!).",
+          "successReaction": "Exato! Como |ε_p| = 0,5 < 1, a demanda é inelástica e subir o preço aumentou a receita total!",
+          "errorReaction": "Divida 10% por 20%: |ε_p| = 0,5!",
+          "conceptTag": "price_elasticity"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d2_l2_b2_point_elast",
+          "guruPrompt": "CÁLCULO NA MÃO (Elasticidade Ponto numa Demanda Linear): Dada a curva de demanda Q(P) = 100 − 2P, calcule o módulo da elasticidade-preço ponto |ε_p| = |(dQ/dP)·(P/Q)| exatamente no preço P = 30:",
+          "unit": "|ε|",
+          "minVal": 0.25,
+          "maxVal": 3.0,
+          "step": 0.25,
+          "correctAnswer": 1.5,
+          "tolerance": 0.05,
+          "hint": "Calcule dQ/dP = −2 e a quantidade em P = 30: Q = 100 − 2(30) = 40. Depois faça |-2 × 30/40|!",
+          "resolutionSteps": "dQ/dP = −2; em P = 30, Q = 100 − 60 = 40. |ε_p| = 2 × (30 / 40) = 60 / 40 = 1,50 (trecho elástico!).",
+          "successReaction": "Cirúrgico! 🎯 Mesmo com inclinação constante (−2), a elasticidade varia ao longo de uma reta linear — em P = 30 ela vale 1,50 (elástica)!",
+          "errorReaction": "Substitua P = 30 ⇒ Q = 40. Depois multiplique |dQ/dP| = 2 por (30/40) = 1,50!",
+          "conceptTag": "point_elasticity_calc"
+        }
+      ]
+    },
+    {
+      "id": "d2_l3",
+      "departmentId": "d2",
+      "orderInDepartment": 3,
+      "title": "Impostos, Harberger (t²) & Regra de Ramsey",
+      "subtitle": "Incidência tributária, peso morto, equidade-eficiência e controles de preço",
+      "everydayTheme": "Imposto na bomba de gasolina, reforma tributária (IVA) e teto de aluguel",
+      "canonicalBook": "Varian · Mas-Colell (Cap. 10) · Ramsey (1927) · Atkinson & Stiglitz (1976)",
+      "difficulty": "INTERMEDIARIO",
+      "xpReward": 80,
+      "conceptKey": "welfare_taxes",
+      "guruGreeting": "Quem paga de verdade o imposto sobre combustíveis — o posto ou você? Vamos ver o Triângulo de Harberger surgir ao vivo e discutir o dilema de Ramsey entre eficiência e justiça social!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d2_l3_b0",
+          "everydayTag": "⛽ Reforma Tributária & Regra de Ramsey",
+          "guruMessage": "Pela Regra de Ramsey (1927), para arrecadar receita com o MENOR peso morto possível, o governo deveria tributar MAIS bens inelásticos (sal, arroz, remédios) e MENOS bens elásticos (iates, viagens). Qual o problema real dessa regra pura?",
+          "quickReplies": ["É regressiva! Pesa mais sobre os mais pobres!", "Mostra o gráfico do Triângulo de Harberger! 📈"],
+          "extraAnalogy": "Por isso o Teorema de Atkinson-Stiglitz (1976) revolucionou as finanças públicas modernas: sob certas condições, é melhor ter IVA uniforme (sem cascatas nem distorções entre bens) e fazer redistribuição via Imposto de Renda progressivo + cashback direto para famílias de baixa renda!",
+          "nuanceTrap": "A incidência econômica depende exclusivamente das elasticidades relativas — nunca de quem assina o boleto do imposto (Teorema da Invariância)."
+        },
+        {
+          "type": "graph_experiment",
+          "id": "d2_l3_b1",
+          "guruPrompt": "Aplique um Imposto Unitário (t ≥ 10) no gráfico abaixo e observe o retângulo amarelo (arrecadação) e o triângulo VERMELHO (Peso Morto de Harberger)!",
+          "graphType": "SUPPLY_DEMAND",
+          "initialParams": { "unitTax": 0 },
+          "target": {
+            "requireTaxPositive": true,
+            "targetDescription": "Aplique imposto unitário t ≥ 8 para criar a cunha fiscal."
+          },
+          "successReaction": "Perfeito! Repare no triângulo vermelho — e lembre: dobrar t quadruplica essa área (∝ t²)!",
+          "retryReaction": "Arraste o slider 'Imposto Unitário (t)' para acima de 8!",
+          "conceptTag": "tax_wedge"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d2_l3_b1_proof",
+          "title": "Demonstração: Triângulo de Harberger Quadrático (DWL ∝ t²)",
+          "theoremStatement": "Prove que o Peso Morto (DWL) de um imposto unitário t cresce com o QUADRADO da alíquota (DWL = ½·|dQ/dt|·t²).",
+          "canonicalReference": "Arnold Harberger (1964) · Varian · Mas-Colell (Cap. 10)",
+          "conceptTag": "harberger_t2_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Numa oferta e demanda lineares (P_d = a − bQ, P_s = c + dQ), qual é a queda de quantidade ΔQ = Q₀ − Q₁ causada por um imposto unitário t?",
+              "options": [
+                {
+                  "label": "ΔQ = t / (b + d)   (pois P_d(Q₁) − P_s(Q₁) = t)",
+                  "isCorrect": true,
+                  "explanation": "Exato! Com cunha t, (a − bQ₁) − (c + dQ₁) = t ⇒ Q₁ = (a − c − t)/(b + d) = Q₀ − t/(b + d)!"
+                },
+                {
+                  "label": "ΔQ = t · (b + d)",
+                  "isCorrect": false,
+                  "explanation": "Quanto mais íngremes as curvas (maior b+d, menor elasticidade), MENOR a queda de quantidade!"
+                },
+                {
+                  "label": "ΔQ = t / (b − d)",
+                  "isCorrect": false,
+                  "explanation": "As inclinações em módulo somam-se no denominador: b + d!"
+                }
+              ],
+              "revealedLine": "ΔQ = Q₀ − Q₁ = t / (b + d)"
+            },
+            {
+              "prompt": "Passo 2: A área do Triângulo de Harberger tem base t e altura ΔQ. Substituindo ΔQ na fórmula DWL = ½ · t · ΔQ, obtemos:",
+              "options": [
+                {
+                  "label": "DWL = t² / [2·(b + d)]  ⇒  dobrar t multiplica o peso morto por 4!",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D.! Como t entra tanto na altura da cunha quanto na queda proporcional de volume ΔQ, o peso morto é quadrático em t!"
+                },
+                {
+                  "label": "DWL = t / [2·(b + d)]  ⇒  dobrar t dobra o peso morto",
+                  "isCorrect": false,
+                  "explanation": "Multiplique t por ΔQ = t/(b+d): surge t × t = t²!"
+                }
+              ],
+              "revealedLine": "DWL = ½ · t · [t/(b+d)] = t² / [2(b+d)] ∝ t² ∎"
+            }
+          ],
+          "qedConclusion": "Essa propriedade quadrática explica por que é muito mais eficiente financiar o Estado com uma base tributária ampla e alíquotas moderadas (como IVA amplo) do que com alíquotas altíssimas concentradas em poucos bens!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d2_l3_b1_num",
+          "guruPrompt": "CÁLCULO NA MÃO (Peso Morto Exato): Num mercado com P_d = 100 − Q e P_s = Q, o governo impõe imposto unitário t = R$ 20. Calcule na mão o Peso Morto (Triângulo de Harberger, em R$):",
+          "unit": "R$",
+          "minVal": 0,
+          "maxVal": 250,
+          "step": 10,
+          "correctAnswer": 100,
+          "tolerance": 2,
+          "hint": "Sem imposto: 100 − Q = Q ⇒ Q₀ = 50. Com t = 20: (100 − Q) − Q = 20 ⇒ Q₁ = 40. Calcule ½ × t × ΔQ!",
+          "resolutionSteps": "Sem imposto: Q₀ = 50 (P₀ = 50). Com t = 20: 100 − 2Q₁ = 20 ⇒ Q₁ = 40 (ΔQ = 10). DWL = ½ × 20 × 10 = R$ 100!",
+          "successReaction": "Na mosca! 🎯 Note que se o imposto dobrasse para t = 40, ΔQ dobraria para 20 e o DWL saltaria para R$ 400 (4× maior)!",
+          "errorReaction": "Ache Q₀ = 50 e Q₁ = 40 (ΔQ = 10). Área do triângulo = ½ × 20 × 10 = R$ 100!",
+          "conceptTag": "harberger_numeric_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d2_l3_b2",
+          "guruIntro": "Exame de Qualificação do Depto II — Incidência, Triângulo de Harberger e Regra de Ramsey!",
+          "blockId": "qual_d2_01"
+        }
+      ]
+    },
+    {
+      "id": "d2_l4",
+      "departmentId": "d2",
+      "orderInDepartment": 4,
+      "title": "Exame Depto II: FPP & Vantagem Comparativa",
+      "subtitle": "Eficiência produtiva, TMT crescente, Ricardo & Heckscher-Ohlin",
+      "everydayTheme": "Especialização do cirurgião, soja brasileira vs. semicondutores e cadeias globais",
+      "canonicalBook": "David Ricardo (1817) · Krugman, Obstfeld & Melitz",
+      "difficulty": "INTERMEDIARIO",
+      "xpReward": 95,
+      "isBossExam": true,
+      "conceptKey": "ppf_comparative_advantage",
+      "guruGreeting": "Mesmo quando um país ou executivo é melhor em fazer TUDO (vantagem absoluta), ambos enriquecem ao se especializar segundo o menor CUSTO DE OPORTUNIDADE (Vantagem Comparativa)!",
+      "beats": [
+        {
+          "type": "socratic_turn",
+          "id": "d2_l4_b0",
+          "guruQuestion": "O País A faz 1 chip em 1h ou 1 saca de soja em 2h. O País B faz 1 chip em 4h ou 1 saca de soja em 4h. O País A tem vantagem absoluta em AMBOS. Ainda há ganho de comércio se A exportar chips e B exportar soja?",
+          "conceptTag": "comparative_advantage_ricardo",
+          "options": [
+            {
+              "text": "Sim! O custo de oportunidade da soja é 2 chips em A, mas só 1 chip em B — B tem vantagem comparativa em soja!",
+              "isOptimal": true,
+              "guruReaction": "Clássico de David Ricardo! 🎯 Qualquer termo de troca entre 1 e 2 chips por saca de soja permite que AMBOS consumam FORA de suas próprias FPPs!"
+            },
+            {
+              "text": "Não, o País A é mais eficiente em tudo e perderia negociando com B",
+              "isOptimal": false,
+              "guruReaction": "Falácia da Vantagem Absoluta! Mesmo mais produtivo em tudo, A gasta 2h por soja (que renderiam 2 chips); se comprar soja de B por 1,5 chip, A ganha 0,5 chip limpo por saca!"
+            }
+          ],
+          "extraAnalogy": "Na carreira: uma cirurgiã que digita 2x mais rápido que seu assistente ainda deve delegar a agenda — seu custo de oportunidade de passar 1h digitando é uma cirurgia de R$ 15.000!"
+        },
+        {
+          "type": "graph_experiment",
+          "id": "d2_l4_b1",
+          "guruPrompt": "A economia começa ociosa em (4, 4). Expanda o Fator Tecnológico (≥ 1,2x) e mova o ponto produtivo (X, Y) até a nova fronteira EFICIENTE!",
+          "graphType": "PPF",
+          "initialParams": { "ppfTechScale": 1.0, "ppfPointX": 4.0, "ppfPointY": 4.0 },
+          "target": {
+            "ppfTargetRegion": "EFFICIENT",
+            "ppfRequireGrowth": true,
+            "targetDescription": "Expanda a tecnologia (≥ 1,2x) e posicione (X, Y) sobre a curva FPP eficiente."
+          },
+          "successReaction": "Excelente! A inovação deslocou a FPP para fora e você atingiu plena eficiência produtiva!",
+          "retryReaction": "Suba Tecnologia acima de 1,2x e ajuste X e Y até o status marcar EFFICIENT!",
+          "conceptTag": "ppf_growth"
+        }
+      ]
+    }
+  ]
+}

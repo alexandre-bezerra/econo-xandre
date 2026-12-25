@@ -1,0 +1,239 @@
+{
+  "id": "d17",
+  "order": 17,
+  "code": "DEPTO XVII",
+  "shortName": "Atuária & Info",
+  "title": "Ciências Atuariais, Seguros & Economia da Informação",
+  "subtitle": "Equivalência Atuarial, Cramér-Lundberg, Solvência II, Einav-Finkelstein, Bayesian Persuasion & Sims",
+  "canonicalBib": "Bowers et al. · Klugman-Panjer-Willmot · Einav & Finkelstein · Kamenica & Gentzkow · Sims (2003)",
+  "description": "Engenharia matemática de seguros e informação estratégica: prêmio puro, tábuas de mortalidade e reservas atuariais, Teoria da Ruína (Cramér-Lundberg), Resseguro/Cat Bonds e Solvência II (VaR vs. Expected Shortfall), Seleção Vantajosa (Einav-Finkelstein), Cheap Talk (Crawford-Sobel), Persuasão Bayesiana e Desatenção Racional.",
+  "accentHex": "#4F46E5",
+  "secondaryHex": "#312E81",
+  "lessons": [
+    {
+      "id": "d17_l1",
+      "departmentId": "d17",
+      "orderInDepartment": 1,
+      "title": "Matemática Atuarial I: Prêmio Puro, Tábuas de Mortalidade & Reservas",
+      "subtitle": "Princípio da Equivalência Atuarial, Seguro de Vida (A_x), Anuidades (a_x) & Risco de Longevidade",
+      "everydayTheme": "Como uma seguradora calcula o preço de um seguro de vida e por que fundos de pensão sofrem déficit",
+      "canonicalBook": "Bowers, Gerber, Hickman, Jones & Nesbitt (Actuarial Mathematics) · Dickson, Hardy & Waters",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 120,
+      "conceptKey": "actuarial_equivalence_mortality",
+      "guruGreeting": "Bem-vindo ao **Depto XVII — Ciências Atuariais & Economia da Informação Avançada**! O atuário une teoria das probabilidades, matemática financeira e tábuas biométricas para precificar o incerto sem quebrar a seguradora!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d17_l1_b1",
+          "everydayTag": "📜 O Princípio da Equivalência Atuarial & o Risco de Longevidade",
+          "guruMessage": "Quando você paga R$ 1.200/ano de seguro de vida, o preço não vem de chute: pela **Lei dos Grandes Números**, numa carteira de 100.000 segurados independentes, a média dos sinistros converge ao valor esperado! O **Prêmio Puro (Net Premium)** iguala o Valor Presente Atuarial dos prêmios ao Valor Presente Atuarial dos benefícios: `E[VP(Prêmios)] = E[VP(Benefícios)]`!\n\nJá em previdência de **Benefício Definido (BD)**, o fundo promete pagar uma renda vitalícia (`a_x`) até o fim da vida do aposentado. Se a medicina avança e a expectativa de vida sobe 4 anos (redução sistemática da taxa de mortalidade `q_x`), ocorre o **Risco de Longevidade**: um risco NÃO-DIVERSIFICÁVEL que atinge TODOS os participantes ao mesmo tempo, explodindo o passivo atuarial!",
+          "quickReplies": ["Por que a seguradora precisa cobrar acima do Prêmio Puro?", "Vamos calcular um Prêmio Comercial com carregamento! 🧮"],
+          "extraAnalogy": "O Prêmio Comercial adiciona: (1) **Carregamento de Segurança (θ > 0)** — sem ele, pela Teoria da Ruína, a seguradora quebra com probabilidade 100% no longo prazo!; (2) despesas administrativas/comissões; e (3) margem de lucro/remuneração do capital regulatório!",
+          "mathProof": "Valor Presente Atuarial (Seguro de Vida Inteira discreto de R$ 1): A_x = ∑_{k=0}^∞ v^{k+1} · _{k|}q_x, onde v = 1/(1+i) e _{k|}q_x é a probabilidade de alguém com idade x falecer entre x+k e x+k+1. Anuidade vitalícia antecipada: ä_x = (1 − A_x) / d (onde d = i/(1+i))!"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d17_l1_b2",
+          "guruPrompt": "CHECKPOINT ATUARIAL: Uma carteira de seguro auto tem frequência média esperada de sinistro λ = 0,05/ano por veículo e severidade média condicional E[X] = R$ 40.000 por sinistro. Com carregamento de segurança θ = 20% sobre o Prêmio Puro (P = (1 + θ)·λ·E[X]), qual é o Prêmio Técnico (em R$)?",
+          "unit": "R$",
+          "minVal": 1000,
+          "maxVal": 4000,
+          "step": 100,
+          "correctAnswer": 2400,
+          "tolerance": 20,
+          "resolutionSteps": "Prêmio Puro = λ × E[X] = 0,05 × 40.000 = R$ 2.000. Com carregamento de 20%: P = 2.000 × 1,20 = R$ 2.400!",
+          "successReaction": "Na mosca! 🎯 R$ 2.000 de Prêmio Puro (esperança de sinistro) + R$ 400 de carregamento de segurança = R$ 2.400!",
+          "errorReaction": "Multiplique frequência (0,05) × severidade (40.000) = R$ 2.000 de prêmio puro; depois multiplique por 1,20 = R$ 2.400!",
+          "conceptTag": "actuarial_pure_premium_calc"
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d17_l1_b3_life_ins",
+          "guruPrompt": "CÁLCULO NA MÃO (Seguro de Vida Temporário de 1 Ano): Uma seguradora vende apólice com capital segurado de R$ 100.000 pago no fim do ano se o segurado de idade x falecer. Pela tábua biométrica, q_x = 0,011 (1,1%) e a taxa de juros técnica é i = 10% a.a. Calcule o Prêmio Puro Único P = Capital · q_x / (1 + i) (em R$):",
+          "unit": "R$",
+          "minVal": 400,
+          "maxVal": 2000,
+          "step": 50,
+          "correctAnswer": 1000,
+          "tolerance": 10,
+          "hint": "Multiplique R$ 100.000 por q_x = 0,011 (= R$ 1.100 esperados no fim do ano) e traga a Valor Presente dividindo por 1,10!",
+          "resolutionSteps": "Sinistro esperado no fim do ano = 100.000 × 0,011 = R$ 1.100. Trazendo a VP a 10%: P = 1.100 / 1,10 = R$ 1.000 exatos!",
+          "successReaction": "Cálculo atuarial impecável! 🎯 Esse é exatamente o Valor Presente Atuarial 100.000 · A¹_{x:1̄} = R$ 1.000!",
+          "errorReaction": "Calcule 100.000 × 0,011 = 1.100; depois divida por (1 + 0,10) = R$ 1.000!",
+          "conceptTag": "actuarial_term_life_calc"
+        }
+      ]
+    },
+    {
+      "id": "d17_l2",
+      "departmentId": "d17",
+      "orderInDepartment": 2,
+      "title": "Teoria da Ruína (Cramér-Lundberg), Resseguro & Solvência II",
+      "subtitle": "Processo Poisson Composto, Coeficiente de Ajuste R, Excess of Loss & Expected Shortfall",
+      "everydayTheme": "Como seguradoras sobrevivem a furacões e terremotos (Cat Bonds e Resseguro) sem falir",
+      "canonicalBook": "Klugman, Panjer & Willmot (Loss Models) · Artzner et al. (1999) · Solvency II Directive",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 125,
+      "conceptKey": "actuarial_ruin_solvency",
+      "guruGreeting": "Mesmo que o prêmio médio cubra o sinistro médio, uma sequência azarada de grandes sinistros (furacão, enchente, pandemia) pode zerar o patrimônio de uma seguradora! Vamos dominar **Cramér-Lundberg**, **Resseguro** e **Medidas Coerentes de Risco (VaR vs. Expected Shortfall)**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d17_l2_b1",
+          "everydayTag": "🌪️ A Desigualdade de Cramér-Lundberg & o Erro Fatal do VaR",
+          "guruMessage": "No modelo clássico de risco coletivo, o patrimônio da seguradora evolui como `U(t) = u + c·t − S(t)`, onde `u` é o capital inicial, `c = (1+θ)λμ` são os prêmios arrecadados e `S(t)` é um Processo Poisson Composto de sinistros. **Cramér & Lundberg** provaram que:\n• Se o carregamento de segurança `θ ≤ 0`, a probabilidade de ruína em horizonte infinito é **100%** (passeio aleatório sem deriva positiva!);\n• Com `θ > 0` e caudas leves, a probabilidade de ruína obedece **`ψ(u) ≤ e^{−R·u}`** (decai exponencialmente com o capital `u` e com o coeficiente de ajuste `R`!).\n\nPara riscos de cauda pesada (enchentes/furacões), seguradoras transferem a cauda via **Resseguro Excess-of-Loss (XL)** (o ressegurador paga tudo que exceder um limite `M`) ou **Catastrophe Bonds** (títulos vendidos ao mercado de capitais que perdem principal se o furacão atingir categoria crítica!).",
+          "quickReplies": ["Por que o Expected Shortfall (CVaR) superou o VaR em Basileia III e Solvência?", "Vamos testar no Exame de Ciências Atuariais! 🎓"],
+          "extraAnalogy": "**Artzner et al. (1999)** provaram que o **VaR (Value at Risk)** NÃO é uma medida coerente de risco porque viola a **Subaditividade** (`VaR(A+B)` pode ser MAIOR que `VaR(A) + VaR(B)` — punindo a diversificação!) e ignora completamente o TAMANHO da perda além do percentil 99%! Já o **Expected Shortfall (CVaR / TVaR)** — a média das perdas NOS 1% ou 2,5% piores cenários — é coerente, subaditivo e captura o risco de cauda!",
+          "mathProof": "Cramér-Lundberg: ψ(u) ≤ exp(−R·u), onde R > 0 resolve λ + cR = λ·M_X(R) (M_X é a função geradora de momentos do sinistro X). Solvência II (SCR): Capital capaz de suportar o evento extremo 1-em-200 anos (VaR 99,5% a 1 ano)."
+        },
+        {
+          "type": "theory_reveal",
+          "id": "d17_l2_b2",
+          "guruIntro": "O tripé quantitativo de Solvência Atuarial e Gestão de Riscos:",
+          "title": "Cramér-Lundberg, Resseguro XL & Coerência (VaR vs. ES)",
+          "formula": "Ruína: ψ(u) ≤ e^{−R·u} (exige θ > 0)   |   Resseguro XL: Y_resseg = max(X − M, 0)\nExpected Shortfall: ES_α(L) = E[ L | L > VaR_α(L) ]  (Coerente & Subaditivo!)",
+          "intuitionBridge": "Diversificar riscos independentes reduz o desvio-padrão relativo pela raiz de N (`∝ 1/√N`), mas riscos sistêmicos correlacionados (catástrofes climáticas, pandemias, longevidade) exigem resseguro global, capital próprio (SCR) e securitização via Cat Bonds!",
+          "canonicalReference": "Klugman, Panjer & Willmot · Artzner, Delbaen, Eber & Heath (Math. Finance, 1999)",
+          "continuePrompt": "Encarar o Exame de Ciências Atuariais! 🎓"
+        },
+        {
+          "type": "proof_builder",
+          "id": "d17_l2_b2_proof",
+          "title": "Demonstração: Condição de Lucro Positivo (θ > 0) em Cramér-Lundberg",
+          "theoremStatement": "No modelo coletivo U(t) = u + c·t − ∑_{i=1}^{N(t)} X_i com N(t) ~ Poisson(λt) e E[X_i] = μ, derive a condição sobre o prêmio c para evitar ruína certa (ψ(u) = 1).",
+          "canonicalReference": "Klugman, Panjer & Willmot · Bowers et al. (Cap. 13)",
+          "conceptTag": "cramer_lundberg_loading_proof",
+          "steps": [
+            {
+              "prompt": "Passo 1: Calcule o valor esperado do sinistro agregado E[S(t)] = E[∑_{i=1}^{N(t)} X_i] usando a Identidade de Wald:",
+              "options": [
+                {
+                  "label": "E[S(t)] = E[N(t)] · E[X_i] = λ·t·μ",
+                  "isCorrect": true,
+                  "explanation": "Exato! A esperança de um Poisson Composto é frequência média (λt) vezes severidade média (μ)!"
+                },
+                {
+                  "label": "E[S(t)] = λ·t + μ",
+                  "isCorrect": false,
+                  "explanation": "Frequência e severidade MULTIPLICAM-SE pela Identidade de Wald!"
+                }
+              ],
+              "revealedLine": "E[S(t)] = E[N(t)]·E[X] = λ·μ·t"
+            },
+            {
+              "prompt": "Passo 2: Para o excedente esperado E[U(t)] = u + (c − λμ)·t ter deriva ESTRITAMENTE positiva (evitando ruína certa por recorrência de passeio aleatório), exige-se:",
+              "options": [
+                {
+                  "label": "c > λ·μ  ⇔  c = (1 + θ)·λ·μ com carregamento de segurança θ > 0  ⇒  ψ(u) ≤ e^{−R·u} < 1!",
+                  "isCorrect": true,
+                  "explanation": "Q.E.D. ∎! Com θ = 0 (c = λμ), o patrimônio oscila sem deriva positiva e bate zero com probabilidade 100% em horizonte infinito!"
+                },
+                {
+                  "label": "c = λ·μ (θ = 0) já garante probabilidade de ruína menor que 5%",
+                  "isCorrect": false,
+                  "explanation": "Com θ = 0, a probabilidade de ruína em horizonte infinito é exatamente 100% para QUALQUER capital inicial u finito!"
+                }
+              ],
+              "revealedLine": "Deriva > 0 ⇔ c = (1+θ)λμ (θ > 0) ⇒ ψ(u) ≤ e^{−Ru} < 1 ∎"
+            }
+          ],
+          "qedConclusion": "O carregamento de segurança θ > 0 não é 'ganância' da seguradora — é uma exigência matemática da Teoria da Ruína para que a seguradora permaneça solvente no longo prazo!"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d17_l2_b3",
+          "guruIntro": "Exame de Qualificação — Ciências Atuariais: Prêmio Puro, Tábuas/Longevidade, Cramér-Lundberg, Resseguro & VaR vs. Expected Shortfall!",
+          "blockId": "qual_d17_01"
+        }
+      ]
+    },
+    {
+      "id": "d17_l3",
+      "departmentId": "d17",
+      "orderInDepartment": 3,
+      "title": "Economia da Informação Avançada I: Einav-Finkelstein & Cheap Talk",
+      "subtitle": "Seleção Adversa vs. Seleção Vantajosa (Seguros) & Comunicação Estratégica (Crawford-Sobel)",
+      "everydayTheme": "Por que motoristas prudentes compram mais seguro (Seleção Vantajosa) e quando acreditar em relatórios de analistas",
+      "canonicalBook": "Einav & Finkelstein (JEP, 2011) · Crawford & Sobel (Econometrica, 1982)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 125,
+      "conceptKey": "info_einav_finkelstein_cheaptalk",
+      "guruGreeting": "No Depto III você viu os clássicos de informação assimétrica (Akerlof, Spence, Rothschild-Stiglitz). Agora vamos para a **Economia da Informação Contemporânea (2000–2025)** que revolucionou seguros e teoria de jogos!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d17_l3_b1",
+          "everydayTag": "🛡️ O Paradoxo da Seleção Vantajosa & o Jogo do Cheap Talk",
+          "guruMessage": "Nos modelos de livro-texto (Akerlof), quem tem maior risco compra mais seguro (**Seleção Adversa** ⇒ a curva de Custo Marginal é DECRESCENTE na quantidade de segurados). Mas dados reais de seguros de vida e cuidados de longo prazo revelaram o oposto (**Finkelstein & McGarry 2006; Einav & Finkelstein 2011**): pessoas mais avessas ao risco tanto compram MAIS seguro quanto se cuidam MAIS (dirigem devagar, fazem check-ups!), gerando **Seleção Vantajosa (Advantageous Selection)** — onde a curva de Custo Marginal é CRESCENTE e o mercado pode até gerar SOBRE-seguro em vez de colapso!\n\nJá em **Cheap Talk (Crawford & Sobel, 1982)**, um especialista informado (ex: analista de ações ou lobista) fala de graça (sem custo de mentir!) para um tomador de decisão, mas possui um viés `b > 0`. Resultado genial: se `b` é pequeno, a comunicação crível existe mas SEMPRE ocorre em **partições/intervalos grosseiros** (ex: 'bom', 'médio', 'ruim') — jamais revelação exata! E se o viés `b` for grande demais, o único equilíbrio é o **Babbling Equilibrium** (fala sem informação nenhuma)!",
+          "quickReplies": ["Adorei! Cheap Talk explica por que ratings são letras (AAA, AA, A) e não números exatos!", "Agora quero ver Bayesian Persuasion & Desatenção Racional! 🧠"],
+          "mathProof": "Einav-Finkelstein (2011): Equilíbrio competitivo ocorre onde Demanda = Custo MÉDIO (P = AC(Q)), enquanto o ótimo social ocorre onde Demanda = Custo MARGINAL (P = MC(Q)). Seleção Adversa (MC < AC) ⇒ sub-provisão; Seleção Vantajosa (MC > AC) ⇒ sobre-provisão!"
+        },
+        {
+          "type": "socratic_turn",
+          "id": "d17_l3_b2",
+          "guruQuestion": "No modelo gráfico de **Einav & Finkelstein (2011)** para mercados de seguro competitivos, qual é a fonte precisa da perda de bem-estar (peso morto) na Seleção Adversa?",
+          "conceptTag": "einav_finkelstein_ac_mc",
+          "options": [
+            {
+              "text": "As seguradoras precificam pelo Custo MÉDIO da carteira (P = AC), que fica ACIMA do Custo MARGINAL do próximo cliente mais saudável (AC > MC), expulsando pessoas cuja disposição a pagar supera seu próprio custo esperado!",
+              "isOptimal": true,
+              "guruReaction": "Brilhante! 🎯 O diagrama D / MC / AC de Einav & Finkelstein virou o padrão global em Stanford/MIT para medir o peso morto da seleção adversa e calibrar subsídios ou obrigatoriedade de seguro!"
+            },
+            {
+              "text": "Porque seguradoras competitivas sempre auferem lucros econômicos monopolistas positivos",
+              "isOptimal": false,
+              "guruReaction": "Mesmo com lucro econômico ZERO (P = AC em competição perfeita!), a divergência entre Custo Médio e Custo Marginal cria ineficiência alocativa!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d17_l4",
+      "departmentId": "d17",
+      "orderInDepartment": 4,
+      "title": "Exame Depto XVII: Persuasão Bayesiana (Kamenica-Gentzkow) & Desatenção Racional (Sims)",
+      "subtitle": "Information Design, Concavificação & Entropia de Shannon na Macro/Finanças",
+      "everydayTheme": "Como uma universidade desenha notas (Aprovado/Reprovado vs. 0–10) para empregar mais alunos",
+      "canonicalBook": "Kamenica & Gentzkow (AER, 2011) · Bergemann & Morris (JEL, 2019) · Christopher Sims (JME, 2003)",
+      "difficulty": "POS_GRADUACAO",
+      "xpReward": 135,
+      "isBossExam": true,
+      "conceptKey": "bayesian_persuasion_rational_inattention",
+      "guruGreeting": "Fechamos o Depto XVII na vanguarda absoluta da Microeconomia Teórica atual: **Information Design / Persuasão Bayesiana (Kamenica & Gentzkow)** e **Desatenção Racional (Christopher Sims, Nobel 2011)**!",
+      "beats": [
+        {
+          "type": "story_hook",
+          "id": "d17_l4_b1",
+          "everydayTag": "⚖️ O Promotor de Kamenica & Gentzkow (2011) & a Atenção Finita de Sims",
+          "guruMessage": "Imagine um promotor diante de um juiz racional (bayesiano): apenas 30% dos réus são culpados, e o juiz só condena se a probabilidade posterior de culpa for ≥ 50%. Se o promotor não investigar nada, condena **0%**. Se fizer um teste 100% transparente, condena **30%**. Mas e se ele se comprometer antecipadamente com um teste que sempre diz 'Culpado' para réus culpados E diz 'Culpado' com chance estratégica (3/7) para inocentes? Quando o teste acusa 'Culpado', a probabilidade Bayesiana posterior bate exatamente **50%** — e o juiz racional condena **60% dos réus** (o DOBRO da verdade)! Isso é **Persuasão Bayesiana (concavificação da função de valor do emissor)**!\n\nJá **Christopher Sims (2003)** importou a **Teoria da Informação de Claude Shannon** para a economia: o cérebro humano tem largura de banda limitada (custo em *bits* de informação mútua). Por isso, consumidores e empresas são **Racionalmente Desatentos**: ignoram pequenas flutuações de inflação ou preços e só prestam atenção quando o custo do erro compensa o esforço cognitivo!",
+          "quickReplies": ["Information Design é a fronteira de regulação, stress tests bancários e IA!", "Encarar o Exame Final de Economia da Informação Avançada! 🎓"],
+          "mathProof": "Bayesian Persuasion (Kamenica-Gentzkow 2011): o emissor escolhe distribuição de crenças posteriores τ com E_τ[μ] = μ₀ (Bayes-plausibilidade) maximizando E_τ[v̂(μ)] ⇒ valor ótimo = envoltória côncava cav(v̂)(μ₀)! Rational Inattention (Sims): custo = λ·I(X; Y) = λ·[H(X) − E[H(X|Y)]] (Entropia de Shannon)."
+        },
+        {
+          "type": "numeric_solve",
+          "id": "d17_l4_b1_bayes_calc",
+          "guruPrompt": "CÁLCULO NA MÃO (Persuasão Bayesiana — Kamenica & Gentzkow): 25% dos réus são culpados (75% inocentes) e o juiz condena se P(Culpado | Sinal) ≥ 50%. O promotor desenha um sinal ótimo que acusa 100% dos culpados e escolhe a taxa de falso-positivo p entre inocentes tal que P(Culpado | Acusa) = 50% exatamente. Qual será a taxa TOTAL de condenação P(Acusa) = 0,25 + 0,75·p (em %)?",
+          "unit": "%",
+          "minVal": 20,
+          "maxVal": 80,
+          "step": 5,
+          "correctAnswer": 50,
+          "tolerance": 1,
+          "hint": "Por Bayes: 0,25 / (0,25 + 0,75·p) = 0,50 ⇒ resolva para o denominador (0,25 + 0,75·p), que é exatamente P(Acusa)!",
+          "resolutionSteps": "P(Culpado | Acusa) = 0,25 / P(Acusa) = 0,50 ⇒ P(Acusa) = 0,25 / 0,50 = 0,50 = 50% (com p = 1/3 dos inocentes acusados — DOBRANDO a taxa de condenação frente à transparência total de 25%!).",
+          "successReaction": "Mágica pura de Bayes! 🏆 Sem mentir nunca (o juiz conhece 100% a regra do teste!), o desenho ótimo de informação DOBROU a taxa de condenação de 25% para 50%!",
+          "errorReaction": "Pela Regra de Bayes: 0,25 / P(Acusa) = 0,50 ⇒ P(Acusa) = 0,25 ÷ 0,50 = 50%!",
+          "conceptTag": "bayesian_persuasion_calc"
+        },
+        {
+          "type": "qualifying_block",
+          "id": "d17_l4_b2",
+          "guruIntro": "Exame Final do Depto XVII — Einav-Finkelstein (Seleção Vantajosa), Cheap Talk (Crawford-Sobel), Persuasão Bayesiana & Desatenção Racional (Sims)!",
+          "blockId": "qual_d17_02"
+        }
+      ]
+    }
+  ]
+}
