@@ -1,11 +1,8 @@
-name: Deploy EconQuest Web to GitHub Pages
+name: Deploy Econo-Xandre Hub & Apps to GitHub Pages
 
 on:
   push:
     branches: ["main"]
-    paths:
-      - "econquest-web/**"
-      - ".github/workflows/deploy-econquest-pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -31,11 +28,11 @@ jobs:
           cache: "npm"
           cache-dependency-path: "econquest-web/package-lock.json"
 
-      - name: Install dependencies
+      - name: Install EconQuest Web dependencies
         working-directory: econquest-web
         run: npm ci
 
-      - name: Run unit tests
+      - name: Run EconQuest Web unit tests
         working-directory: econquest-web
         run: npm test
 
@@ -43,12 +40,44 @@ jobs:
         working-directory: econquest-web
         run: npm run build
 
-      - name: Preserve Biblia da Economia static page under subpath
+      - name: Assemble Multi-Project GitHub Pages Site (_site)
         run: |
-          if [ -f "biblia-da-economia/index.html" ]; then
-            mkdir -p econquest-web/dist/biblia-da-economia
-            cp biblia-da-economia/index.html econquest-web/dist/biblia-da-economia/index.html
+          rm -rf _site
+          mkdir -p _site
+
+          # 1. Página inicial (Hub de todas as criações na raiz)
+          cp index.html _site/index.html
+          touch _site/.nojekyll
+
+          # 2. EconQuest Web dentro da sua própria pasta /econquest-web/
+          mkdir -p _site/econquest-web
+          cp -r econquest-web/dist/. _site/econquest-web/
+
+          # 3. Bíblia Integrada da Economia dentro da sua própria pasta /biblia-da-economia/
+          if [ -d "biblia-da-economia" ]; then
+            mkdir -p _site/biblia-da-economia
+            if [ -f "biblia-da-economia/index.html" ]; then
+              cp biblia-da-economia/index.html _site/biblia-da-economia/index.html
+            fi
+            if [ -d "biblia-da-economia/pdf" ]; then
+              cp -r biblia-da-economia/pdf _site/biblia-da-economia/pdf
+            fi
           fi
+
+          # 4. PDFs públicos da Monografia (TCC)
+          if [ -d "monografia" ]; then
+            mkdir -p _site/monografia/graficos
+            cp monografia/*.pdf _site/monografia/ 2>/dev/null || true
+            cp monografia/graficos/*.pdf _site/monografia/graficos/ 2>/dev/null || true
+          fi
+
+          # 5. PDFs públicos de Tópicos de Econometria (Tarifa Zero)
+          if [ -d "projeto_topicos_econometria" ]; then
+            mkdir -p _site/projeto_topicos_econometria
+            cp projeto_topicos_econometria/*.pdf _site/projeto_topicos_econometria/ 2>/dev/null || true
+          fi
+
+          ls -la _site _site/econquest-web _site/biblia-da-economia
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -56,7 +85,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: econquest-web/dist
+          path: _site
 
   deploy:
     environment:
