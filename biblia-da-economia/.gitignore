@@ -1,0 +1,5 @@
+﻿node_modules/
+dist/_pdf_parts/
+package-lock.json
+__pycache__/
+*.pyc
