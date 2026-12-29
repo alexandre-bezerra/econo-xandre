@@ -58,7 +58,7 @@ window.EcoApp = {
       window.ScreenerQuantUI?.loadYieldCurve();
       window.TraderOpsUI?.loadRrg();
     }
-    if (tabName === "macro") window.MacroAiUI?.loadAlerts();
+    if (tabName === "macro") window.MacroAiUI?.loadMacroTab();
     if (tabName === "journal") window.TraderOpsUI?.loadJournal();
   },
 

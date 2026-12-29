@@ -77,7 +77,15 @@ jobs:
             cp projeto_topicos_econometria/*.pdf _site/projeto_topicos_econometria/ 2>/dev/null || true
           fi
 
-          ls -la _site _site/econquest-web _site/biblia-da-economia
+          # 6. Handbook de Trading & Curso eco_workbench (/eco-workbench-handbook/)
+          if [ -d "eco-workbench-handbook" ]; then
+            mkdir -p _site/eco-workbench-handbook
+            cp eco-workbench-handbook/index.html _site/eco-workbench-handbook/index.html
+            cp -r eco-workbench-handbook/css _site/eco-workbench-handbook/css
+            cp -r eco-workbench-handbook/js _site/eco-workbench-handbook/js
+          fi
+
+          ls -la _site _site/econquest-web _site/biblia-da-economia _site/eco-workbench-handbook
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

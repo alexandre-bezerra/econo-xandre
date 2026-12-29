@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -29,8 +30,19 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+ASSET_VERSION = str(int(time.time()))
+
+
+@app.middleware("http")
+async def _no_stale_static_cache(request: Request, call_next):
+    response = await call_next(request)
+    path = request.url.path
+    if path.startswith("/static/js/") or path.startswith("/static/css/") or path == "/":
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    return response
+
 app.mount("/static", StaticFiles(directory=str(settings.static_dir)), name="static")
-_handbook_dir = settings.base_dir.parent / "eco_workbench_handbook"
+_handbook_dir = settings.base_dir.parent / "eco-workbench-handbook"
 if _handbook_dir.exists():
     app.mount("/handbook", StaticFiles(directory=str(_handbook_dir), html=True), name="handbook")
 templates = Jinja2Templates(directory=str(settings.templates_dir))
@@ -51,5 +63,5 @@ def index_page(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="index.html",
-        context={"app_name": settings.app_name, "version": settings.version},
+        context={"app_name": settings.app_name, "version": settings.version, "asset_v": ASSET_VERSION},
     )

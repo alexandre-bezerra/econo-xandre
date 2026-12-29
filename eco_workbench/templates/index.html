@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ app_name }}</title>
-  <link rel="stylesheet" href="/static/css/terminal.css" />
+  <link rel="stylesheet" href="/static/css/terminal.css?v={{ asset_v }}" />
   <!-- Locally vendored libraries (100% offline-ready) -->
   <script src="/static/vendor/lightweight-charts.standalone.production.js"></script>
   <script src="/static/vendor/echarts.min.js"></script>
@@ -519,40 +519,127 @@
     </section>
 
     <!-- ============================================================ -->
-    <!-- TAB 5: MACRO CORE (eco_workbench LEGADO PRESERVADO) & ALERTAS-->
+    <!-- TAB 5: MACRO CORE (BCB SGS + IBGE SIDRA EXPANDIDO) & ALERTAS -->
     <!-- ============================================================ -->
     <section class="tab-pane" id="tab-macro">
-      <div class="grid-2-eq">
-        <!-- BCB SGS + IBGE -->
-        <div class="panel">
-          <div class="panel-head"><span class="panel-title">BCB SGS & IBGE SIDRA (Core Macro)</span></div>
-          <div class="filter-bar" style="margin-bottom:8px;">
-            <select id="selBcbCode">
-              <option value="432">432 — Selic Meta (% a.a.)</option>
-              <option value="12">12 — CDI Diário (% a.d.)</option>
-              <option value="433">433 — IPCA Mensal (%)</option>
-              <option value="189">189 — IGP-M Mensal (%)</option>
-              <option value="1">1 — Dólar PTAX Venda</option>
-              <option value="24363">24363 — IBC-Br</option>
-            </select>
-            <input type="date" id="bcbStart" value="2021-01-01" />
-            <button class="btn btn-primary btn-sm" id="btnFetchBcb">Consultar BCB</button>
-            <button class="btn btn-sm" id="btnExportBcbCsv">↓ CSV</button>
-            <button class="btn btn-blue btn-sm" id="btnFetchSidra">IBGE SIDRA (IPCA)</button>
-          </div>
-          <div id="macroChart" class="chart-box-sm"></div>
+      <!-- Live Brazil Macro KPI Strip -->
+      <div class="kpi-strip" id="macroSummaryStrip"></div>
+
+      <!-- Full-Width BCB SGS & IBGE SIDRA Interactive Trajectory Explorer -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">
+            BCB SGS &amp; IBGE SIDRA — Explorador de Trajetórias Macro (28 Séries + Código Livre)
+            <span class="tip" data-tip="Consulte a trajetória completa de 22 séries oficiais do BCB SGS (ou qualquer código livre) e 6 tabelas do IBGE SIDRA, aplique Acum. 12m/YoY/Base 100 e compare 2 séries em eixo duplo.">?</span>
+          </span>
+          <span class="badge mono" id="macroSourceBadge">Pronto</span>
         </div>
 
-        <!-- VPL / TIR / XIRR -->
+        <!-- 1-Click Quick Macro Trajectories -->
+        <div class="preset-bar">
+          <span class="muted" style="font-size:11px;font-weight:700;">Atalhos Rápidos:</span>
+          <button class="preset-chip" data-macro-quick="selic">📈 Trajetória Selic Meta (432)</button>
+          <button class="preset-chip" data-macro-quick="real_interest">⚖️ Juro Real Ex-Post (Selic × IPCA 12m)</button>
+          <button class="preset-chip" data-macro-quick="ipca12">🔥 IPCA 12m (13522)</button>
+          <button class="preset-chip" data-macro-quick="ptax">💵 Dólar PTAX (1)</button>
+          <button class="preset-chip" data-macro-quick="ibcbr">🏭 IBC-Br Atividade (24363)</button>
+          <button class="preset-chip" data-macro-quick="divida">🏛️ Dívida Bruta % PIB (13762)</button>
+          <button class="preset-chip" data-macro-quick="pnad">👷 Desemprego PNAD (IBGE)</button>
+          <button class="preset-chip" data-macro-quick="pib_q">📊 PIB Trimestral (IBGE)</button>
+        </div>
+
+        <!-- Row 1: Source & Series Selector -->
+        <div class="filter-bar" style="margin-bottom:7px;">
+          <select id="macroSourceMode" style="font-weight:700;">
+            <option value="bcb">Fonte: BCB SGS</option>
+            <option value="sidra">Fonte: IBGE SIDRA</option>
+          </select>
+
+          <!-- BCB Controls -->
+          <span id="bcbControls" class="filter-bar">
+            <select id="selBcbCode" style="min-width:255px;"></select>
+            <input type="number" id="inpCustomBcb" placeholder="ou Código SGS livre (ex: 432)" style="width:185px;" title="Digite qualquer código numérico do BCB SGS para sobrescrever o seletor" />
+            <select id="selBcbCompare" style="min-width:195px;" title="Opcional: sobrepor uma 2ª série BCB no eixo direito">
+              <option value="">+ Comparar 2ª Série (Opcional)</option>
+            </select>
+          </span>
+
+          <!-- SIDRA Controls -->
+          <span id="sidraControls" class="filter-bar" style="display:none;">
+            <select id="selSidraPreset" style="min-width:290px;"></select>
+            <input type="text" id="inpSidraPeriod" value="last 60" style="width:90px;" title="Período SIDRA (ex: last 60, all, 202001-202612)" />
+            <input type="text" id="inpSidraCustomTable" placeholder="Tabela livre" style="width:88px;" title="Opcional: nº da tabela SIDRA (ex: 1737)" />
+            <input type="text" id="inpSidraCustomVar" placeholder="Var" style="width:62px;" title="Opcional: código da variável (ex: 63)" />
+            <input type="text" id="inpSidraCustomCls" placeholder="Classif (c1/v1)" style="width:110px;" title="Opcional: ex c11255/90707" />
+          </span>
+        </div>
+
+        <!-- Row 2: Window, Transform, Chart Type & Actions -->
+        <div class="filter-bar" style="margin-bottom:10px;">
+          <span class="muted" style="font-size:11px;">Janela:</span>
+          <button class="btn btn-sm" data-macro-range="1y">1A</button>
+          <button class="btn btn-sm" data-macro-range="3y">3A</button>
+          <button class="btn btn-sm" data-macro-range="5y">5A</button>
+          <button class="btn btn-sm" data-macro-range="10y">10A</button>
+          <button class="btn btn-sm" data-macro-range="max">20A</button>
+          <input type="date" id="bcbStart" value="2020-01-01" title="Data Inicial" />
+          <input type="date" id="bcbEnd" title="Data Final (vazio = hoje)" />
+
+          <select id="selMacroTransform" title="Transformação estatística da série">
+            <option value="raw">Série Original</option>
+            <option value="acc_12m">Acumulado 12m (%)</option>
+            <option value="yoy">Var. % 12m (YoY)</option>
+            <option value="index_100">Base 100</option>
+            <option value="ma_3">Média Móvel (3p)</option>
+            <option value="ma_12">Média Móvel (12p)</option>
+          </select>
+
+          <select id="selMacroChartStyle" title="Estilo visual do gráfico">
+            <option value="auto">Gráfico: Auto</option>
+            <option value="line">Linha</option>
+            <option value="step">Degrau (Selic)</option>
+            <option value="area">Área</option>
+            <option value="bar">Barras</option>
+          </select>
+
+          <button class="btn btn-primary btn-sm" id="btnFetchMacro">⚡ Plotar Trajetória</button>
+          <button class="btn btn-sm" id="btnForceMacro" title="Ignora cache local e consulta direto na API">↻ Forçar API</button>
+          <button class="btn btn-sm" id="btnExportMacroCsv">↓ CSV</button>
+        </div>
+
+        <!-- Trajectory KPIs -->
+        <div class="kpi-strip" id="macroSeriesKpis" style="margin-bottom:8px;"></div>
+
+        <!-- Interactive Trajectory Chart (with DataZoom) + Latest Observations Table -->
+        <div class="grid-2" style="grid-template-columns: 2.3fr 1fr;">
+          <div id="macroChart" style="width:100%;height:370px;"></div>
+          <div>
+            <div class="muted" style="font-size:10.5px;font-weight:700;margin-bottom:5px;text-transform:uppercase;">Últimas Observações da Trajetória</div>
+            <div class="table-wrap" style="max-height:345px;">
+              <table class="dense">
+                <thead>
+                  <tr><th class="left">Data / Período</th><th>Valor</th><th id="macroTblExtraHdr" style="display:none;">2ª Série</th></tr>
+                </thead>
+                <tbody id="macroDataTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: VPL/TIR + Alertas Locais -->
+      <div class="grid-2-eq">
         <div class="panel">
-          <div class="panel-head"><span class="panel-title">Calculadora Financeira: VPL / TIR / XIRR & Payback</span></div>
+          <div class="panel-head"><span class="panel-title">Calculadora Financeira: VPL / TIR / XIRR &amp; Payback</span></div>
           <div class="filter-bar" style="margin-bottom:8px;">
             <input type="text" id="npvCashflows" value="-100000, 28000, 32000, 38000, 45000" style="flex:1;" placeholder="Fluxos separados por vírgula" />
             <input type="number" id="npvRate" value="0.12" step="0.01" style="width:85px;" title="TMA (ex: 0.12)" />
             <button class="btn btn-primary btn-sm" id="btnCalcNpv">Calcular VPL/TIR</button>
           </div>
           <div id="npvResult" class="kpi-strip"></div>
-          <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
+        </div>
+
+        <div class="panel">
           <div class="panel-head"><span class="panel-title">Alertas Locais de Mercado</span></div>
           <div class="filter-bar" style="margin-bottom:8px;">
             <input type="text" id="alTicker" value="PETR4.SA" style="width:100px;" />
@@ -719,12 +806,12 @@
 
   <div class="toast-stack" id="toastStack"></div>
 
-  <script src="/static/js/app.js"></script>
-  <script src="/static/js/market_grid.js"></script>
-  <script src="/static/js/market_charts.js"></script>
-  <script src="/static/js/portfolio_ui.js"></script>
-  <script src="/static/js/screener_quant_ui.js"></script>
-  <script src="/static/js/macro_ai_ui.js"></script>
-  <script src="/static/js/trader_ops_ui.js"></script>
+  <script src="/static/js/app.js?v={{ asset_v }}"></script>
+  <script src="/static/js/market_grid.js?v={{ asset_v }}"></script>
+  <script src="/static/js/market_charts.js?v={{ asset_v }}"></script>
+  <script src="/static/js/portfolio_ui.js?v={{ asset_v }}"></script>
+  <script src="/static/js/screener_quant_ui.js?v={{ asset_v }}"></script>
+  <script src="/static/js/macro_ai_ui.js?v={{ asset_v }}"></script>
+  <script src="/static/js/trader_ops_ui.js?v={{ asset_v }}"></script>
 </body>
 </html>

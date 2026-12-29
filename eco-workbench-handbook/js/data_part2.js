@@ -96,7 +96,7 @@ window.HANDBOOK_PARTS.push(
 
       <div class="callout callout-warn">
         <div class="callout-title">Cuidado com Multi-Calendário (B3 vs. EUA)</div>
-        <p style="margin:0;">O <code>eco_workbench</code> calcula a correlação usando alinhamento <em>pairwise-complete</em> (sem destruir datas com <code>dropna()</code> global nem criar retornos falsos `0.0` via <code>ffill</code> em feriados). Ainda assim, lembre-se que ativos americanos e brasileiros têm fusos/feriados distintos — por isso na Aba 1 você pode converter tudo para <strong>BRL</strong> ou <strong>USD</strong> antes de comparar.</p>
+        <p style="margin:0;">O <code>eco_workbench</code> calcula a correlação usando alinhamento <em>pairwise-complete</em> (sem destruir datas com <code>dropna()</code> global nem criar retornos falsos <code>0.0</code> via <code>ffill</code> em feriados). Ainda assim, lembre-se que ativos americanos e brasileiros têm fusos/feriados distintos — por isso na Aba 1 você pode converter tudo para <strong>BRL</strong> ou <strong>USD</strong> antes de comparar.</p>
       </div>
     `,
     quiz: {

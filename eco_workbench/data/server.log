@@ -27,3 +27,87 @@ INFO:     Application startup complete.
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 INFO:     127.0.0.1:53405 - "GET /health HTTP/1.1" 200 OK
 INFO:     127.0.0.1:53406 - "GET /handbook/ HTTP/1.1" 200 OK
+INFO:     Started server process [10172]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64654 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55456 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55456 - "GET /static/js/trader_ops_ui.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:58958 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55456 - "GET /api/market/portfolios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55456 - "GET /api/market/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55456 - "GET /api/market/history/PETR4.SA?interval=1d&adjusted=true&real_ipca=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55456 - "GET /api/market/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55456 - "GET /api/market/lakehouse/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55456 - "GET /api/market/stream?interval=30&auto_fetch=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54832 - "GET /api/market/alerts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54449 - "GET /api/core/bcb/432?start_date=2026-12-28 HTTP/1.1" 200 OK
+BCB SGS 12 fetch failed (Client error '404 Not Found' for url 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json&dataInicial=28/12/2026&dataFinal=28/12/2026'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404); attempting cache/fallback.
+INFO:     127.0.0.1:50821 - "GET /api/core/bcb/12?start_date=2026-12-28 HTTP/1.1" 200 OK
+BCB SGS 433 fetch failed (Client error '404 Not Found' for url 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=28/12/2026&dataFinal=28/12/2026'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404); attempting cache/fallback.
+INFO:     127.0.0.1:59211 - "GET /api/core/bcb/433?start_date=2026-12-28 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59211 - "GET /api/core/ibge/sidra?table_code=1737&variable=63&period=last%2036 HTTP/1.1" 200 OK
+BCB SGS 189 fetch failed (Client error '404 Not Found' for url 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?formato=json&dataInicial=28/12/2026&dataFinal=28/12/2026'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404); attempting cache/fallback.
+INFO:     127.0.0.1:57362 - "GET /api/core/bcb/189?start_date=2026-12-28 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57362 - "GET /api/core/ibge/sidra?table_code=1737&variable=63&period=last%2036 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64980 - "GET /api/core/bcb/1?start_date=2026-12-28 HTTP/1.1" 200 OK
+BCB SGS 24363 fetch failed (Client error '404 Not Found' for url 'https://api.bcb.gov.br/dados/serie/bcdata.sgs.24363/dados?formato=json&dataInicial=28/12/2026&dataFinal=28/12/2026'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404); attempting cache/fallback.
+INFO:     127.0.0.1:59522 - "GET /api/core/bcb/24363?start_date=2026-12-28 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51267 - "GET /api/market/alerts HTTP/1.1" 200 OK
+INFO:     Started server process [10272]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60495 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60499 - "GET /api/core/bcb/432?start_date=2020-01-01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60499 - "GET /api/core/real-interest?start_date=2020-01-01 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60499 - "GET /api/core/ibge/sidra?preset=pnad_desemprego HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60499 - "GET /api/core/ibge/sidra?preset=pib_trimestral_indice HTTP/1.1" 200 OK
+INFO:     Started server process [9408]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63304 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53187 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53187 - "GET /static/js/trader_ops_ui.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53187 - "GET /api/market/portfolios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53187 - "GET /api/market/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53187 - "GET /api/market/history/PETR4.SA?interval=1d&adjusted=true&real_ipca=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53187 - "GET /api/market/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52006 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52006 - "GET /api/market/portfolios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52006 - "GET /api/market/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52006 - "GET /api/market/history/PETR4.SA?interval=1d&adjusted=true&real_ipca=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52006 - "GET /api/market/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58994 - "GET /api/market/alerts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63236 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63236 - "GET /api/market/portfolios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63236 - "GET /api/market/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63236 - "GET /api/market/history/PETR4.SA?interval=1d&adjusted=true&real_ipca=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63236 - "GET /api/market/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63236 - "GET /api/market/alerts HTTP/1.1" 200 OK
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: ELET3.SA"}}}
+$ELET3.SA: possibly delisted; no price data found  (period=2y) (Yahoo error = "No data found, symbol may be delisted")
+
+1 Failed download:
+['ELET3.SA']: possibly delisted; no price data found  (period=2y) (Yahoo error = "No data found, symbol may be delisted")
+INFO:     127.0.0.1:54693 - "POST /api/market/refresh HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54693 - "GET /api/market/lakehouse/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54693 - "GET /api/market/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54693 - "GET /api/market/history/PETR4.SA?interval=1d&adjusted=true&real_ipca=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54693 - "GET /api/market/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54809 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54809 - "GET /static/js/macro_ai_ui.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54809 - "GET /api/core/macro-summary HTTP/1.1" 200 OK
+INFO:     Started server process [14028]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54816 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "PATCH /api/market/assets/ELET3.SA HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54819 - "GET / HTTP/1.1" 200 OK

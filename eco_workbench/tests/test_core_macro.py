@@ -56,8 +56,36 @@ def test_core_endpoints(isolated_env):
     client = isolated_env["client"]
     r_presets = client.get("/api/core/presets")
     assert r_presets.status_code == 200
-    assert "cdi_diario" in r_presets.json()["presets"]
+    body = r_presets.json()
+    assert len(body["presets"]) >= 20
+    assert "selic_meta" in body["presets"]
+    assert "ipca_12m" in body["presets"]
+    assert len(body["sidra_presets"]) >= 6
+    assert "pnad_desemprego" in body["sidra_presets"]
 
     r_npv = client.post("/api/core/npv-irr", json={"cashflows": [-1000, 600, 600], "discount_rate": 0.10})
     assert r_npv.status_code == 200
     assert r_npv.json()["npv"] > 0
+
+
+def test_macro_transforms_stats_and_sidra_period_parser():
+    from app.core.bcb_ibge import _parse_sidra_period, compute_series_stats, transform_macro_points
+
+    pts = [{"date": f"2024-{m:02d}-01", "value": 1.0} for m in range(1, 13)]
+    acc, suf = transform_macro_points(pts, transform="acc_12m", freq="M")
+    assert len(acc) == 1
+    assert abs(acc[0]["value"] - ((1.01 ** 12 - 1.0) * 100.0)) < 0.01
+    assert "Acum." in suf
+
+    idx_pts, _ = transform_macro_points(pts, transform="index_100", freq="M")
+    assert idx_pts[0]["value"] == 100.0
+
+    st = compute_series_stats([{"date": "2024-01-01", "value": 10.0}, {"date": "2024-02-01", "value": 12.0}])
+    assert st["latest_value"] == 12.0
+    assert st["delta"] == 2.0
+    assert st["min_value"] == 10.0
+    assert st["max_value"] == 12.0
+
+    assert _parse_sidra_period("202404", "Trimestre") == ("2024-12-01", "2024-T4")
+    assert _parse_sidra_period("202411", "Trimestre Móvel") == ("2024-11-01", "2024-11")
+    assert _parse_sidra_period("202501", "Mês") == ("2025-01-01", "2025-01")
