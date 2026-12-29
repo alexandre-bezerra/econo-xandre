@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handbook de Trading · Curso Completo eco_workbench</title>
+  <link rel="stylesheet" href="./css/handbook.css" />
+</head>
+<body>
+  <!-- Top Reading Header -->
+  <header class="hb-topbar">
+    <div class="hb-brand">
+      <button class="hb-icon-btn" id="btnToggleSidebar" title="Alternar Sumário">☰</button>
+      <div class="hb-logo-badge">HB</div>
+      <div>
+        <div class="hb-brand-title">Handbook de Trading &amp; Macro-Quant</div>
+        <div class="hb-brand-sub">Curso Completo Operacional · Guia Oficial do eco_workbench</div>
+      </div>
+    </div>
+    <div class="hb-top-actions">
+      <button class="hb-btn" id="btnOpenSearch" title="Buscar no livro (Ctrl+K)">🔍 Buscar (Ctrl+K)</button>
+      <button class="hb-btn" id="btnThemeToggle" title="Alternar Modo Escuro / Leitura Papel">☀ Modo Papel</button>
+      <a class="hb-btn hb-btn-primary" href="http://127.0.0.1:8000" target="_blank" rel="noopener">⚡ Abrir Terminal</a>
+    </div>
+  </header>
+
+  <div class="hb-shell">
+    <!-- Left Collapsible Sidebar TOC -->
+    <aside class="hb-sidebar" id="hbSidebar">
+      <div class="hb-progress-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;">
+          <strong>Progresso do Curso</strong>
+          <span class="mono" id="progressLabel">0 / 12</span>
+        </div>
+        <div class="hb-progress-track">
+          <div class="hb-progress-fill" id="progressFill" style="width:0%;"></div>
+        </div>
+        <div class="hb-progress-sub" id="progressPct">0% concluído · Trilha Nível 1 → 4</div>
+      </div>
+
+      <div class="hb-side-search">
+        <input type="text" id="sideFilterInput" placeholder="Filtrar capítulos..." />
+      </div>
+
+      <nav id="tocNav" class="hb-toc"></nav>
+
+      <div class="hb-side-footer">
+        <button class="hb-btn hb-btn-sm" id="btnShowGlossary" style="width:100%;justify-content:center;">📚 Glossário A–Z (36 termos)</button>
+        <button class="hb-btn hb-btn-sm" id="btnResetProgress" style="width:100%;justify-content:center;margin-top:6px;opacity:0.75;">↺ Resetar Progresso</button>
+      </div>
+    </aside>
+
+    <!-- Main Book Reader -->
+    <main class="hb-main" id="hbMain">
+      <article class="hb-article" id="chapterRoot"></article>
+      <footer class="hb-footer">
+        <div><strong>eco_workbench Academy · Handbook de Trading Local</strong> — Escrito para transformar ferramentas quantitativas em processo disciplinado.</div>
+        <div class="muted" style="font-size:11.5px;margin-top:4px;">Material educacional e operacional. Gestão de risco precede qualquer decisão financeira.</div>
+      </footer>
+    </main>
+
+    <!-- Right On-This-Page Anchor Outline -->
+    <aside class="hb-outline" id="hbOutline">
+      <div class="hb-outline-title">Neste Capítulo</div>
+      <ul id="outlineList"></ul>
+    </aside>
+  </div>
+
+  <!-- Full-Text Search Modal (Ctrl+K) -->
+  <div class="hb-modal-bg" id="searchModal">
+    <div class="hb-modal">
+      <input type="text" id="globalSearchInput" class="hb-modal-input" placeholder="Buscar conceitos, fórmulas, indicadores, abas (ex: ATR, HRP, TWR, RRG, faca caindo)..." />
+      <div id="globalSearchResults" class="hb-modal-results"></div>
+    </div>
+  </div>
+
+  <script src="./js/data_part1.js"></script>
+  <script src="./js/data_part2.js"></script>
+  <script src="./js/data_part3.js"></script>
+  <script src="./js/handbook.js"></script>
+</body>
+</html>

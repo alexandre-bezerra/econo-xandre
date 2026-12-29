@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/css/terminal.css" />
+  <!-- Locally vendored libraries (100% offline-ready) -->
+  <script src="/static/vendor/lightweight-charts.standalone.production.js"></script>
+  <script src="/static/vendor/echarts.min.js"></script>
+  <script src="/static/vendor/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" id="sseDot"></div>
+      <h1>eco_workbench</h1>
+      <span class="brand-tag">Macro-Quant & Trader · Local CPU</span>
+      <span class="badge mono" id="lakehouseBadge">DuckDB: carregando...</span>
+    </div>
+    <div class="topbar-controls">
+      <a class="btn btn-sm" href="/handbook/" target="_blank" rel="noopener" title="Abrir Handbook de Trading & Curso Completo">📖 Handbook</a>
+      <button class="btn btn-sm" id="btnModeToggle" title="Alterna entre Modo Aprendiz (guiado) e Modo Mesa Sênior">🎓 Modo: Aprendiz</button>
+      <button class="btn btn-sm" id="btnCmdPalette" title="Command Palette (Ctrl+K)">⌘ Ctrl+K</button>
+      <label class="muted" style="display:flex;align-items:center;gap:4px;font-size:11px;">
+        <input type="checkbox" id="chkIntraday" /> +Intraday 15m
+      </label>
+      <select id="selRefreshPeriod" title="Janela de download histórico">
+        <option value="1y">1 Ano</option>
+        <option value="2y" selected>2 Anos</option>
+        <option value="5y">5 Anos</option>
+      </select>
+      <button class="btn btn-primary" id="btnRefreshAll">↻ Atualizar Mercado</button>
+      <select id="selSseInterval" title="Intervalo SSE">
+        <option value="15">SSE 15s</option>
+        <option value="30" selected>SSE 30s</option>
+        <option value="60">SSE 60s</option>
+      </select>
+      <button class="btn btn-sm" id="btnToggleSse">● SSE Live</button>
+      <button class="btn btn-blue" id="btnOpenAi">✦ Copiloto IA (CPU)</button>
+    </div>
+  </header>
+
+  <!-- Permanent Market Pulse / Regime Macro Bar (Bloco A) -->
+  <div class="regime-bar" id="regimeBar">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="muted" style="font-weight:700;text-transform:uppercase;font-size:10px;">Regime Macro:</span>
+      <span class="regime-pill regime-blue" id="regimePill">CARREGANDO...</span>
+      <span class="muted" id="regimePosture">Avaliando amplitude do mercado e VIX...</span>
+    </div>
+    <div class="pulse-items" id="pulseItems"></div>
+  </div>
+
+  <!-- Playbook 15-Min Guided Bar (visible in Modo Aprendiz — Bloco B) -->
+  <div class="playbook-bar" id="playbookStrip">
+    <strong style="color:#6ee7b7;">Playbook 15 min:</strong>
+    <label class="playbook-step" data-step="1"><input type="checkbox" /> 1. Checar Semáforo Macro</label>
+    <label class="playbook-step" data-step="2"><input type="checkbox" /> 2. Rodar Preset no Screener</label>
+    <label class="playbook-step" data-step="3"><input type="checkbox" /> 3. Ler Diagnóstico + Calcular Risco 1%</label>
+    <label class="playbook-step" data-step="4"><input type="checkbox" /> 4. Auditar c/ Mentor &amp; Registrar no Paper/Diário</label>
+    <span class="muted" id="playbookProgress" style="margin-left:auto;font-family:var(--mono);">0/4</span>
+  </div>
+
+  <nav class="navtabs">
+    <button class="tab-btn active" data-tab="trader">1. Terminal Trader</button>
+    <button class="tab-btn" data-tab="portfolio">2. Carteira Real &amp; Paper</button>
+    <button class="tab-btn" data-tab="screener">3. Screener DuckDB</button>
+    <button class="tab-btn senior-only-hint" data-tab="quant">4. Quant Lab &amp; RRG</button>
+    <button class="tab-btn" data-tab="macro">5. Macro Core &amp; Alertas</button>
+    <button class="tab-btn" data-tab="journal">6. Diário de Trades &amp; Escola</button>
+  </nav>
+
+  <main class="main-wrap">
+    <!-- ============================================================ -->
+    <!-- TAB 1: TERMINAL TRADER                                       -->
+    <!-- ============================================================ -->
+    <section class="tab-pane active" id="tab-trader">
+      <div class="panel">
+        <div class="filter-bar">
+          <select id="fltPortfolio"><option value="">Todas as Carteiras</option></select>
+          <select id="fltSector"><option value="">Todos os Setores</option></select>
+          <select id="fltSegment"><option value="">Todos os Segmentos</option></select>
+          <select id="fltExchange"><option value="">Todas as Bolsas</option></select>
+          <select id="fltClass"><option value="">Todas as Classes</option></select>
+          <input type="text" id="fltSearch" placeholder="Filtrar ticker ou nome..." style="width:165px;" />
+          <button class="btn btn-sm" id="btnClearFilters">Limpar</button>
+          <button class="btn btn-sm" id="btnExportSnapshotCsv">↓ CSV</button>
+          <span style="margin-left:auto;display:flex;gap:6px;align-items:center;">
+            <input type="text" id="inpNewTicker" placeholder="Novo ticker (ex: PRIO3.SA)" style="width:160px;" />
+            <button class="btn btn-primary btn-sm" id="btnAddTicker">+ Adicionar</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Dense Market Grid -->
+        <div class="panel" style="margin-bottom:0;">
+          <div class="panel-head">
+            <span class="panel-title">Grade de Mercado (<span id="gridCount">0</span> ativos)</span>
+            <span class="muted" style="font-size:11px;">Clique numa linha para gráfico multi-pane · Duplo clique no setor para sobrescrever</span>
+          </div>
+          <div class="table-wrap" style="max-height:520px;">
+            <table class="dense" id="marketTable">
+              <thead>
+                <tr>
+                  <th class="left" data-sort="ticker">Ticker</th>
+                  <th class="left" data-sort="sector">Setor / Seg</th>
+                  <th data-sort="last_price">Último</th>
+                  <th data-sort="change_pct">Var %</th>
+                  <th data-sort="gap_pct">Gap %</th>
+                  <th data-sort="intraday_range_pct">Ampl %</th>
+                  <th data-sort="rel_volume">Vol Rel</th>
+                  <th data-sort="rsi_14">RSI 14</th>
+                  <th>Tendência (20d)</th>
+                  <th class="left">Status</th>
+                </tr>
+              </thead>
+              <tbody id="marketTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Lightweight Charts v5 Multi-Pane -->
+        <div class="panel" style="margin-bottom:0;">
+          <div class="panel-head">
+            <div>
+              <span class="panel-title" id="chartTitle">Gráfico Multi-Pane — PETR4.SA</span>
+              <span class="badge mono" id="chartEngineBadge" style="margin-left:6px;">LWC v5</span>
+            </div>
+            <div class="filter-bar">
+              <select id="selChartInterval">
+                <option value="1d" selected>Diário (1d)</option>
+                <option value="15m">Intraday (15m)</option>
+              </select>
+              <select id="selChartCcy">
+                <option value="">Moeda Nativa</option>
+                <option value="BRL">Em BRL</option>
+                <option value="USD">Em USD</option>
+              </select>
+              <label style="font-size:11px;display:flex;align-items:center;gap:3px;" title="Deflaciona pelo IPCA (BCB 433)">
+                <input type="checkbox" id="chkChartRealIpca" /> Real (IPCA)
+              </label>
+              <label style="font-size:11px;display:flex;align-items:center;gap:3px;">
+                <input type="checkbox" id="chkChartAdj" checked /> Ajustado
+              </label>
+              <button class="btn btn-sm" id="btnExportHistoryCsv">↓ CSV</button>
+            </div>
+          </div>
+          <div id="mainChartContainer" class="chart-box"></div>
+          <canvas id="fallbackChartCanvas" style="display:none;width:100%;height:400px;"></canvas>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="muted" style="font-size:11px;">Sobrescrever Taxonomia do Ativo Selecionado:</span>
+            <input type="text" id="inpOverrideSector" placeholder="Setor custom" style="width:130px;" />
+            <input type="text" id="inpOverrideSegment" placeholder="Segmento custom" style="width:130px;" />
+            <button class="btn btn-sm" id="btnSaveTaxonomy">Salvar Setor/Seg</button>
+          </div>
+
+          <!-- Bloco B: Plain-Portuguese Diagnosis Box -->
+          <div class="diag-box" id="assetDiagnosisBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong id="diagHeadline" style="font-size:12px;">Leitura Rápida do Ativo...</strong>
+              <span class="tip" data-tip="Resumo automático combinando tendência (SMA 50/200), momento (RSI 14), volatilidade diária (ATR 14) e força relativa vs Ibovespa.">?</span>
+            </div>
+            <ul id="diagBullets"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloco A: Pre-Trade Risk & Position Sizing Calculator (R-Multiple + ATR + Paper Order) -->
+      <div class="panel" style="margin-top:12px;">
+        <div class="panel-head">
+          <span class="panel-title">
+            Calculadora Pré-Trade de Risco &amp; Position Sizing (R-Multiple + ATR)
+            <span class="tip" data-tip="Define quantas ações comprar para que, se o stop for atingido, você perca exatamente X% do seu capital (regra de ouro: 0,5% a 1,5% por trade).">?</span>
+          </span>
+          <span class="muted" style="font-size:11px;">Calibre o risco ANTES de apertar o botão · Integra com Paper Trading e Mentor Sênior</span>
+        </div>
+        <div class="filter-bar" style="margin-bottom:8px;">
+          <input type="text" id="szTicker" value="PETR4.SA" style="width:95px;" title="Ticker" />
+          <select id="szDir">
+            <option value="LONG">COMPRA (LONG)</option>
+            <option value="SHORT">VENDA (SHORT)</option>
+          </select>
+          <input type="number" id="szCapital" value="100000" step="1000" style="width:105px;" title="Capital Total (R$)" placeholder="Capital R$" />
+          <input type="number" id="szRiskPct" value="1.0" step="0.25" style="width:72px;" title="Risco máximo por trade (%)" placeholder="Risco %" />
+          <input type="number" id="szEntry" step="any" style="width:88px;" placeholder="Entrada (auto)" title="Vazio = último fechamento" />
+          <input type="number" id="szStop" step="any" style="width:88px;" placeholder="Stop (2x ATR)" title="Vazio = automático 2x ATR(14)" />
+          <input type="number" id="szTarget" step="any" style="width:88px;" placeholder="Alvo (2.5R)" title="Vazio = automático 2.5R" />
+          <select id="szSetup">
+            <option value="Tendência + Pullback">Tendência + Pullback</option>
+            <option value="Rompimento Institucional">Rompimento Institucional</option>
+            <option value="Reversão em Suporte">Reversão em Suporte</option>
+            <option value="Pairs / Long-Short">Pairs / Long-Short</option>
+            <option value="Macro / Carry">Macro / Carry</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="btnCalcSizing">Calcular Sizing</button>
+          <button class="btn btn-blue btn-sm" id="btnMentorAudit">✦ Auditar c/ Mentor</button>
+          <button class="btn btn-sm" id="btnSendPaperOrder" title="Registra no Simulador Paper + Diário de Trades">⚡ Simular no Paper</button>
+        </div>
+        <div class="kpi-strip" id="sizingKpis" style="margin-bottom:6px;"></div>
+        <div id="sizingGuardrails"></div>
+      </div>
+
+      <!-- Bottom Trader Row: Selection Metrics + Treemap + Correlation Heatmap -->
+      <div class="kpi-strip" id="selectionKpis" style="margin-top:12px;"></div>
+      <div class="grid-2-eq">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Treemap Setorial (estilo Finviz)</span>
+            <span class="muted" style="font-size:11px;">Cor = Var % · Agrupado por Setor</span>
+          </div>
+          <div id="treemapChart" class="chart-box-md"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Matriz de Correlação Clusterizada (Ward)</span>
+            <button class="btn btn-sm" id="btnRecalcSelectionMetrics">↻ Recalcular Métricas</button>
+          </div>
+          <div id="corrHeatmapChart" class="chart-box-md"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: CARTEIRA REAL (TRANSAÇÕES, PROVENTOS, TWR & MWR)      -->
+    <!-- ============================================================ -->
+    <section class="tab-pane" id="tab-portfolio">
+      <div class="panel">
+        <div class="filter-bar">
+          <strong class="panel-title">Carteira:</strong>
+          <select id="selPortDetail" style="min-width:220px;"></select>
+          <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;">
+            <input type="checkbox" id="chkPortRealIpca" /> Retorno Real (IPCA)
+          </label>
+          <input type="number" id="inpPortRf" step="0.005" placeholder="Rf manual (vazio = CDI BCB)" style="width:185px;" />
+          <button class="btn btn-primary btn-sm" id="btnLoadPortPerf">Calcular Performance</button>
+          <button class="btn btn-sm" id="btnExportTxCsv">↓ Transações CSV</button>
+          <span style="margin-left:auto;display:flex;gap:6px;">
+            <input type="text" id="inpNewPortName" placeholder="Nova carteira..." style="width:150px;" />
+            <select id="selNewPortType">
+              <option value="transactions">Real (Transações)</option>
+              <option value="paper">Simulador (Paper R$ 100k)</option>
+              <option value="weighted">Modelo (Pesos)</option>
+            </select>
+            <select id="selNewPortCcy">
+              <option value="BRL">BRL</option>
+              <option value="USD">USD</option>
+            </select>
+            <button class="btn btn-blue btn-sm" id="btnCreatePortfolio">+ Criar Carteira</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="kpi-strip" id="portKpiStrip"></div>
+
+      <div class="grid-2-eq">
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Curva TWR (Base 100) vs. Benchmark</span></div>
+          <div id="portEquityChart" class="chart-box-md"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Drawdown Underwater (%)</span></div>
+          <div id="portUnderwaterChart" class="chart-box-md"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Posições Abertas & P&L</span></div>
+          <div class="table-wrap" style="max-height:340px;">
+            <table class="dense">
+              <thead>
+                <tr>
+                  <th class="left">Ticker</th>
+                  <th>Qtd</th>
+                  <th>Preço Médio</th>
+                  <th>Último</th>
+                  <th>Valor Mkt</th>
+                  <th>Peso %</th>
+                  <th>P&L Aberto</th>
+                  <th>Proventos</th>
+                  <th>P&L Total</th>
+                </tr>
+              </thead>
+              <tbody id="portPositionsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Lançar Transação / Provento</span></div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <select id="txType">
+              <option value="BUY">BUY (Compra)</option>
+              <option value="SELL">SELL (Venda)</option>
+              <option value="DIVIDEND">DIVIDEND</option>
+              <option value="JCP">JCP</option>
+              <option value="SPLIT">SPLIT</option>
+              <option value="CASH_IN">CASH_IN (Aporte)</option>
+              <option value="CASH_OUT">CASH_OUT (Resgate)</option>
+            </select>
+            <input type="text" id="txTicker" placeholder="Ticker (ou CASH)" style="width:110px;" value="PETR4.SA" />
+            <input type="date" id="txDate" />
+            <input type="number" id="txQty" step="any" placeholder="Qtd" style="width:75px;" value="100" />
+            <input type="number" id="txPrice" step="any" placeholder="Preço/Valor" style="width:90px;" value="38.50" />
+            <input type="number" id="txFees" step="any" placeholder="Taxas" style="width:70px;" value="5.0" />
+            <input type="number" id="txFx" step="any" placeholder="FX" style="width:60px;" value="1.0" />
+            <input type="text" id="txNotes" placeholder="Nota" style="width:120px;" />
+            <button class="btn btn-primary btn-sm" id="btnAddTx">+ Registrar</button>
+          </div>
+          <div class="table-wrap" style="max-height:260px;">
+            <table class="dense">
+              <thead>
+                <tr>
+                  <th class="left">Data</th>
+                  <th class="left">Tipo</th>
+                  <th class="left">Ticker</th>
+                  <th>Qtd</th>
+                  <th>Preço</th>
+                  <th>Taxas</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="portTxTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 3: SCREENER RÁPIDO DUCKDB (CENTENAS DE ATIVOS)           -->
+    <!-- ============================================================ -->
+    <section class="tab-pane" id="tab-screener">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Screener Vetorizado DuckDB + Parquet (CPU)</span>
+          <span class="badge mono" id="screenerTiming">—</span>
+        </div>
+        <!-- Bloco B: 1-Click Beginner/Pro Screener Presets -->
+        <div class="preset-bar">
+          <span class="muted" style="font-size:11px;font-weight:700;">Presets Prontos:</span>
+          <button class="preset-chip" data-preset="pullback" title="Ativos acima da SMA 200 corrigindo com RSI entre 32 e 52">🎯 Tendência + Pullback</button>
+          <button class="preset-chip" data-preset="breakout" title="Momentum positivo (Ret 21d >= 2%) com volume institucional (>= 1.4x) acima da SMA 50">🚀 Rompimento Institucional</button>
+          <button class="preset-chip" data-preset="defensive" title="Baixa volatilidade (Vol 60d <= 26%) em tendência de alta (acima da SMA 200)">🛡️ Defensivos Baixa Vol</button>
+          <button class="preset-chip" data-preset="overbought" title="Ativos muito esticados no curto prazo (RSI 14 >= 68) — alerta de realização">🔥 Esticados (RSI ≥ 68)</button>
+          <button class="preset-chip" data-preset="reset" style="border-color:var(--border);color:var(--muted);">↺ Limpar Filtros</button>
+          <span class="muted" id="presetExplain" style="font-size:11px;margin-left:4px;"></span>
+        </div>
+        <div class="filter-bar">
+          <select id="scrClass">
+            <option value="">Classe: Todas</option>
+            <option value="equity">Ações</option>
+            <option value="etf">ETFs</option>
+            <option value="fii">FIIs</option>
+            <option value="commodity">Commodities</option>
+            <option value="fx">Câmbio</option>
+            <option value="index">Índices</option>
+          </select>
+          <select id="scrExchange">
+            <option value="">Bolsa: Todas</option>
+            <option value="B3">B3</option>
+            <option value="US">US</option>
+            <option value="CME">CME</option>
+            <option value="FX">FX</option>
+          </select>
+          <input type="number" id="scrMinRet21" step="0.5" placeholder="Ret 21d mín (%)" style="width:125px;" />
+          <input type="number" id="scrMaxRsi" step="1" placeholder="RSI 14 máx" style="width:105px;" />
+          <input type="number" id="scrMinRsi" step="1" placeholder="RSI 14 mín" style="width:105px;" />
+          <input type="number" id="scrMinRelVol" step="0.1" placeholder="Vol Rel mín" style="width:105px;" />
+          <input type="number" id="scrMaxVol60" step="1" placeholder="Vol 60d máx (%)" style="width:125px;" />
+          <select id="scrSma200">
+            <option value="">SMA 200: Qualquer</option>
+            <option value="true">Acima SMA 200</option>
+            <option value="false">Abaixo SMA 200</option>
+          </select>
+          <select id="scrSortBy">
+            <option value="ret_21d_pct">Ordenar: Ret 21d</option>
+            <option value="ret_252d_pct">Ret 252d</option>
+            <option value="rsi_14">RSI 14</option>
+            <option value="vol_60d_pct">Vol 60d</option>
+            <option value="rel_volume">Vol Relativo</option>
+            <option value="dd_from_52w_pct">Dist. Máx 52s</option>
+          </select>
+          <button class="btn btn-primary" id="btnRunScreener">⚡ Rodar Screener</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap" style="max-height:560px;">
+          <table class="dense">
+            <thead>
+              <tr>
+                <th class="left">Ticker</th>
+                <th class="left">Nome</th>
+                <th class="left">Setor</th>
+                <th>Último</th>
+                <th>Ret 1d%</th>
+                <th>Ret 5d%</th>
+                <th>Ret 21d%</th>
+                <th>Ret 63d%</th>
+                <th>Ret 252d%</th>
+                <th>Dist SMA50%</th>
+                <th>Dist SMA200%</th>
+                <th>RSI 14</th>
+                <th>Vol 60d%</th>
+                <th>DD 52s%</th>
+                <th>Vol Rel</th>
+              </tr>
+            </thead>
+            <tbody id="screenerTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 4: QUANT LAB & CURVA DE JUROS BRASIL                     -->
+    <!-- ============================================================ -->
+    <section class="tab-pane" id="tab-quant">
+      <div class="grid-2-eq">
+        <!-- 4.1 Portfolio Optimizer -->
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Otimização de Carteiras (HRP · Min-CVaR · Max-Sharpe)</span></div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <input type="text" id="optTickers" value="PETR4.SA,VALE3.SA,ITUB4.SA,WEGE3.SA,EQTL3.SA,IVVB11.SA" style="flex:1;min-width:220px;" />
+            <select id="optMethod">
+              <option value="hrp">HRP (Hierarchical Risk Parity)</option>
+              <option value="min_cvar">Min-CVaR (95%)</option>
+              <option value="min_vol">Mínima Volatilidade</option>
+              <option value="max_sharpe">Máximo Sharpe</option>
+              <option value="equal_weight">Pesos Iguais</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btnRunOpt">Otimizar</button>
+          </div>
+          <div id="optSummary" class="kpi-strip"></div>
+          <div id="optChart" class="chart-box-sm"></div>
+        </div>
+
+        <!-- 4.2 Macro-Factor OLS HAC -->
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Decomposição Macro-Fatorial (OLS Newey-West HAC)</span></div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <input type="text" id="mfTarget" value="PETR4.SA" style="width:110px;" />
+            <input type="text" id="mfFactors" value="^BVSP,USDBRL=X,BZ=F,^GSPC" style="flex:1;min-width:180px;" />
+            <button class="btn btn-blue btn-sm" id="btnRunMacroFactor">Estimar Betas</button>
+          </div>
+          <div id="mfSummary" class="muted" style="margin-bottom:6px;font-family:var(--mono);font-size:11.5px;"></div>
+          <div class="table-wrap" style="max-height:240px;">
+            <table class="dense">
+              <thead>
+                <tr><th class="left">Fator</th><th>Coef (Beta)</th><th>Erro Padrão</th><th>t-Stat</th><th>p-Valor</th></tr>
+              </thead>
+              <tbody id="mfTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2-eq">
+        <!-- 4.3 Pairs Trading / Cointegration -->
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Scanner de Cointegração & Pairs Trading (Engle-Granger)</span></div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <input type="text" id="pairsTickers" value="ITUB4.SA,BBDC4.SA,BBAS3.SA,PETR4.SA,VALE3.SA,EQTL3.SA,TAEE11.SA,WEGE3.SA" style="flex:1;min-width:220px;" />
+            <input type="number" id="pairsMaxPval" value="0.15" step="0.01" style="width:70px;" title="p-valor máximo" />
+            <button class="btn btn-primary btn-sm" id="btnRunPairs">Escanear Pares</button>
+          </div>
+          <div class="table-wrap" style="max-height:270px;">
+            <table class="dense">
+              <thead>
+                <tr><th class="left">Par</th><th>p-Valor</th><th>Hedge Ratio</th><th>Half-Life (d)</th><th>Z-Score</th><th class="left">Sinal</th></tr>
+              </thead>
+              <tbody id="pairsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4.4 Stress Testing & Block-Bootstrap Monte Carlo -->
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Stress Testing Histórico & Monte Carlo (Block Bootstrap)</span></div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <input type="text" id="stressTickers" value="PETR4.SA,VALE3.SA,ITUB4.SA,WEGE3.SA,IVVB11.SA" style="flex:1;min-width:200px;" />
+            <input type="number" id="stressHorizon" value="126" style="width:70px;" title="Horizonte (dias úteis)" />
+            <button class="btn btn-blue btn-sm" id="btnRunStress">Simular</button>
+          </div>
+          <div id="stressChart" class="chart-box-sm"></div>
+          <div id="stressScenarios" style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+      </div>
+
+      <!-- 4.5 RRG Sector Rotation (Bloco C) + Tesouro Direto Yield Curve -->
+      <div class="grid-2-eq">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">
+              Rotação Relativa (RRG — 4 Quadrantes)
+              <span class="tip" data-tip="Compara força relativa (eixo X) e momentum relativo (eixo Y) contra o benchmark. Liderando (+,+), Enfraquecendo (+,-), Atrasado (-,-), Melhorando (-,+).">?</span>
+            </span>
+            <div class="filter-bar">
+              <select id="rrgGroupBy">
+                <option value="sector">Por Setor</option>
+                <option value="asset">Por Ativo</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btnLoadRrg">↻ Atualizar RRG</button>
+            </div>
+          </div>
+          <div id="rrgChart" class="chart-box-md"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Curva de Juros Oficial Brasil — Tesouro Direto (IPCA+ &amp; Prefixado)</span>
+            <button class="btn btn-sm" id="btnLoadYieldCurve">↻ Carregar Curva Tesouro</button>
+          </div>
+          <div id="yieldCurveChart" class="chart-box-md"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 5: MACRO CORE (eco_workbench LEGADO PRESERVADO) & ALERTAS-->
+    <!-- ============================================================ -->
+    <section class="tab-pane" id="tab-macro">
+      <div class="grid-2-eq">
+        <!-- BCB SGS + IBGE -->
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">BCB SGS & IBGE SIDRA (Core Macro)</span></div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <select id="selBcbCode">
+              <option value="432">432 — Selic Meta (% a.a.)</option>
+              <option value="12">12 — CDI Diário (% a.d.)</option>
+              <option value="433">433 — IPCA Mensal (%)</option>
+              <option value="189">189 — IGP-M Mensal (%)</option>
+              <option value="1">1 — Dólar PTAX Venda</option>
+              <option value="24363">24363 — IBC-Br</option>
+            </select>
+            <input type="date" id="bcbStart" value="2021-01-01" />
+            <button class="btn btn-primary btn-sm" id="btnFetchBcb">Consultar BCB</button>
+            <button class="btn btn-sm" id="btnExportBcbCsv">↓ CSV</button>
+            <button class="btn btn-blue btn-sm" id="btnFetchSidra">IBGE SIDRA (IPCA)</button>
+          </div>
+          <div id="macroChart" class="chart-box-sm"></div>
+        </div>
+
+        <!-- VPL / TIR / XIRR -->
+        <div class="panel">
+          <div class="panel-head"><span class="panel-title">Calculadora Financeira: VPL / TIR / XIRR & Payback</span></div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <input type="text" id="npvCashflows" value="-100000, 28000, 32000, 38000, 45000" style="flex:1;" placeholder="Fluxos separados por vírgula" />
+            <input type="number" id="npvRate" value="0.12" step="0.01" style="width:85px;" title="TMA (ex: 0.12)" />
+            <button class="btn btn-primary btn-sm" id="btnCalcNpv">Calcular VPL/TIR</button>
+          </div>
+          <div id="npvResult" class="kpi-strip"></div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;" />
+          <div class="panel-head"><span class="panel-title">Alertas Locais de Mercado</span></div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <input type="text" id="alTicker" value="PETR4.SA" style="width:100px;" />
+            <select id="alMetric">
+              <option value="price">Preço</option>
+              <option value="change_pct">Var %</option>
+              <option value="rsi_14">RSI 14</option>
+              <option value="rel_volume">Vol Rel</option>
+            </select>
+            <select id="alOp">
+              <option value=">">&gt;</option>
+              <option value="<">&lt;</option>
+              <option value=">=">&gt;=</option>
+              <option value="<=">&lt;=</option>
+            </select>
+            <input type="number" id="alThresh" value="35" step="any" style="width:80px;" />
+            <input type="text" id="alLabel" placeholder="Descrição" style="width:130px;" />
+            <button class="btn btn-primary btn-sm" id="btnAddAlert">+ Alerta</button>
+          </div>
+          <div id="alertsList" class="table-wrap" style="max-height:170px;padding:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 6: DIÁRIO DE TRADES (ROUND-TRIP) & ESCOLA DO TRADER      -->
+    <!-- ============================================================ -->
+    <section class="tab-pane" id="tab-journal">
+      <div class="kpi-strip" id="journalKpis"></div>
+
+      <div class="grid-2">
+        <!-- Left: New Trade + Journal Table -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Diário de Operações (R-Multiple · MAE/MFE · Disciplina)</span>
+            <button class="btn btn-sm" id="btnRefreshJournal">↻ Atualizar</button>
+          </div>
+          <div class="filter-bar" style="margin-bottom:8px;">
+            <input type="text" id="jTicker" value="PETR4.SA" style="width:90px;" placeholder="Ticker" />
+            <select id="jDir"><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select>
+            <select id="jSetup">
+              <option value="Tendência + Pullback">Tendência + Pullback</option>
+              <option value="Rompimento Institucional">Rompimento Institucional</option>
+              <option value="Reversão em Suporte">Reversão em Suporte</option>
+              <option value="Pairs / Long-Short">Pairs / Long-Short</option>
+              <option value="Macro / Carry">Macro / Carry</option>
+            </select>
+            <input type="date" id="jEntryDate" />
+            <input type="number" id="jEntryPx" step="any" placeholder="Entrada" style="width:76px;" />
+            <input type="number" id="jStopPx" step="any" placeholder="Stop" style="width:76px;" />
+            <input type="number" id="jTargetPx" step="any" placeholder="Alvo" style="width:76px;" />
+            <input type="number" id="jQty" step="any" value="100" placeholder="Qtd" style="width:65px;" />
+            <select id="jDisc">
+              <option value="SEGUIU_PLANO">✓ Seguiu Plano</option>
+              <option value="FOMO">⚠ FOMO</option>
+              <option value="MOVEU_STOP">⚠ Moveu Stop</option>
+              <option value="SAIDA_PREMATURA">⚠ Saída Prematura</option>
+              <option value="SEM_STOP">✕ Sem Stop</option>
+              <option value="OVERTRADING">⚠ Overtrading</option>
+            </select>
+            <input type="text" id="jThesis" placeholder="Tese / Motivo..." style="width:160px;" />
+            <button class="btn btn-primary btn-sm" id="btnAddJournal">+ Registrar Trade</button>
+          </div>
+
+          <div class="table-wrap" style="max-height:360px;">
+            <table class="dense">
+              <thead>
+                <tr>
+                  <th class="left">Data</th>
+                  <th class="left">Ticker</th>
+                  <th class="left">Setup</th>
+                  <th>Entrada</th>
+                  <th>Stop / Alvo</th>
+                  <th>Saída</th>
+                  <th>R-Mult</th>
+                  <th>MAE / MFE</th>
+                  <th>P&amp;L</th>
+                  <th class="left">Disciplina</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="journalTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Edge by Setup, Discipline Cost & Trader Learning Track -->
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-head"><span class="panel-title">Edge por Setup vs. Custo da Indisciplina</span></div>
+            <div class="grid-2-eq">
+              <div>
+                <div class="muted" style="font-size:10.5px;margin-bottom:4px;font-weight:700;">POR SETUP</div>
+                <table class="dense">
+                  <thead><tr><th class="left">Setup</th><th>N</th><th>Win%</th><th>Avg R</th><th>P&amp;L</th></tr></thead>
+                  <tbody id="journalBySetup"></tbody>
+                </table>
+              </div>
+              <div>
+                <div class="muted" style="font-size:10.5px;margin-bottom:4px;font-weight:700;">POR DISCIPLINA</div>
+                <table class="dense">
+                  <thead><tr><th class="left">Tag</th><th>N</th><th>Win%</th><th>Avg R</th><th>P&amp;L</th></tr></thead>
+                  <tbody id="journalByDisc"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-head"><span class="panel-title">🎓 Trilha de Evolução &amp; Glossário Rápido do Terminal</span></div>
+            <div style="font-size:11.5px;color:#cbd5e1;display:flex;flex-direction:column;gap:6px;">
+              <div><span class="badge badge-live">Nível 1</span> <strong>Sobrevivência:</strong> Sempre cheque o <em>Semáforo Macro</em>, opere a favor da SMA 200 e use a Calculadora de Sizing com risco ≤ 1% no <strong>Simulador Paper</strong>.</div>
+              <div><span class="badge badge-delayed">Nível 2</span> <strong>Consistência:</strong> Use os <em>Presets do Screener</em>, calibre stop por <strong>ATR 14</strong> (1,5x–2x) e evite ativos com correlação &gt; 0,78 na mesma carteira.</div>
+              <div><span class="badge">Nível 3</span> <strong>Visão Macro-Real:</strong> Compare sua curva <strong>TWR</strong> contra o <strong>CDI</strong> e ligue o modo <strong>Real (IPCA)</strong> para saber se está realmente ganhando poder de compra.</div>
+              <div><span class="badge">Nível 4</span> <strong>Mesa Quant:</strong> Combine <strong>RRG</strong> (rotação setorial), <strong>Otimização HRP/CVaR</strong>, <strong>OLS Macro-Fatorial</strong> e <strong>Diário (Expectativa Matemática)</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmdBackdrop">
+    <div class="cmd-box">
+      <input type="text" class="cmd-input" id="cmdInput" placeholder="Digite um ticker (PETR4.SA), comando (IPCA, SCREENER, PAIRS, HRP)..." />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- Local AI Copilot Drawer (CPU-Optimized) -->
+  <aside class="drawer" id="aiDrawer">
+    <div class="drawer-head">
+      <div>
+        <strong style="font-size:13px;">✦ Copiloto Macro-Quant Local</strong>
+        <div class="muted" id="aiEngineStatus" style="font-size:10.5px;">Verificando engine CPU/Ollama...</div>
+      </div>
+      <button class="btn btn-sm" id="btnCloseAi">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button class="btn btn-primary btn-sm" id="btnAiBriefing">⚡ Gerar Briefing Diário</button>
+        <button class="btn btn-sm" id="btnRefreshNotes">↻ Notas BM25</button>
+      </div>
+      <div id="aiChatLog"></div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <input type="text" id="aiQuestion" placeholder="Ex: Quais ativos estão sobrevendidos (RSI < 35)?" style="flex:1;" />
+        <button class="btn btn-blue btn-sm" id="btnSendAi">Enviar</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+      <div class="panel-title" style="margin-bottom:6px;">Notas de Tese & Research Local (Busca BM25 CPU)</div>
+      <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;">
+        <div style="display:flex;gap:5px;">
+          <input type="text" id="noteTicker" placeholder="Ticker (opcional)" style="width:110px;" />
+          <input type="text" id="noteTitle" placeholder="Título da tese..." style="flex:1;" />
+        </div>
+        <textarea id="noteContent" rows="2" placeholder="Anotação, múltiplos, riscos, gatilhos..."></textarea>
+        <button class="btn btn-sm" id="btnSaveNote">+ Salvar Nota Local</button>
+      </div>
+      <input type="text" id="noteSearch" placeholder="Buscar notas via BM25..." style="width:100%;margin-bottom:6px;" />
+      <div id="notesList"></div>
+    </div>
+  </aside>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/market_grid.js"></script>
+  <script src="/static/js/market_charts.js"></script>
+  <script src="/static/js/portfolio_ui.js"></script>
+  <script src="/static/js/screener_quant_ui.js"></script>
+  <script src="/static/js/macro_ai_ui.js"></script>
+  <script src="/static/js/trader_ops_ui.js"></script>
+</body>
+</html>
