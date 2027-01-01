@@ -14,7 +14,9 @@ import {
   Truck,
   TrainFront,
   Anchor,
+  Plane,
 } from 'lucide-react';
+import { playSimSound } from '../engine/sound';
 import {
   issuePublicBond,
   repayPublicBond,
@@ -250,6 +252,7 @@ const EconomyWindow: React.FC<{
               className="hud-btn"
               onClick={() => {
                 issuePublicBond(state, 50000);
+                playSimSound('cash', 0.22);
                 onMutate();
                 onToast('Títulos públicos emitidos: +R$ 50.000 no Tesouro.', 'info');
               }}
@@ -262,6 +265,7 @@ const EconomyWindow: React.FC<{
                 const ok = repayPublicBond(state, 25000);
                 if (!ok) onToast('Caixa insuficiente ou sem dívida para amortizar.', 'error');
                 else {
+                  playSimSound('cash', 0.22);
                   onMutate();
                   onToast('Dívida pública amortizada!', 'success');
                 }
@@ -444,6 +448,7 @@ const LawsWindow: React.FC<{
   onToast: (msg: string, tone?: 'info' | 'error' | 'success') => void;
 }> = ({ state, onClose, onMutate, onToast }) => {
   const applyLawChange = (msg: string) => {
+    playSimSound('gavel', 0.22);
     revalidateAllRoutes(state);
     onMutate();
     onToast(msg, 'info');
@@ -699,7 +704,9 @@ const CompaniesWindow: React.FC<{
           const fleet = state.vehicles.filter((v) => v.companyId === c.id);
           const routes = state.routes.filter((r) => r.companyId === c.id && r.active);
           const icon =
-            c.specialty === 'rail' ? (
+            c.specialty === 'air' ? (
+              <Plane size={15} color={c.color} />
+            ) : c.specialty === 'rail' ? (
               <TrainFront size={15} color={c.color} />
             ) : c.specialty === 'water' ? (
               <Anchor size={15} color={c.color} />
@@ -913,6 +920,7 @@ const RequestsWindow: React.FC<{
                     className="hud-btn"
                     style={{ borderColor: 'rgba(248,113,113,0.4)', color: '#fca5a5' }}
                     onClick={() => {
+                      playSimSound('gavel', 0.2);
                       const res = resolveFundingRequest(state, req.id, false);
                       onMutate();
                       onToast(res.message, 'info');
@@ -928,6 +936,7 @@ const RequestsWindow: React.FC<{
                       color: '#ecfdf5',
                     }}
                     onClick={() => {
+                      playSimSound('gavel', 0.24);
                       const res = resolveFundingRequest(state, req.id, true);
                       onMutate();
                       onToast(res.message, res.ok ? 'success' : 'error');

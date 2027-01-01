@@ -28,11 +28,20 @@ export function inBounds(x: number, y: number, w: number, h: number): boolean {
 }
 
 export function tileHasRoad(tile: Tile): boolean {
-  return tile.road !== 'none' || tile.station === 'bus_terminal' || tile.station === 'freight_terminal';
+  return (
+    tile.road !== 'none' ||
+    tile.station === 'bus_terminal' ||
+    tile.station === 'freight_terminal' ||
+    (tile.isTunnel && tile.tunnelMode === 'road')
+  );
 }
 
 export function tileHasRail(tile: Tile): boolean {
-  return tile.rail !== 'none' || tile.station === 'train_station';
+  return (
+    tile.rail !== 'none' ||
+    tile.station === 'train_station' ||
+    (tile.isTunnel && tile.tunnelMode === 'rail')
+  );
 }
 
 export function tileHasPowerNode(tile: Tile): boolean {
@@ -85,16 +94,33 @@ export function tileHasWaterway(tile: Tile): boolean {
   return tile.terrain === 'water' || tile.station === 'river_port';
 }
 
+/**
+ * Builds a straight aerial flight corridor between two airports (direct line!).
+ */
+export function buildAirFlightPath(start: GridPoint, goal: GridPoint): GridPoint[] {
+  const pts: GridPoint[] = [];
+  const steps = Math.max(8, Math.ceil(Math.hypot(goal.x - start.x, goal.y - start.y)));
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    pts.push({
+      x: start.x + (goal.x - start.x) * t,
+      y: start.y + (goal.y - start.y) * t,
+    });
+  }
+  return pts;
+}
+
 export function findNetworkPath(
   tiles: Tile[][],
   start: GridPoint,
   goal: GridPoint,
-  mode: 'road' | 'rail' | 'water',
+  mode: 'road' | 'rail' | 'water' | 'air',
   options?: {
     isTruck?: boolean;
     laws?: TrafficLaws;
   }
 ): GridPoint[] | null {
+  if (mode === 'air') return buildAirFlightPath(start, goal);
   const h = tiles.length;
   const w = tiles[0].length;
   if (!inBounds(start.x, start.y, w, h) || !inBounds(goal.x, goal.y, w, h)) return null;

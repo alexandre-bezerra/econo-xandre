@@ -23,7 +23,15 @@ interface GameCanvasProps {
   onToast: (msg: string, tone?: 'info' | 'error' | 'success') => void;
 }
 
-const DRAG_TOOLS = new Set<ToolId>(['street', 'highway', 'rail', 'powerline', 'water_pipe', 'bulldoze']);
+const DRAG_TOOLS = new Set<ToolId>([
+  'street',
+  'highway',
+  'rail',
+  'tunnel',
+  'powerline',
+  'water_pipe',
+  'bulldoze',
+]);
 
 export const GameCanvas: React.FC<GameCanvasProps> = ({
   stateRef,
@@ -179,6 +187,12 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
           propsRef.current.onSelect({ kind: 'water_plant', id: tile.waterPlantId });
         } else if (tile.stationId) {
           propsRef.current.onSelect({ kind: 'station', id: tile.stationId });
+        } else if (tile.airportPart !== 'none') {
+          const nearAp = state.stations.find(
+            (s) => s.type === 'airport' && Math.abs(s.x - pt.x) + Math.abs(s.y - pt.y) <= 3
+          );
+          if (nearAp) propsRef.current.onSelect({ kind: 'station', id: nearAp.id });
+          else propsRef.current.onSelect({ kind: 'tile', x: pt.x, y: pt.y });
         } else if (tile.industryId) {
           propsRef.current.onSelect({ kind: 'industry', id: tile.industryId });
         } else if (tile.cityId) {
@@ -268,7 +282,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
     const oldZoom = cameraRef.current.zoom;
     const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    const newZoom = Math.max(0.45, Math.min(2.1, oldZoom * factor));
+    const newZoom = Math.max(0.32, Math.min(1.65, oldZoom * factor));
 
     // Zoom smoothly toward cursor position
     const wx = (px - rect.width / 2) / oldZoom + cameraRef.current.x;

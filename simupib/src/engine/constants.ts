@@ -9,9 +9,9 @@ import {
 } from './types';
 
 export const MAP_SIZE = 44;
-export const TILE_WIDTH = 64;
-export const TILE_HEIGHT = 32;
-export const ELEVATION_STEP = 16;
+export const TILE_WIDTH = 128; // Official Simutrans pak128.Britain HD!
+export const TILE_HEIGHT = 64;
+export const ELEVATION_STEP = 16; // Smooth pak128.Britain half-height slopes!
 export const STATION_CATCHMENT_RADIUS = 5;
 export const POWER_CATCHMENT_RADIUS = 4;
 export const WATER_CATCHMENT_RADIUS = 4;
@@ -35,40 +35,46 @@ export const ERA_META: Record<
 
 export const ERA_VEHICLE_NAMES: Record<VehicleKind, Record<EraId, string>> = {
   bus: {
-    0: 'Büssing Clássico',
-    1: 'Setra S10 Rodoviário',
-    2: 'Ônibus Executivo',
-    3: 'Double-Decker Moderno',
+    0: 'AEC Regent Clássico',
+    1: 'Leyland Atlantean',
+    2: 'Dennis Dart Urbano',
+    3: 'Dennis Enviro400 HD',
   },
   truck: {
-    0: 'Caminhão Madeireiro 1960',
-    1: 'Transportador Pesado',
-    2: 'Baú Logístico',
-    3: 'Bitrem Industrial',
+    0: 'Leyland Comet Carga',
+    1: 'Leyland DAF 65',
+    2: 'DAF LF Logístico',
+    3: 'DAF CF Pesado',
   },
   passenger_train: {
-    0: 'Diesel Regional + Vagões',
-    1: 'Expresso BR-614',
-    2: 'Trem Rápido X2000',
-    3: 'Trem-Bala ICE 3',
+    0: 'BR Class 37 + Mk1',
+    1: 'InterCity 125 HST',
+    2: 'Virgin Pendolino 390',
+    3: 'High Speed Javelin 395',
   },
   freight_train: {
-    0: 'Vapor BR-01 Cargueiro',
-    1: 'Diesel BR-234 Carga',
-    2: 'Locomotiva SD40-2',
-    3: 'Elétrica Pesada 2Ellok',
+    0: 'BR Class 37 Carga',
+    1: 'BR Class 47 Carga',
+    2: 'Class 66 EWS Carga',
+    3: 'Class 66 Expresso',
   },
   ferry: {
-    0: 'Balsa Fluvial Clássica',
-    1: 'Balsa Regional',
+    0: 'Vapor Fluvial Clássico',
+    1: 'Balsa Fluvial Regional',
     2: 'Catamarã Rápido',
     3: 'Ferry-Boat Expresso',
   },
   cargo_ship: {
-    0: 'Rebocador Fluvial 1960',
-    1: 'Graneleiro EnCo',
-    2: 'Porta-Contêiner Fluvial',
+    0: 'Barcaça Diesel 1960',
+    1: 'Graneleiro Fluvial',
+    2: 'Cargueiro Fluvial HD',
     3: 'Navio Logístico Moderno',
+  },
+  airplane: {
+    0: 'Boeing 707 BOAC',
+    1: 'Boeing 747-100 Jumbo',
+    2: 'Supersônico Concorde',
+    3: 'Airbus A320 Moderno',
   },
 };
 
@@ -126,12 +132,14 @@ export const POWER_PLANT_META: Record<
 export const BUILD_COSTS: Record<Exclude<ToolId, 'inspect'>, number> = {
   street: 350,
   highway: 900,
+  tunnel: 2800,
   toll: 2200,
   rail: 1100,
   bus_terminal: 3500,
   freight_terminal: 4500,
   train_station: 8500,
   river_port: 9500,
+  airport: 26000,
   power_plant: 16000,
   powerline: 260,
   water_plant: 13500,
@@ -149,6 +157,7 @@ export const BRIDGE_SURCHARGE = 1400;
 export const MONTHLY_MAINTENANCE = {
   street: 8,
   highway: 22,
+  tunnel: 32,
   toll: 35,
   rail: 18,
   powerline: 4,
@@ -157,6 +166,7 @@ export const MONTHLY_MAINTENANCE = {
   freight_terminal: 85,
   train_station: 160,
   river_port: 140,
+  airport: 340,
   bridge: 25,
 };
 
@@ -180,64 +190,80 @@ export const INDUSTRY_META: Record<
     produces: CargoType | null;
     consumes: CargoType | null;
     rate: number;
+    width: number;
+    height: number;
     color: string;
     accent: string;
     urbanOnly?: boolean;
   }
 > = {
   farm: {
-    label: 'Fazenda & Moinho Rural',
+    label: 'Fazenda Agroindustrial',
     produces: 'grains',
     consumes: null,
     rate: 4.5,
+    width: 2,
+    height: 1,
     color: '#ca8a04',
     accent: '#84cc16',
   },
   mill: {
-    label: 'Indústria de Alimentos',
+    label: 'Moinho & Alimentos',
     produces: 'food',
     consumes: 'grains',
     rate: 4.2,
+    width: 2,
+    height: 1,
     color: '#ea580c',
     accent: '#fde047',
   },
   mine: {
-    label: 'Mineradora',
+    label: 'Mineradora (2×2)',
     produces: 'ore',
     consumes: null,
     rate: 4.4,
+    width: 2,
+    height: 2,
     color: '#57534e',
     accent: '#f97316',
   },
   steelworks: {
-    label: 'Siderúrgica',
+    label: 'Siderúrgica (2×2)',
     produces: 'steel',
     consumes: 'ore',
     rate: 4.0,
+    width: 2,
+    height: 2,
     color: '#334155',
     accent: '#ef4444',
   },
   lumber: {
-    label: 'Florestal & Madeireira',
+    label: 'Serraria Florestal (2×2)',
     produces: 'timber',
     consumes: null,
     rate: 4.0,
+    width: 2,
+    height: 2,
     color: '#78350f',
     accent: '#22c55e',
   },
   factory: {
-    label: 'Montadora & Bens',
+    label: 'Montadora de Bens (2×2)',
     produces: 'goods',
     consumes: 'steel',
     rate: 3.8,
+    width: 2,
+    height: 2,
     color: '#4f46e5',
     accent: '#a855f7',
   },
   market: {
-    label: 'Centro Comercial',
+    label: 'Supermercado & Comércio',
     produces: null,
     consumes: 'food',
     rate: 5.0,
+    width: 1,
+    height: 1,
     color: '#0284c7',
     accent: '#38bdf8',
     urbanOnly: true,
@@ -248,7 +274,7 @@ export const VEHICLE_SPECS: Record<
   VehicleKind,
   {
     label: string;
-    mode: 'road' | 'rail' | 'water';
+    mode: 'road' | 'rail' | 'water' | 'air';
     cost: number;
     capacity: number;
     baseSpeed: number;
@@ -317,6 +343,16 @@ export const VEHICLE_SPECS: Record<
     monthlyUpkeep: 520,
     cars: 1,
   },
+  airplane: {
+    label: 'Aeronave Comercial',
+    mode: 'air',
+    cost: 34000,
+    capacity: 145,
+    baseSpeed: 4.8,
+    fuelPerTile: 4.2,
+    monthlyUpkeep: 1100,
+    cars: 1,
+  },
 };
 
 export const CITY_NAMES = [
@@ -382,6 +418,15 @@ export const TOOL_LIST: Array<{
     tab: 'transport',
   },
   {
+    id: 'tunnel',
+    label: 'Túnel Rodoviário',
+    shortLabel: 'Túnel',
+    cost: BUILD_COSTS.tunnel,
+    hotkey: 't',
+    description: 'Arraste através de morros/colinas para perfurar túnel com portais de alvenaria!',
+    tab: 'transport',
+  },
+  {
     id: 'toll',
     label: 'Praça de Pedágio',
     shortLabel: 'Pedágio',
@@ -433,6 +478,15 @@ export const TOOL_LIST: Array<{
     cost: BUILD_COSTS.river_port,
     hotkey: '9',
     description: 'Construa sobre o rio (junto à margem) para ativar balsas e navios cargueiros!',
+    tab: 'transport',
+  },
+  {
+    id: 'airport',
+    label: 'Aeroporto Público',
+    shortLabel: 'Aeroporto',
+    cost: BUILD_COSTS.airport,
+    hotkey: 'v',
+    description: 'Constrói pista, torre e terminal (3×1) para voos comerciais e turismo aéreo!',
     tab: 'transport',
   },
   {

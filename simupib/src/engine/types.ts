@@ -12,7 +12,8 @@ export type StationType =
   | 'bus_terminal'
   | 'freight_terminal'
   | 'train_station'
-  | 'river_port';
+  | 'river_port'
+  | 'airport';
 
 export type CivicFacilityKind = 'police' | 'fire_station' | 'ibama' | 'sewage_plant';
 
@@ -61,6 +62,10 @@ export interface Tile {
   signalRed: boolean;
   isBridge: boolean;
   bridgeAxis: 'ns' | 'ew' | null;
+  isTunnel: boolean; // underground road/rail bore inside hill
+  tunnelMode: 'none' | 'road' | 'rail';
+  tunnelPortalDir: number | null; // 0..3 hillside portal entrance
+  airportPart: 'none' | 'runway' | 'terminal' | 'tower';
   station: StationType;
   stationId: string | null;
   building: BuildingKind;
@@ -68,6 +73,8 @@ export interface Tile {
   buildingVariant: number;
   cityId: string | null;
   industryId: string | null;
+  industrySubX: number; // multi-tile factory sub-tile X (0..w-1)
+  industrySubY: number; // multi-tile factory sub-tile Y (0..h-1)
   powerPlantId: string | null;
   waterPlantId: string | null;
   civicFacilityId: string | null;
@@ -202,6 +209,8 @@ export interface Industry {
   type: IndustryType;
   x: number;
   y: number;
+  width: number; // multi-tile footprint width (1 or 2)
+  height: number; // multi-tile footprint height (1 or 2)
   cityId: string | null;
   produces: CargoType | null;
   consumes: CargoType | null;
@@ -237,13 +246,14 @@ export type VehicleKind =
   | 'passenger_train'
   | 'freight_train'
   | 'ferry'
-  | 'cargo_ship';
+  | 'cargo_ship'
+  | 'airplane';
 
 export interface Route {
   id: string;
   companyId: string;
   name: string;
-  mode: 'road' | 'rail' | 'water';
+  mode: 'road' | 'rail' | 'water' | 'air';
   cargo: CargoType;
   fromStationId: string;
   toStationId: string;
@@ -270,6 +280,7 @@ export interface Vehicle {
   progress: number;
   x: number;
   y: number;
+  altitude: number; // 0 for ground/water, >0 for flying airplanes!
   facingX: number;
   facingY: number;
   speed: number;
@@ -279,7 +290,26 @@ export interface Vehicle {
   cars: number;
 }
 
-export type CompanySpecialty = 'bus' | 'truck' | 'rail' | 'water' | 'mixed';
+export interface CityCar {
+  id: string;
+  x: number;
+  y: number;
+  path: Array<{ x: number; y: number }>;
+  pathIndex: number;
+  progress: number;
+  facingX: number;
+  facingY: number;
+  speed: number;
+  variant: number; // 0..5 pak128.Britain city cars
+  cityId: string;
+}
+
+export interface DayCycleState {
+  timeOfDay: number; // 0..24 hours (12 = noon, 0 = midnight)
+  mode: 'auto' | 'day' | 'night';
+}
+
+export type CompanySpecialty = 'bus' | 'truck' | 'rail' | 'water' | 'air' | 'mixed';
 
 export interface Company {
   id: string;
@@ -426,12 +456,14 @@ export type ToolId =
   | 'inspect'
   | 'street'
   | 'highway'
+  | 'tunnel'
   | 'toll'
   | 'rail'
   | 'bus_terminal'
   | 'freight_terminal'
   | 'train_station'
   | 'river_port'
+  | 'airport'
   | 'power_plant'
   | 'powerline'
   | 'water_plant'
@@ -488,6 +520,8 @@ export interface GameState {
   companies: Company[];
   routes: Route[];
   vehicles: Vehicle[];
+  cityCars: CityCar[];
+  dayCycle: DayCycleState;
   fiscal: FiscalPolicy;
   monetary: MonetaryPolicy;
   laws: TrafficLaws;

@@ -15,6 +15,7 @@ import {
   Flame,
   Trees,
   Anchor,
+  Plane,
 } from 'lucide-react';
 import {
   CARGO_META,
@@ -184,10 +185,14 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
         ? 'Terminal Rodoviário de Cargas'
         : st.type === 'river_port'
         ? 'Porto Fluvial Público (Balsas & Navios)'
+        : st.type === 'airport'
+        ? 'Aeroporto Regional Público (Voos Comerciais)'
         : 'Estação Ferroviária Mista';
     icon =
       st.type === 'train_station' ? (
         <TrainFront size={16} color="#10b981" />
+      ) : st.type === 'airport' ? (
+        <Plane size={16} color="#818cf8" />
       ) : st.type === 'river_port' ? (
         <Anchor size={16} color="#06b6d4" />
       ) : st.type === 'bus_terminal' ? (
@@ -255,7 +260,9 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
     title = v.modelName;
     subtitle = `${comp?.name ?? 'Empresa Privada'} · ${spec.label}`;
     icon =
-      spec.mode === 'rail' ? (
+      spec.mode === 'air' ? (
+        <Plane size={16} color={comp?.color ?? '#818cf8'} />
+      ) : spec.mode === 'rail' ? (
         <TrainFront size={16} color={comp?.color ?? '#10b981'} />
       ) : spec.mode === 'water' ? (
         <Anchor size={16} color={comp?.color ?? '#06b6d4'} />
@@ -276,7 +283,10 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
           color={CARGO_META[v.cargo].color}
         />
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-          <StatPill label="Velocidade" value={`${Math.round(v.speed * 34)} km/h`} />
+          <StatPill
+            label="Velocidade"
+            value={`${Math.round(v.speed * (v.kind === 'airplane' ? 140 : 34))} km/h`}
+          />
           <StatPill
             label="Lucro Acum."
             value={`R$ ${Math.round(v.totalProfit).toLocaleString('pt-BR')}`}
@@ -429,7 +439,13 @@ export const InspectorCard: React.FC<InspectorCardProps> = ({
         <StatPill
           label="Via"
           value={
-            t.road === 'highway'
+            t.isTunnel
+              ? t.tunnelMode === 'rail'
+                ? 'Túnel Ferroviário'
+                : 'Túnel Rodoviário'
+              : t.airportPart !== 'none'
+              ? 'Aeroporto'
+              : t.road === 'highway'
               ? 'Rodovia'
               : t.road === 'toll'
               ? 'Pedágio'

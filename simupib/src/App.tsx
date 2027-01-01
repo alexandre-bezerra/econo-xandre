@@ -12,8 +12,11 @@ import {
   HandCoins,
   Landmark,
   Layers,
+  Moon,
+  Mountain,
   MousePointer2,
   Pause,
+  Plane,
   Play,
   PlugZap,
   RotateCcw,
@@ -21,11 +24,15 @@ import {
   Scale,
   Shield,
   ShieldAlert,
+  Sun,
+  SunMoon,
   TrainFront,
   Trash2,
   Trees,
   Truck,
   Users,
+  Volume2,
+  VolumeX,
   Vote,
   Wallet,
   Waves,
@@ -38,6 +45,7 @@ import { Minimap } from './components/Minimap';
 import { ERA_META, getEraFromYear, TOOL_LIST } from './engine/constants';
 import { generateWorld } from './engine/mapGen';
 import { advanceHistoricalEra, getMonthLabel, resolveElection } from './engine/simulation';
+import { isSoundEnabled, playSimSound, setSoundEnabled } from './engine/sound';
 import { GameState, OverlayMode, SelectionTarget, ToolId } from './engine/types';
 import { CameraState, tileToWorld } from './renderer/isoRenderer';
 
@@ -57,10 +65,14 @@ function getToolIcon(id: ToolId) {
       return <Truck size={17} color="#f97316" />;
     case 'rail':
       return <TrainFront size={17} color="#94a3b8" />;
+    case 'tunnel':
+      return <Mountain size={17} color="#f59e0b" />;
     case 'train_station':
       return <TrainFront size={17} color="#10b981" />;
     case 'river_port':
       return <Anchor size={17} color="#06b6d4" />;
+    case 'airport':
+      return <Plane size={17} color="#818cf8" />;
     case 'power_plant':
       return <Zap size={17} color="#facc15" />;
     case 'powerline':
@@ -86,9 +98,10 @@ function getToolIcon(id: ToolId) {
 
 export const App: React.FC = () => {
   const stateRef = useRef<GameState>(generateWorld());
-  const cameraRef = useRef<CameraState>({ x: 0, y: 0, zoom: 1.05 });
+  const cameraRef = useRef<CameraState>({ x: 0, y: 0, zoom: 0.72 });
 
   const [syncTick, setSyncTick] = useState(0);
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
   const [activeTool, setActiveTool] = useState<ToolId>('inspect');
   const [dockTab, setDockTab] = useState<'transport' | 'civic'>('transport');
   const [overlay, setOverlay] = useState<OverlayMode>('none');
@@ -153,13 +166,41 @@ export const App: React.FC = () => {
   const latestNews = state.news[0];
 
   const handleNewMap = () => {
+    playSimSound('click', 0.16);
     stateRef.current = generateWorld();
-    cameraRef.current = { x: 0, y: 0, zoom: 1.05 };
+    cameraRef.current = { x: 0, y: 0, zoom: 0.72 };
     setSelection(null);
     setActiveWindow(null);
     forceSync();
-    showToast('Novo mapa gerado! Transportadoras privadas já estão avaliando rotas.', 'success');
+    showToast('Novo mapa HD gerado! Frotas aéreas, ferroviárias e civis ativas.', 'success');
   };
+
+  const cycleDayNightMode = () => {
+    playSimSound('click', 0.16);
+    const dc = stateRef.current.dayCycle;
+    if (dc.mode === 'auto') {
+      dc.mode = 'day';
+      dc.timeOfDay = 12;
+    } else if (dc.mode === 'day') {
+      dc.mode = 'night';
+      dc.timeOfDay = 23.2;
+    } else {
+      dc.mode = 'auto';
+      dc.timeOfDay = 18.2; // start at golden twilight!
+    }
+    forceSync();
+  };
+
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundEnabled(next);
+    setSoundOn(next);
+    if (next) playSimSound('click', 0.18, 0);
+  };
+
+  const clockHour = Math.floor(((state.dayCycle.timeOfDay % 24) + 24) % 24);
+  const clockMin = Math.floor((state.dayCycle.timeOfDay - Math.floor(state.dayCycle.timeOfDay)) * 60);
+  const clockLabel = `${String(clockHour).padStart(2, '0')}:${String(clockMin).padStart(2, '0')}`;
 
   return (
     <div style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden' }}>
@@ -311,6 +352,52 @@ export const App: React.FC = () => {
               </button>
             ))}
           </div>
+
+          <button
+            className="hud-btn"
+            style={{
+              padding: '4px 8px',
+              fontSize: 11,
+              borderColor:
+                state.dayCycle.mode === 'night'
+                  ? 'rgba(129,140,248,0.55)'
+                  : state.dayCycle.mode === 'day'
+                  ? 'rgba(250,204,21,0.45)'
+                  : 'rgba(148,163,184,0.28)',
+              color:
+                state.dayCycle.mode === 'night'
+                  ? '#c7d2fe'
+                  : state.dayCycle.mode === 'day'
+                  ? '#fde047'
+                  : '#e2e8f0',
+            }}
+            title="Alternar Ciclo Dia/Noite (Auto → Dia → Noite)"
+            onClick={cycleDayNightMode}
+          >
+            {state.dayCycle.mode === 'night' ? (
+              <Moon size={12} color="#a5b4fc" />
+            ) : state.dayCycle.mode === 'day' ? (
+              <Sun size={12} color="#facc15" />
+            ) : (
+              <SunMoon size={12} color="#38bdf8" />
+            )}
+            <span className="mono" style={{ fontSize: 10.5 }}>
+              {state.dayCycle.mode === 'night'
+                ? 'Noite'
+                : state.dayCycle.mode === 'day'
+                ? 'Dia'
+                : clockLabel}
+            </span>
+          </button>
+
+          <button
+            className="hud-btn"
+            style={{ padding: '5px 7px' }}
+            title={soundOn ? 'Silenciar efeitos sonoros Simutrans' : 'Ativar efeitos sonoros Simutrans'}
+            onClick={toggleSound}
+          >
+            {soundOn ? <Volume2 size={13} color="#38bdf8" /> : <VolumeX size={13} color="#64748b" />}
+          </button>
 
           <button
             className="hud-btn"

@@ -19,8 +19,22 @@ import {
   tileHasRoad,
   tileHasWaterNode,
 } from '../engine/pathfinding';
-import { GameState, OverlayMode, SelectionTarget, Tile, ToolId, Vehicle } from '../engine/types';
-import { drawPakSprite, getLoadedPak64, LoadedAtlas, Pak64Assets } from './pakLoader';
+import {
+  CityCar,
+  GameState,
+  OverlayMode,
+  SelectionTarget,
+  Tile,
+  ToolId,
+  Vehicle,
+} from '../engine/types';
+import {
+  drawPakNightSprite,
+  drawPakSprite,
+  getLoadedPak,
+  LoadedAtlas,
+  PakAssets,
+} from './pakLoader';
 
 export interface CameraState {
   x: number;
@@ -132,11 +146,12 @@ export function pickVehicleAtScreen(
   canvasH: number
 ): Vehicle | null {
   let best: Vehicle | null = null;
-  let bestDist = 22;
+  let bestDist = 28;
   for (const v of state.vehicles) {
     const h = sampleHeightAt(state, v.x, v.y);
     const w = tileToWorld(v.x, v.y, h);
-    const s = worldToScreen(w.sx, w.sy + HH - 6, camera, canvasW, canvasH);
+    const altOffset = v.kind === 'airplane' ? v.altitude : 0;
+    const s = worldToScreen(w.sx, w.sy + HH - 10 - altOffset, camera, canvasW, canvasH);
     const d = Math.hypot(s.x - px, s.y - py);
     if (d < bestDist) {
       bestDist = d;
@@ -152,7 +167,7 @@ function drawIsoDiamond(
   cy: number,
   fill: string,
   stroke?: string,
-  lineWidth = 0.8
+  lineWidth = 1.0
 ): void {
   ctx.beginPath();
   ctx.moveTo(cx, cy);
@@ -218,18 +233,61 @@ function vectorToSimDir(dx: number, dy: number): number {
 function rightHandLaneOffset(dx: number, dy: number): { ox: number; oy: number } {
   const sx = Math.sign(dx);
   const sy = Math.sign(dy);
-  if (sx > 0 && sy === 0) return { ox: -4, oy: 2 };
-  if (sx < 0 && sy === 0) return { ox: 4, oy: -2 };
-  if (sx === 0 && sy > 0) return { ox: -4, oy: -2 };
-  if (sx === 0 && sy < 0) return { ox: 4, oy: 2 };
+  // Scaled 2x for 128x64 HD pak128.Britain roads
+  if (sx > 0 && sy === 0) return { ox: -8, oy: 4 };
+  if (sx < 0 && sy === 0) return { ox: 8, oy: -4 };
+  if (sx === 0 && sy > 0) return { ox: -8, oy: -4 };
+  if (sx === 0 && sy < 0) return { ox: 8, oy: 4 };
   return { ox: 0, oy: 0 };
 }
 
-interface FrontOverlayItem {
+function computeDayLighting(timeOfDay: number): { nightFactor: number; sunsetFactor: number } {
+  const h = ((timeOfDay % 24) + 24) % 24;
+  let nightFactor = 0;
+  if (h >= 20.5 || h < 4.8) {
+    nightFactor = 1;
+  } else if (h >= 17.5 && h < 20.5) {
+    nightFactor = (h - 17.5) / 3.0;
+  } else if (h >= 4.8 && h < 7.5) {
+    nightFactor = 1 - (h - 4.8) / 2.7;
+  }
+  const duskBell = Math.exp(-Math.pow((h - 18.6) / 1.1, 2));
+  const dawnBell = Math.exp(-Math.pow((h - 6.0) / 1.0, 2));
+  const sunsetFactor = Math.max(duskBell, dawnBell * 0.78);
+  return { nightFactor, sunsetFactor };
+}
+
+function isInsideUndergroundTunnel(state: GameState, fx: number, fy: number): boolean {
+  const tx = Math.max(0, Math.min(state.mapWidth - 1, Math.round(fx)));
+  const ty = Math.max(0, Math.min(state.mapHeight - 1, Math.round(fy)));
+  const tile = state.tiles[ty][tx];
+  return tile.isTunnel && tile.tunnelPortalDir === null;
+}
+
+interface SpriteDrawItem {
   atlas: LoadedAtlas;
   key: string;
   sx: number;
   sy: number;
+  dx?: number;
+  dy?: number;
+}
+
+function drawWithNight(
+  ctx: CanvasRenderingContext2D,
+  atlas: LoadedAtlas,
+  key: string,
+  sx: number,
+  sy: number,
+  nightGlowQueue: SpriteDrawItem[] | null,
+  dx = 0,
+  dy = 0
+): boolean {
+  const ok = drawPakSprite(ctx, atlas, key, sx, sy, dx, dy);
+  if (ok && nightGlowQueue && atlas.nightImage) {
+    nightGlowQueue.push({ atlas, key, sx, sy, dx, dy });
+  }
+  return ok;
 }
 
 export function renderIsometricWorld(
@@ -240,16 +298,21 @@ export function renderIsometricWorld(
   opts: RenderOptions
 ): void {
   const { camera, hoverTile, dragPath, activeTool, overlay, selection, timeSec } = opts;
-  const pak = getLoadedPak64();
+  const pak = getLoadedPak();
 
-  ctx.fillStyle = '#0d1522';
+  const { nightFactor, sunsetFactor } = computeDayLighting(state.dayCycle.timeOfDay);
+  ctx.fillStyle = nightFactor > 0.5 ? '#060c1c' : '#0d1522';
   ctx.fillRect(0, 0, canvasW, canvasH);
 
   if (!pak) {
     ctx.fillStyle = '#94a3b8';
     ctx.font = '600 14px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Carregando gráficos oficiais Simutrans pak64...', canvasW / 2, canvasH / 2);
+    ctx.fillText(
+      'Carregando gráficos HD Simutrans pak128.Britain...',
+      canvasW / 2,
+      canvasH / 2
+    );
     return;
   }
 
@@ -264,15 +327,29 @@ export function renderIsometricWorld(
   const windFrame = Math.floor(timeSec * 8) % 6;
   const showAllWaterPipes =
     overlay === 'water' || activeTool === 'water_pipe' || activeTool === 'water_plant';
+  const collectNightGlow = nightFactor > 0.04;
+  const nightGlowQueue: SpriteDrawItem[] | null = collectNightGlow ? [] : null;
+  const runwayBeacons: Array<{ sx: number; sy: number; phase: number }> = [];
+  const lightPools: Array<{ sx: number; sy: number; r: number; color: string }> = [];
 
   const dragSet = new Set<string>();
   for (const p of dragPath) dragSet.add(`${p.x},${p.y}`);
 
-  // Group vehicles by rounded depth and sort within each bucket by exact (x + y)
+  // Group ground/water vehicles + civilian city cars by rounded depth; separate airplanes into Sky Layer!
   const vehiclesByDepth = new Map<number, Vehicle[]>();
+  const carsByDepth = new Map<number, CityCar[]>();
+  const airplanes: Vehicle[] = [];
   const trains: Vehicle[] = [];
+
   for (const v of state.vehicles) {
-    const depth = Math.max(0, Math.min(state.mapWidth + state.mapHeight - 2, Math.floor(v.x + v.y + 0.5)));
+    if (v.kind === 'airplane') {
+      airplanes.push(v);
+      continue;
+    }
+    const depth = Math.max(
+      0,
+      Math.min(state.mapWidth + state.mapHeight - 2, Math.floor(v.x + v.y + 0.5))
+    );
     const list = vehiclesByDepth.get(depth);
     if (list) list.push(v);
     else vehiclesByDepth.set(depth, [v]);
@@ -282,7 +359,20 @@ export function renderIsometricWorld(
     if (list.length > 1) list.sort((a, b) => a.x + a.y - (b.x + b.y));
   }
 
-  const pad = 160;
+  for (const car of state.cityCars) {
+    const depth = Math.max(
+      0,
+      Math.min(state.mapWidth + state.mapHeight - 2, Math.floor(car.x + car.y + 0.5))
+    );
+    const list = carsByDepth.get(depth);
+    if (list) list.push(car);
+    else carsByDepth.set(depth, [car]);
+  }
+  for (const list of carsByDepth.values()) {
+    if (list.length > 1) list.sort((a, b) => a.x + a.y - (b.x + b.y));
+  }
+
+  const pad = 260;
   const minWx = camera.x - canvasW / (2 * camera.zoom) - pad;
   const maxWx = camera.x + canvasW / (2 * camera.zoom) + pad;
   const minWy = camera.y - canvasH / (2 * camera.zoom) - pad;
@@ -292,9 +382,9 @@ export function renderIsometricWorld(
   const h = state.mapHeight;
 
   // ============================================================================
-  // PASS 1: ALL TERRAIN, WATER, OVERLAYS, WATER PIPES, ROADS, RAIL BEDS & BRIDGES-BACK
+  // PASS 1: ALL TERRAIN, WATER, OVERLAYS, WATER PIPES, RUNWAYS, ROADS, RAIL BEDS & BRIDGES-BACK
   // Because ALL ground & way surfaces are rendered completely in Pass 1,
-  // vehicles in Pass 2 are GUARANTEED to NEVER flicker or be clipped by the tile ahead!
+  // vehicles & city cars in Pass 2 NEVER flicker or get clipped by adjacent tiles!
   // ============================================================================
   for (let depth = 0; depth <= w + h - 2; depth++) {
     const xStart = Math.max(0, depth - (h - 1));
@@ -333,46 +423,83 @@ export function renderIsometricWorld(
         drawTileOverlay(ctx, state, tile, sx, sy, overlay);
       }
 
-      // 1C. Treated Water Distribution Pipelines (full glowing network in water mode/tool; subtle rural pipes in normal view)
+      // 1C. Treated Water Distribution Pipelines
       if (tile.waterPipe) {
         const showPipe =
           showAllWaterPipes ||
-          (tile.road === 'none' && tile.rail === 'none' && tile.building === 'none' && tile.station === 'none');
+          (tile.road === 'none' &&
+            tile.rail === 'none' &&
+            tile.building === 'none' &&
+            tile.station === 'none' &&
+            tile.airportPart === 'none');
         if (showPipe) {
           drawWaterPipeSegment(ctx, state, tile, sx, sy, showAllWaterPipes);
         }
       }
 
-      // 1D. Flat Road, Rail Beds & Bridge Decks (Back layer only)
-      if (tile.isBridge) {
+      // 1D. Airport Runway Surface
+      if (tile.airportPart === 'runway') {
+        drawWithNight(ctx, pak.ways, 'runway_r10', sx, sy, nightGlowQueue);
+        if (collectNightGlow) {
+          runwayBeacons.push({ sx, sy, phase: (x + y) * 0.7 });
+        }
+      }
+
+      // 1E. Underground Tunnel Bore Indicator (interior tiles stay covered by hillside!)
+      if (tile.isTunnel && tile.tunnelPortalDir === null) {
+        drawUndergroundTunnelHint(
+          ctx,
+          state,
+          tile,
+          sx,
+          sy,
+          activeTool === 'tunnel' || overlay === 'logistics'
+        );
+      } else if (tile.isBridge) {
+        // 1F. Bridge Back Deck
         const bridgePos = tileToWorld(x, y, 1);
         const axisIdx = tile.bridgeAxis === 'ew' ? 1 : 0;
         if (tile.rail !== 'none') {
-          drawPakSprite(ctx, pak.ways, `bridge_rail_b${axisIdx}`, bridgePos.sx, bridgePos.sy);
+          drawWithNight(
+            ctx,
+            pak.ways,
+            `bridge_rail_b${axisIdx}`,
+            bridgePos.sx,
+            bridgePos.sy,
+            nightGlowQueue
+          );
         } else if (tile.road !== 'none') {
           const brKey = era === 0 ? 'bridge_classic_road' : 'bridge_road';
-          drawPakSprite(ctx, pak.ways, `${brKey}_b${axisIdx}`, bridgePos.sx, bridgePos.sy);
+          drawWithNight(
+            ctx,
+            pak.ways,
+            `${brKey}_b${axisIdx}`,
+            bridgePos.sx,
+            bridgePos.sy,
+            nightGlowQueue
+          );
         }
       } else {
+        // 1G. Surface Roads, Rail Beds & Level Crossings
         const isCrossing = tile.road !== 'none' && tile.rail !== 'none' && tile.station === 'none';
         if (isCrossing) {
           const roadRibi = getWayRibi(state, x, y, 'road');
           const roadStyle = tile.road === 'highway' ? 'highway' : 'city_road';
           const railStyle = era === 0 ? 'rail_wood' : 'rail_concrete';
           const roadEW = (roadRibi & 10) !== 0 && (roadRibi & 5) === 0;
-          drawPakSprite(ctx, pak.ways, `${roadStyle}_r${roadEW ? 10 : 5}`, sx, sy);
-          drawPakSprite(ctx, pak.ways, `${railStyle}_r${roadEW ? 5 : 10}`, sx, sy);
+          drawWithNight(ctx, pak.ways, `${roadStyle}_r${roadEW ? 10 : 5}`, sx, sy, nightGlowQueue);
+          drawWithNight(ctx, pak.ways, `${railStyle}_r${roadEW ? 5 : 10}`, sx, sy, nightGlowQueue);
         } else {
           if (tile.road !== 'none' && tile.station !== 'freight_terminal') {
-            drawPakRoadSurface(ctx, state, pak, tile, sx, sy, era);
+            drawPakRoadSurface(ctx, state, pak, tile, sx, sy, era, nightGlowQueue);
           }
           if (tile.rail !== 'none') {
-            drawPakRailSurface(ctx, state, pak, tile, sx, sy, era);
+            drawPakRailSurface(ctx, state, pak, tile, sx, sy, era, nightGlowQueue);
           }
         }
       }
 
-      // 1E. Hover / Drag / Selection tile highlight (on the ground surface)
+      // 1H. Hover / Drag / Selection tile highlight
       const isDrag = dragSet.has(`${x},${y}`);
       const isHover = hoverTile?.x === x && hoverTile?.y === y;
       const isSelectedTile = selection?.kind === 'tile' && selection.x === x && selection.y === y;
@@ -381,17 +508,28 @@ export function renderIsometricWorld(
         const col =
           activeTool === 'powerline'
             ? 'rgba(250, 204, 21, 0.34)'
+            : activeTool === 'tunnel'
+            ? 'rgba(245, 158, 11, 0.38)'
             : activeTool === 'water_pipe'
             ? 'rgba(56, 189, 248, 0.38)'
             : 'rgba(56, 189, 248, 0.32)';
-        const stCol = activeTool === 'powerline' ? '#facc15' : '#38bdf8';
-        drawIsoDiamond(ctx, sx, sy, col, stCol, 1.6);
+        const stCol =
+          activeTool === 'powerline'
+            ? '#facc15'
+            : activeTool === 'tunnel'
+            ? '#f59e0b'
+            : '#38bdf8';
+        drawIsoDiamond(ctx, sx, sy, col, stCol, 2.0);
       } else if (isHover) {
         const hoverCol =
           activeTool === 'bulldoze'
             ? 'rgba(248, 113, 113, 0.36)'
             : activeTool === 'subsidize_industry'
             ? 'rgba(192, 132, 252, 0.36)'
+            : activeTool === 'tunnel'
+            ? 'rgba(245, 158, 11, 0.36)'
+            : activeTool === 'airport'
+            ? 'rgba(99, 102, 241, 0.36)'
             : activeTool === 'water_plant' || activeTool === 'water_pipe'
             ? 'rgba(56, 189, 248, 0.35)'
             : 'rgba(250, 204, 21, 0.28)';
@@ -400,24 +538,44 @@ export function renderIsometricWorld(
             ? '#f87171'
             : activeTool === 'subsidize_industry'
             ? '#c084fc'
+            : activeTool === 'tunnel'
+            ? '#f59e0b'
+            : activeTool === 'airport'
+            ? '#818cf8'
             : activeTool === 'water_plant' || activeTool === 'water_pipe'
             ? '#38bdf8'
             : '#facc15';
-        drawIsoDiamond(ctx, sx, sy, hoverCol, strokeCol, 1.6);
+        drawIsoDiamond(ctx, sx, sy, hoverCol, strokeCol, 2.0);
       } else if (isSelectedTile) {
-        drawIsoDiamond(ctx, sx, sy, 'rgba(56, 189, 248, 0.2)', '#38bdf8', 1.6);
+        drawIsoDiamond(ctx, sx, sy, 'rgba(56, 189, 248, 0.2)', '#38bdf8', 2.0);
+      }
+    }
+  }
+
+  // Airport 3x2 placement footprint preview
+  if (hoverTile && activeTool === 'airport') {
+    for (let oy = 0; oy < 2; oy++) {
+      for (let ox = 0; ox < 3; ox++) {
+        const tx = hoverTile.x + ox;
+        const ty = hoverTile.y + oy;
+        if (!inBounds(tx, ty, w, h)) continue;
+        const t = state.tiles[ty][tx];
+        const { sx, sy } = tileToWorld(tx, ty, t.elevation);
+        const fill =
+          oy === 0 ? 'rgba(99, 102, 241, 0.32)' : 'rgba(56, 189, 248, 0.28)';
+        const stroke = oy === 0 ? '#818cf8' : '#38bdf8';
+        drawIsoDiamond(ctx, sx, sy, fill, stroke, 1.8);
       }
     }
   }
 
   // ============================================================================
-  // PASS 2: DEPTH-SORTED VERTICAL STRUCTURES, VEHICLES & FRONT CANOPIES/TRUSSES
-  // Vehicles ALWAYS render cleanly on top of Pass-1 roads & rails with ZERO flicker!
+  // PASS 2: DEPTH-SORTED VERTICAL STRUCTURES, TUNNEL PORTALS, VEHICLES, CITY CARS & FRONT LAYERS
   // ============================================================================
   for (let depth = 0; depth <= w + h - 2; depth++) {
     const xStart = Math.max(0, depth - (h - 1));
     const xEnd = Math.min(w - 1, depth);
-    const frontQueue: FrontOverlayItem[] = [];
+    const frontQueue: SpriteDrawItem[] = [];
 
     for (let x = xStart; x <= xEnd; x++) {
       const y = depth - x;
@@ -426,17 +584,43 @@ export function renderIsometricWorld(
 
       if (sx < minWx || sx > maxWx || sy < minWy || sy > maxWy) continue;
 
-      // 2A. Vertical way props (catenary, signals, traffic lights, toll gates, crossing back, bridge front)
-      if (tile.isBridge) {
+      // 2A. Tunnel Portals, Bridge Front Trusses, Crossings, Catenary, Signals & Traffic Lights
+      if (tile.isTunnel && tile.tunnelPortalDir !== null) {
+        const prefix = tile.tunnelMode === 'rail' ? 'tunnel_rail' : 'tunnel_road';
+        drawWithNight(
+          ctx,
+          pak.ways,
+          `${prefix}_b${tile.tunnelPortalDir}`,
+          sx,
+          sy,
+          nightGlowQueue
+        );
+        frontQueue.push({
+          atlas: pak.ways,
+          key: `${prefix}_f${tile.tunnelPortalDir}`,
+          sx,
+          sy,
+        });
+      } else if (tile.isBridge) {
         const bridgePos = tileToWorld(x, y, 1);
         const axisIdx = tile.bridgeAxis === 'ew' ? 1 : 0;
         if (tile.rail !== 'none') {
-          frontQueue.push({ atlas: pak.ways, key: `bridge_rail_f${axisIdx}`, sx: bridgePos.sx, sy: bridgePos.sy });
+          frontQueue.push({
+            atlas: pak.ways,
+            key: `bridge_rail_f${axisIdx}`,
+            sx: bridgePos.sx,
+            sy: bridgePos.sy,
+          });
         } else if (tile.road !== 'none') {
           const brKey = era === 0 ? 'bridge_classic_road' : 'bridge_road';
-          frontQueue.push({ atlas: pak.ways, key: `${brKey}_f${axisIdx}`, sx: bridgePos.sx, sy: bridgePos.sy });
+          frontQueue.push({
+            atlas: pak.ways,
+            key: `${brKey}_f${axisIdx}`,
+            sx: bridgePos.sx,
+            sy: bridgePos.sy,
+          });
         }
-      } else {
+      } else if (!tile.isTunnel) {
         const isCrossing = tile.road !== 'none' && tile.rail !== 'none' && tile.station === 'none';
         if (isCrossing) {
           const railRibi = getWayRibi(state, x, y, 'rail');
@@ -447,7 +631,14 @@ export function renderIsometricWorld(
           }
           const trainNear = trains.some((tr) => Math.abs(tr.x - x) + Math.abs(tr.y - y) < 2.6);
           const dirIdx = (railRibi & 10) !== 0 ? 1 : 0;
-          drawPakSprite(ctx, pak.ways, trainNear ? `crossing_${4 + dirIdx}` : `crossing_${dirIdx}`, sx, sy);
+          drawWithNight(
+            ctx,
+            pak.ways,
+            trainNear ? `crossing_${4 + dirIdx}` : `crossing_${dirIdx}`,
+            sx,
+            sy,
+            nightGlowQueue
+          );
           frontQueue.push({
             atlas: pak.ways,
             key: trainNear ? `crossing_${6 + dirIdx}` : `crossing_${2 + dirIdx}`,
@@ -456,43 +647,52 @@ export function renderIsometricWorld(
           });
         } else {
           if (tile.road !== 'none' && tile.station !== 'freight_terminal') {
-            drawPakRoadProps(ctx, state, pak, tile, sx, sy);
+            drawPakRoadProps(ctx, state, pak, tile, sx, sy, nightGlowQueue);
+            if (collectNightGlow && tile.cityId !== null && (x + y) % 2 === 0) {
+              lightPools.push({ sx, sy: sy + HH, r: 28, color: 'rgba(255, 214, 110, 0.24)' });
+            }
           }
           if (tile.rail !== 'none') {
-            drawPakRailProps(ctx, state, pak, tile, sx, sy);
+            drawPakRailProps(ctx, state, pak, tile, sx, sy, nightGlowQueue);
           }
         }
       }
 
-      // 2B. Stations, Power/Water Plants, Civic Agencies, Buildings, Industries, Trees
-      if (tile.station !== 'none') {
-        drawPakStation(ctx, state, pak, tile, sx, sy, era, frontQueue);
+      // 2B. Airport Buildings, Stations, Utilities, Civic Agencies, Multi-Tile Industries, Buildings & Trees
+      if (tile.airportPart === 'tower') {
+        drawWithNight(ctx, pak.buildings, 'airport_tower', sx, sy, nightGlowQueue);
+      } else if (tile.airportPart === 'terminal') {
+        drawWithNight(ctx, pak.buildings, 'airport_terminal', sx, sy, nightGlowQueue);
+      } else if (tile.station !== 'none' && tile.station !== 'airport') {
+        drawPakStation(ctx, state, pak, tile, sx, sy, era, frontQueue, nightGlowQueue);
       } else if (tile.building === 'power_plant' && tile.powerPlantId) {
-        drawPakPowerPlant(ctx, state, pak, tile, sx, sy, windFrame, timeSec);
+        drawPakPowerPlant(ctx, state, pak, tile, sx, sy, windFrame, timeSec, nightGlowQueue);
       } else if (tile.building === 'water_plant' && tile.waterPlantId) {
-        drawPakWaterPlant(ctx, state, pak, tile, sx, sy);
+        drawPakWaterPlant(ctx, state, pak, tile, sx, sy, nightGlowQueue);
       } else if (tile.building === 'civic' && tile.civicFacilityId) {
-        drawPakCivicFacility(ctx, state, pak, tile, sx, sy);
+        drawPakCivicFacility(ctx, state, pak, tile, sx, sy, nightGlowQueue);
       } else if (tile.building === 'border_customs') {
-        drawPakSprite(ctx, pak.buildings, 'border_customs', sx, sy);
+        drawWithNight(ctx, pak.buildings, 'border_customs', sx, sy, nightGlowQueue);
       } else if (tile.building === 'industry' && tile.industryId) {
-        drawPakIndustry(ctx, state, pak, tile, sx, sy, timeSec);
+        drawPakIndustry(ctx, state, pak, tile, sx, sy, timeSec, nightGlowQueue);
       } else if (tile.building !== 'none') {
-        drawPakUrbanBuilding(ctx, pak, tile, sx, sy, era);
+        drawPakUrbanBuilding(ctx, pak, tile, sx, sy, era, nightGlowQueue);
       } else if (
         tile.terrain === 'forest' &&
         tile.road === 'none' &&
         tile.rail === 'none' &&
+        tile.airportPart === 'none' &&
+        !tile.isTunnel &&
         tile.slopeMask === 0
       ) {
-        const tIdx = tile.treeSeed % 6;
+        const tIdx = tile.treeSeed % 2;
         drawPakSprite(ctx, pak.buildings, `tree_${tIdx}`, sx, sy);
         if ((tile.treeSeed & 1) === 1 && !tile.powerline) {
-          drawPakSprite(ctx, pak.buildings, `tree_${(tIdx + 2) % 6}`, sx, sy, -10, -4);
+          drawPakSprite(ctx, pak.buildings, `tree_${(tIdx + 1) % 2}`, sx, sy, -18, -7);
         }
       }
 
-      // 2C. Overhead High-Voltage Powerlines (queued in front)
+      // 2C. Overhead High-Voltage Powerlines
       if (tile.powerline) {
         const pRibi = getWayRibi(state, x, y, 'power');
         if (tile.terrain === 'water') {
@@ -516,7 +716,14 @@ export function renderIsometricWorld(
       }
     }
 
-    // 2D. Vehicles at this depth (100% on top of roads/rails, zero flickering!)
+    // 2D. Civilian City Cars & Commercial Fleet Vehicles at this depth (zero flicker!)
+    const depthCars = carsByDepth.get(depth);
+    if (depthCars) {
+      for (const car of depthCars) {
+        drawPakCityCar(ctx, state, pak, car, nightGlowQueue);
+      }
+    }
+
     const depthVehicles = vehiclesByDepth.get(depth);
     if (depthVehicles) {
       for (const v of depthVehicles) {
@@ -525,24 +732,127 @@ export function renderIsometricWorld(
           state,
           pak,
           v,
-          selection?.kind === 'vehicle' && selection.id === v.id
+          selection?.kind === 'vehicle' && selection.id === v.id,
+          nightGlowQueue
         );
       }
     }
 
-    // 2E. Front canopies, bridge trusses, depot front fences, crossing gates & overhead powerlines
+    // 2E. Front canopies, tunnel front portals, bridge trusses, crossing gates & overhead powerlines
     for (const item of frontQueue) {
-      drawPakSprite(ctx, item.atlas, item.key, item.sx, item.sy);
+      drawWithNight(ctx, item.atlas, item.key, item.sx, item.sy, nightGlowQueue, item.dx ?? 0, item.dy ?? 0);
     }
   }
 
-  // Catchment preview when placing stations, power, water, or civic agencies
+  // ============================================================================
+  // PASS 3: SKY LAYER — FLYING AIRPLANES + GROUND SHADOWS
+  // Always soar cleanly over hills, bridges, powerlines & skyscrapers!
+  // ============================================================================
+  airplanes.sort((a, b) => a.x + a.y - (b.x + b.y));
+  for (const plane of airplanes) {
+    drawPakAirplane(
+      ctx,
+      state,
+      pak,
+      plane,
+      selection?.kind === 'vehicle' && selection.id === plane.id,
+      nightGlowQueue
+    );
+  }
+
+  // ============================================================================
+  // PASS 4: DAY/NIGHT ATMOSPHERIC TINT + EMISSIVE NIGHT GLOW LAYER
+  // ============================================================================
+  if (sunsetFactor > 0.02 || nightFactor > 0.02) {
+    ctx.save();
+    ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+    if (sunsetFactor > 0.02) {
+      ctx.fillStyle = `rgba(249, 115, 22, ${(sunsetFactor * 0.16).toFixed(3)})`;
+      ctx.fillRect(0, 0, canvasW, canvasH);
+    }
+    if (nightFactor > 0.02) {
+      ctx.fillStyle = `rgba(5, 13, 38, ${(nightFactor * 0.56).toFixed(3)})`;
+      ctx.fillRect(0, 0, canvasW, canvasH);
+    }
+    ctx.restore();
+
+    if (nightGlowQueue && nightGlowQueue.length > 0) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, nightFactor * 1.15);
+      for (const item of nightGlowQueue) {
+        drawPakNightSprite(
+          ctx,
+          item.atlas,
+          item.key,
+          item.sx,
+          item.sy,
+          item.dx ?? 0,
+          item.dy ?? 0
+        );
+      }
+
+      // Soft warm streetlamp, headlight & airport runway glow at night
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (const lp of lightPools) {
+        const grad = ctx.createRadialGradient(lp.sx, lp.sy, 2, lp.sx, lp.sy, lp.r);
+        grad.addColorStop(0, lp.color);
+        grad.addColorStop(1, 'rgba(255, 200, 90, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(lp.sx, lp.sy, lp.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Subtle headlight pools for active road vehicles & civilian city cars
+      for (const car of state.cityCars) {
+        if (isInsideUndergroundTunnel(state, car.x, car.y)) continue;
+        const hVal = sampleHeightAt(state, car.x, car.y);
+        const { sx, sy } = tileToWorld(car.x, car.y, hVal);
+        const lane = rightHandLaneOffset(car.facingX, car.facingY);
+        ctx.fillStyle = `rgba(255, 245, 165, ${(0.34 * nightFactor).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sx + lane.ox + car.facingX * 10, sy + HH + lane.oy + car.facingY * 5, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Blinking aircraft wingtip navigation strobes
+      for (const plane of airplanes) {
+        const hVal = sampleHeightAt(state, plane.x, plane.y);
+        const { sx, sy } = tileToWorld(plane.x, plane.y, hVal);
+        const blink = Math.sin(timeSec * 8 + plane.x) > 0.2;
+        if (blink) {
+          ctx.fillStyle = 'rgba(248, 113, 113, 0.9)';
+          ctx.beginPath();
+          ctx.arc(sx - 14, sy + HH - 12 - plane.altitude, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = 'rgba(74, 222, 128, 0.9)';
+          ctx.beginPath();
+          ctx.arc(sx + 14, sy + HH - 12 - plane.altitude, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // Subtle animated airport runway edge beacons at night
+      for (const b of runwayBeacons) {
+        const pulse = 0.55 + 0.45 * Math.sin(timeSec * 4.5 + b.phase);
+        ctx.fillStyle = `rgba(250, 204, 21, ${(pulse * nightFactor).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(b.sx - 24, b.sy + HH - 12, 2.8, 0, Math.PI * 2);
+        ctx.arc(b.sx + 24, b.sy + HH + 12, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // Catchment preview when placing stations, airport, power, water, or civic agencies
   if (
     hoverTile &&
     (activeTool === 'bus_terminal' ||
       activeTool === 'freight_terminal' ||
       activeTool === 'train_station' ||
       activeTool === 'river_port' ||
+      activeTool === 'airport' ||
       activeTool === 'power_plant' ||
       activeTool === 'powerline' ||
       activeTool === 'water_plant' ||
@@ -565,16 +875,22 @@ export function renderIsometricWorld(
       ? POWER_CATCHMENT_RADIUS
       : isWater
       ? WATER_CATCHMENT_RADIUS
+      : activeTool === 'airport'
+      ? STATION_CATCHMENT_RADIUS + 3
       : STATION_CATCHMENT_RADIUS;
     const stroke = isCivic
       ? CIVIC_META[activeTool].color
       : isPower
       ? 'rgba(250, 204, 21, 0.45)'
+      : activeTool === 'airport'
+      ? 'rgba(129, 140, 248, 0.5)'
       : 'rgba(56, 189, 248, 0.45)';
     const fill = isCivic
       ? `${CIVIC_META[activeTool].color}33`
       : isPower
       ? 'rgba(250, 204, 21, 0.18)'
+      : activeTool === 'airport'
+      ? 'rgba(99, 102, 241, 0.16)'
       : 'rgba(56, 189, 248, 0.2)';
     drawCatchmentPreview(ctx, state, hoverTile.x, hoverTile.y, radius, fill, stroke);
   }
@@ -583,7 +899,9 @@ export function renderIsometricWorld(
     drawActiveRoutePaths(ctx, state, selection?.kind === 'vehicle' ? selection.id : null);
   }
 
-  // City Nameplates (with Power ⚡ and Water 💧 status!)
+  // ============================================================================
+  // PASS 5: WORLD-SPACE LABELS, BADGES & FLOATING POPUPS (Crisp above night lighting)
+  // ============================================================================
   ctx.imageSmoothingEnabled = true;
   for (const city of state.cities) {
     const t = state.tiles[city.centerY][city.centerX];
@@ -597,7 +915,7 @@ export function renderIsometricWorld(
       city.powered,
       city.watered,
       sx,
-      sy - 42,
+      sy - 62,
       isSel
     );
   }
@@ -609,7 +927,7 @@ export function renderIsometricWorld(
     const t = state.tiles[gy][gx];
     const { sx, sy } = tileToWorld(gx, gy, t.elevation);
     const isSel = selection?.kind === 'border';
-    drawBorderLabel(ctx, sx, sy - 48, state.external.tradeBalance, isSel);
+    drawBorderLabel(ctx, sx, sy - 68, state.external.tradeBalance, isSel);
   }
 
   // Station waiting badges
@@ -625,7 +943,7 @@ export function renderIsometricWorld(
       st.waiting.goods +
       st.waiting.timber;
     if (totalWait >= 6 || (selection?.kind === 'station' && selection.id === st.id)) {
-      drawStationWaitBadge(ctx, sx, sy - 24, Math.round(totalWait), st.type);
+      drawStationWaitBadge(ctx, sx, sy - 38, Math.round(totalWait), st.type);
     }
   }
 
@@ -637,12 +955,12 @@ export function renderIsometricWorld(
     const alpha = p < 0.2 ? p / 0.2 : 1 - (p - 0.2) / 0.8;
     ctx.save();
     ctx.globalAlpha = Math.max(0, alpha);
-    ctx.font = '700 11px "JetBrains Mono", monospace';
+    ctx.font = '700 13px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillStyle = '#020617';
-    ctx.fillText(ft.text, sx + 1, sy - 40 - p * 26 + 1);
+    ctx.fillText(ft.text, sx + 1.5, sy - 56 - p * 34 + 1.5);
     ctx.fillStyle = ft.color;
-    ctx.fillText(ft.text, sx, sy - 40 - p * 26);
+    ctx.fillText(ft.text, sx, sy - 56 - p * 34);
     ctx.restore();
   }
 
@@ -663,9 +981,47 @@ export function renderIsometricWorld(
           : 0;
       estCost += base + bridgeAdd;
     }
-    drawPillLabel(ctx, sx, sy - 30, `R$ ${estCost.toLocaleString('pt-BR')}`, '#0f172a', '#38bdf8');
+    drawPillLabel(ctx, sx, sy - 44, `R$ ${estCost.toLocaleString('pt-BR')}`, '#0f172a', '#38bdf8');
   }
 
+  ctx.restore();
+}
+
+function drawUndergroundTunnelHint(
+  ctx: CanvasRenderingContext2D,
+  state: GameState,
+  tile: Tile,
+  sx: number,
+  sy: number,
+  emphasized: boolean
+): void {
+  const mode = tile.tunnelMode === 'rail' ? 'rail' : 'road';
+  const ribi = getWayRibi(state, tile.x, tile.y, mode);
+  const cx = sx;
+  const cy = sy + HH;
+  const pts: Array<{ x: number; y: number }> = [];
+  if (ribi & 1) pts.push({ x: sx + HW * 0.5, y: sy + HH * 0.5 });
+  if (ribi & 2) pts.push({ x: sx + HW * 0.5, y: sy + HH * 1.5 });
+  if (ribi & 4) pts.push({ x: sx - HW * 0.5, y: sy + HH * 1.5 });
+  if (ribi & 8) pts.push({ x: sx - HW * 0.5, y: sy + HH * 0.5 });
+
+  ctx.save();
+  ctx.setLineDash([8, 6]);
+  ctx.strokeStyle =
+    tile.tunnelMode === 'rail'
+      ? emphasized
+        ? 'rgba(16, 185, 129, 0.85)'
+        : 'rgba(16, 185, 129, 0.32)'
+      : emphasized
+      ? 'rgba(245, 158, 11, 0.85)'
+      : 'rgba(245, 158, 11, 0.32)';
+  ctx.lineWidth = emphasized ? 5 : 3;
+  ctx.beginPath();
+  for (const p of pts) {
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(p.x, p.y);
+  }
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -689,10 +1045,10 @@ function drawWaterPipeSegment(
   ctx.save();
   ctx.lineCap = 'round';
   ctx.strokeStyle = tile.watered ? (emphasized ? '#38bdf8' : '#0284c7') : '#64748b';
-  ctx.lineWidth = emphasized ? 4.5 : 2.6;
+  ctx.lineWidth = emphasized ? 7 : 4.2;
   ctx.beginPath();
   if (pts.length === 0) {
-    ctx.arc(cx, cy, emphasized ? 3 : 2, 0, Math.PI * 2);
+    ctx.arc(cx, cy, emphasized ? 5 : 3.5, 0, Math.PI * 2);
   } else {
     for (const p of pts) {
       ctx.moveTo(cx, cy);
@@ -701,9 +1057,8 @@ function drawWaterPipeSegment(
   }
   ctx.stroke();
 
-  // Metallic highlight inside pipe
   ctx.strokeStyle = tile.watered ? '#bae6fd' : '#94a3b8';
-  ctx.lineWidth = emphasized ? 1.5 : 0.9;
+  ctx.lineWidth = emphasized ? 2.4 : 1.4;
   ctx.stroke();
   ctx.restore();
 }
@@ -742,11 +1097,12 @@ function drawMapEdgeEarth(
 function drawPakRoadSurface(
   ctx: CanvasRenderingContext2D,
   state: GameState,
-  pak: Pak64Assets,
+  pak: PakAssets,
   tile: Tile,
   sx: number,
   sy: number,
-  era: number
+  era: number,
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   let ribi = getWayRibi(state, tile.x, tile.y, 'road');
   if (tile.station === 'bus_terminal') {
@@ -760,19 +1116,20 @@ function drawPakRoadSurface(
   else style = era === 0 ? 'cobble' : 'highway';
 
   if (slopeIdx !== null) {
-    drawPakSprite(ctx, pak.ways, `${style}_slope${slopeIdx}`, sx, sy);
+    drawWithNight(ctx, pak.ways, `${style}_slope${slopeIdx}`, sx, sy, nightGlowQueue);
   } else {
-    drawPakSprite(ctx, pak.ways, `${style}_r${ribi}`, sx, sy);
+    drawWithNight(ctx, pak.ways, `${style}_r${ribi}`, sx, sy, nightGlowQueue);
   }
 }
 
 function drawPakRoadProps(
   ctx: CanvasRenderingContext2D,
   state: GameState,
-  pak: Pak64Assets,
+  pak: PakAssets,
   tile: Tile,
   sx: number,
-  sy: number
+  sy: number,
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   const ribi = getWayRibi(state, tile.x, tile.y, 'road');
   if (
@@ -781,22 +1138,23 @@ function drawPakRoadProps(
     tile.station === 'none' &&
     (ribi === 15 || ribi === 7 || ribi === 11 || ribi === 13 || ribi === 14)
   ) {
-    drawPakSprite(ctx, pak.ways, 'tlight_0', sx, sy);
+    drawWithNight(ctx, pak.ways, 'tlight_0', sx, sy, nightGlowQueue);
   }
   if (tile.road === 'toll') {
     const isEW = (ribi & 10) !== 0 && (ribi & 5) === 0;
-    drawPakSprite(ctx, pak.ways, isEW ? 'tollgate_1' : 'tollgate_0', sx, sy);
+    drawWithNight(ctx, pak.ways, isEW ? 'tollgate_1' : 'tollgate_0', sx, sy, nightGlowQueue);
   }
 }
 
 function drawPakRailSurface(
   ctx: CanvasRenderingContext2D,
   state: GameState,
-  pak: Pak64Assets,
+  pak: PakAssets,
   tile: Tile,
   sx: number,
   sy: number,
-  era: number
+  era: number,
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   let ribi = getWayRibi(state, tile.x, tile.y, 'rail');
   if (tile.station === 'train_station') {
@@ -807,19 +1165,20 @@ function drawPakRailSurface(
   const style = era === 0 ? 'rail_wood' : 'rail_concrete';
 
   if (slopeIdx !== null) {
-    drawPakSprite(ctx, pak.ways, `${style}_slope${slopeIdx}`, sx, sy);
+    drawWithNight(ctx, pak.ways, `${style}_slope${slopeIdx}`, sx, sy, nightGlowQueue);
   } else {
-    drawPakSprite(ctx, pak.ways, `${style}_r${ribi}`, sx, sy);
+    drawWithNight(ctx, pak.ways, `${style}_r${ribi}`, sx, sy, nightGlowQueue);
   }
 }
 
 function drawPakRailProps(
   ctx: CanvasRenderingContext2D,
   state: GameState,
-  pak: Pak64Assets,
+  pak: PakAssets,
   tile: Tile,
   sx: number,
-  sy: number
+  sy: number,
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   let ribi = getWayRibi(state, tile.x, tile.y, 'rail');
   if (tile.station === 'train_station') {
@@ -834,24 +1193,25 @@ function drawPakRailProps(
   if (tile.hasSignal && tile.slopeMask === 0 && tile.station === 'none') {
     const isEW = (ribi & 10) !== 0 && (ribi & 5) === 0;
     const baseIdx = tile.signalRed ? 0 : 4;
-    drawPakSprite(ctx, pak.ways, `signal_${baseIdx + (isEW ? 1 : 0)}`, sx, sy);
+    drawWithNight(ctx, pak.ways, `signal_${baseIdx + (isEW ? 1 : 0)}`, sx, sy, nightGlowQueue);
   }
 }
 
 function drawPakStation(
   ctx: CanvasRenderingContext2D,
   state: GameState,
-  pak: Pak64Assets,
+  pak: PakAssets,
   tile: Tile,
   sx: number,
   sy: number,
   era: number,
-  frontQueue: FrontOverlayItem[]
+  frontQueue: SpriteDrawItem[],
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   if (tile.station === 'bus_terminal') {
     const ribi = getWayRibi(state, tile.x, tile.y, 'road');
     const dir = (ribi & 10) !== 0 && (ribi & 5) === 0 ? 1 : 0;
-    drawPakSprite(ctx, pak.buildings, `st_bus_${dir}_b`, sx, sy);
+    drawWithNight(ctx, pak.buildings, `st_bus_${dir}_b`, sx, sy, nightGlowQueue);
     frontQueue.push({ atlas: pak.buildings, key: `st_bus_${dir}_f`, sx, sy });
   } else if (tile.station === 'freight_terminal') {
     const ribi = getWayRibi(state, tile.x, tile.y, 'road');
@@ -860,26 +1220,27 @@ function drawPakStation(
     else if (ribi & 2) dir = 1;
     else if (ribi & 1) dir = 2;
     else if (ribi & 8) dir = 3;
-    drawPakSprite(ctx, pak.buildings, `st_freight_${dir}_b`, sx, sy);
+    drawWithNight(ctx, pak.buildings, `st_freight_${dir}_b`, sx, sy, nightGlowQueue);
     frontQueue.push({ atlas: pak.buildings, key: `st_freight_${dir}_f`, sx, sy });
   } else if (tile.station === 'train_station') {
     const ribi = getWayRibi(state, tile.x, tile.y, 'rail');
     const dir = (ribi & 10) !== 0 && (ribi & 5) === 0 ? 1 : 0;
     const style = era >= 2 ? 'st_rail_modern' : 'st_rail_classic';
-    drawPakSprite(ctx, pak.buildings, `${style}_${dir}_b`, sx, sy);
+    drawWithNight(ctx, pak.buildings, `${style}_${dir}_b`, sx, sy, nightGlowQueue);
     frontQueue.push({ atlas: pak.buildings, key: `${style}_${dir}_f`, sx, sy });
   } else if (tile.station === 'river_port') {
-    drawPakSprite(ctx, pak.buildings, 'st_port', sx, sy);
+    drawWithNight(ctx, pak.buildings, 'st_port', sx, sy, nightGlowQueue);
   }
 }
 
 function drawPakCivicFacility(
   ctx: CanvasRenderingContext2D,
   state: GameState,
-  pak: Pak64Assets,
+  pak: PakAssets,
   tile: Tile,
   sx: number,
-  sy: number
+  sy: number,
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   const fac = state.civicFacilities.find((f) => f.id === tile.civicFacilityId);
   if (!fac) return;
@@ -889,52 +1250,58 @@ function drawPakCivicFacility(
     ibama: 'civic_ibama',
     sewage_plant: 'civic_sewage',
   } as const;
-  drawPakSprite(ctx, pak.buildings, spriteMap[fac.kind], sx, sy);
+  drawWithNight(ctx, pak.buildings, spriteMap[fac.kind], sx, sy, nightGlowQueue);
 
-  // Subtle crisp agency badge above roof so player can tell Police/Fire/IBAMA/ETE apart at a glance!
   const meta = CIVIC_META[fac.kind];
   const badge =
-    fac.kind === 'police' ? 'P' : fac.kind === 'fire_station' ? 'B' : fac.kind === 'ibama' ? 'I' : 'E';
+    fac.kind === 'police'
+      ? 'P'
+      : fac.kind === 'fire_station'
+      ? 'B'
+      : fac.kind === 'ibama'
+      ? 'I'
+      : 'E';
   ctx.save();
   ctx.fillStyle = meta.color;
   ctx.strokeStyle = '#020617';
-  ctx.lineWidth = 1.4;
+  ctx.lineWidth = 1.8;
   ctx.beginPath();
-  ctx.arc(sx, sy - 20, 7, 0, Math.PI * 2);
+  ctx.arc(sx, sy - 34, 10, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = '#ffffff';
-  ctx.font = '800 8px Inter, sans-serif';
+  ctx.font = '800 11px Inter, sans-serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(badge, sx, sy - 19.5);
+  ctx.fillText(badge, sx, sy - 33.5);
   ctx.restore();
 }
 
 function drawPakPowerPlant(
   ctx: CanvasRenderingContext2D,
   state: GameState,
-  pak: Pak64Assets,
+  pak: PakAssets,
   tile: Tile,
   sx: number,
   sy: number,
   windFrame: number,
-  timeSec: number
+  timeSec: number,
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   const pp = state.powerPlants.find((p) => p.id === tile.powerPlantId);
   if (!pp) return;
 
   if (pp.kind === 'wind') {
-    drawPakSprite(ctx, pak.buildings, `power_wind_f${windFrame}`, sx, sy);
+    drawWithNight(ctx, pak.buildings, `power_wind_f${windFrame}`, sx, sy, nightGlowQueue);
   } else if (pp.kind === 'solar') {
-    drawPakSprite(ctx, pak.buildings, 'power_solar', sx, sy);
+    drawWithNight(ctx, pak.buildings, 'power_solar', sx, sy, nightGlowQueue);
   } else {
-    drawPakSprite(ctx, pak.buildings, 'power_coal', sx, sy);
-    const puff = (timeSec * 10 + tile.x * 5) % 22;
+    drawWithNight(ctx, pak.buildings, 'power_coal', sx, sy, nightGlowQueue);
+    const puff = (timeSec * 14 + tile.x * 7) % 34;
     ctx.save();
-    ctx.fillStyle = `rgba(226, 232, 240, ${Math.max(0, 0.55 - puff / 38)})`;
+    ctx.fillStyle = `rgba(226, 232, 240, ${Math.max(0, 0.55 - puff / 56)})`;
     ctx.beginPath();
-    ctx.arc(sx + 4 + puff * 0.4, sy - 28 - puff, 3 + puff * 0.25, 0, Math.PI * 2);
+    ctx.arc(sx + 8 + puff * 0.5, sy - 46 - puff, 5 + puff * 0.3, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
@@ -943,26 +1310,35 @@ function drawPakPowerPlant(
 function drawPakWaterPlant(
   ctx: CanvasRenderingContext2D,
   state: GameState,
-  pak: Pak64Assets,
+  pak: PakAssets,
   tile: Tile,
   sx: number,
-  sy: number
+  sy: number,
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   const wp = state.waterPlants.find((p) => p.id === tile.waterPlantId);
   if (!wp) return;
-  drawPakSprite(ctx, pak.buildings, wp.nearRiver ? 'water_plant' : 'water_tower', sx, sy);
+  drawWithNight(
+    ctx,
+    pak.buildings,
+    wp.nearRiver ? 'water_plant' : 'water_tower',
+    sx,
+    sy,
+    nightGlowQueue
+  );
 }
 
 function drawPakUrbanBuilding(
   ctx: CanvasRenderingContext2D,
-  pak: Pak64Assets,
+  pak: PakAssets,
   tile: Tile,
   sx: number,
   sy: number,
-  era: number
+  era: number,
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   if (tile.building === 'town_hall') {
-    drawPakSprite(ctx, pak.buildings, `hall_era${era}`, sx, sy);
+    drawWithNight(ctx, pak.buildings, `hall_era${era}`, sx, sy, nightGlowQueue);
     return;
   }
 
@@ -970,16 +1346,16 @@ function drawPakUrbanBuilding(
   const effectiveLevel = Math.min(3, tile.buildingLevel + (era >= 2 && v % 2 === 0 ? 1 : 0));
 
   if (tile.building === 'house' || tile.building === 'apartment') {
-    const poolSize = effectiveLevel === 1 ? 6 : effectiveLevel === 2 ? 6 : 4;
+    const poolSize = effectiveLevel === 1 ? 6 : 4;
     const key = `res_l${effectiveLevel}_${v % poolSize}`;
-    if (!drawPakSprite(ctx, pak.buildings, key, sx, sy)) {
-      drawPakSprite(ctx, pak.buildings, 'res_l1_0', sx, sy);
+    if (!drawWithNight(ctx, pak.buildings, key, sx, sy, nightGlowQueue)) {
+      drawWithNight(ctx, pak.buildings, 'res_l1_0', sx, sy, nightGlowQueue);
     }
   } else {
     const lvl = tile.building === 'office' ? Math.max(2, effectiveLevel) : effectiveLevel;
     const key = `com_l${lvl}_${v % 4}`;
-    if (!drawPakSprite(ctx, pak.buildings, key, sx, sy)) {
-      drawPakSprite(ctx, pak.buildings, 'com_l1_0', sx, sy);
+    if (!drawWithNight(ctx, pak.buildings, key, sx, sy, nightGlowQueue)) {
+      drawWithNight(ctx, pak.buildings, 'com_l1_0', sx, sy, nightGlowQueue);
     }
   }
 }
@@ -987,38 +1363,45 @@ function drawPakUrbanBuilding(
 function drawPakIndustry(
   ctx: CanvasRenderingContext2D,
   state: GameState,
-  pak: Pak64Assets,
+  pak: PakAssets,
   tile: Tile,
   sx: number,
   sy: number,
-  timeSec: number
+  timeSec: number,
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   const ind = state.industries.find((i) => i.id === tile.industryId);
   if (!ind) return;
 
-  drawPakSprite(ctx, pak.buildings, `ind_${ind.type}`, sx, sy);
+  const subKey = `ind_${ind.type}_${tile.industrySubX}_${tile.industrySubY}`;
+  if (!drawWithNight(ctx, pak.buildings, subKey, sx, sy, nightGlowQueue)) {
+    drawWithNight(ctx, pak.buildings, `ind_${ind.type}_0_0`, sx, sy, nightGlowQueue);
+  }
+
+  // Only draw smoke & status badges once on the anchor sub-tile (0, 0)
+  if (tile.industrySubX !== 0 || tile.industrySubY !== 0) return;
 
   if (ind.type === 'steelworks' || ind.type === 'factory' || ind.type === 'mill') {
-    const puff = (timeSec * 12 + tile.x * 9) % 20;
+    const puff = (timeSec * 16 + tile.x * 11) % 32;
     ctx.save();
-    ctx.fillStyle = `rgba(226, 232, 240, ${Math.max(0, 0.52 - puff / 36)})`;
+    ctx.fillStyle = `rgba(226, 232, 240, ${Math.max(0, 0.52 - puff / 54)})`;
     ctx.beginPath();
-    ctx.arc(sx + 6 + puff * 0.45, sy - 24 - puff, 2.5 + puff * 0.22, 0, Math.PI * 2);
+    ctx.arc(sx + 10 + puff * 0.55, sy - 42 - puff, 4.5 + puff * 0.28, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   }
 
   if (!ind.powered && ind.type !== 'farm' && ind.type !== 'lumber') {
     ctx.save();
-    ctx.fillStyle = 'rgba(239, 68, 68, 0.9)';
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.92)';
     ctx.beginPath();
-    ctx.arc(sx + 16, sy - 16, 6, 0, Math.PI * 2);
+    ctx.arc(sx + 26, sy - 26, 9, 0, Math.PI * 2);
     ctx.fill();
     ctx.fillStyle = '#fef08a';
-    ctx.font = '800 9px Inter, sans-serif';
+    ctx.font = '800 12px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('⚡', sx + 16, sy - 15.5);
+    ctx.fillText('⚡', sx + 26, sy - 25);
     ctx.restore();
   }
 
@@ -1026,21 +1409,48 @@ function drawPakIndustry(
     ctx.save();
     ctx.fillStyle = '#c084fc';
     ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.arc(sx - 18, sy - 16, 4, 0, Math.PI * 2);
+    ctx.arc(sx - 28, sy - 24, 6, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
     ctx.restore();
   }
 }
 
+function drawPakCityCar(
+  ctx: CanvasRenderingContext2D,
+  state: GameState,
+  pak: PakAssets,
+  car: CityCar,
+  nightGlowQueue: SpriteDrawItem[] | null
+): void {
+  if (isInsideUndergroundTunnel(state, car.x, car.y)) return;
+
+  const hVal = sampleHeightAt(state, car.x, car.y);
+  const { sx, sy } = tileToWorld(car.x, car.y, hVal);
+  const dir = vectorToSimDir(car.facingX, car.facingY);
+  const lane = rightHandLaneOffset(car.facingX, car.facingY);
+
+  drawWithNight(
+    ctx,
+    pak.vehicles,
+    `car_${car.variant % 5}_d${dir}`,
+    sx,
+    sy,
+    nightGlowQueue,
+    lane.ox,
+    lane.oy
+  );
+}
+
 function drawPakVehicle(
   ctx: CanvasRenderingContext2D,
   state: GameState,
-  pak: Pak64Assets,
+  pak: PakAssets,
   v: Vehicle,
-  isSelected: boolean
+  isSelected: boolean,
+  nightGlowQueue: SpriteDrawItem[] | null
 ): void {
   const route = state.routes.find((r) => r.id === v.routeId);
   const eraTag = ERA_META[v.era].spriteTag;
@@ -1054,19 +1464,30 @@ function drawPakVehicle(
     spriteBase: string,
     highlight: boolean
   ) => {
+    if (isInsideUndergroundTunnel(state, ux, uy)) return;
+
     const hVal = sampleHeightAt(state, ux, uy);
     const { sx, sy } = tileToWorld(ux, uy, hVal);
     const dir = vectorToSimDir(dx, dy);
     const lane = isRoad ? rightHandLaneOffset(dx, dy) : { ox: 0, oy: 0 };
 
-    drawPakSprite(ctx, pak.vehicles, `${spriteBase}_d${dir}`, sx, sy, lane.ox, lane.oy);
+    drawWithNight(
+      ctx,
+      pak.vehicles,
+      `${spriteBase}_d${dir}`,
+      sx,
+      sy,
+      nightGlowQueue,
+      lane.ox,
+      lane.oy
+    );
 
     if (highlight) {
       ctx.save();
       ctx.strokeStyle = '#facc15';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.6;
       ctx.beginPath();
-      ctx.arc(sx + lane.ox, sy + HH - 4 + lane.oy, 16, 0, Math.PI * 2);
+      ctx.arc(sx + lane.ox, sy + HH - 8 + lane.oy, 26, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
@@ -1082,13 +1503,12 @@ function drawPakVehicle(
     drawUnit(v.x, v.y, v.facingX, v.facingY, `ship_${eraTag}`, isSelected);
   } else {
     const prefix = v.kind === 'passenger_train' ? `ptrain_${eraTag}` : `ftrain_${eraTag}`;
-    // Sort locomotive & cars back-to-front by their individual isometric depth (cx + cy) so cars never overlap backwards!
     const units: Array<{ ux: number; uy: number; dx: number; dy: number; key: string; hl: boolean }> = [
       { ux: v.x, uy: v.y, dx: v.facingX, dy: v.facingY, key: `${prefix}_loco`, hl: isSelected },
     ];
     if (v.cars > 1 && route && route.path.length > 1) {
       for (let c = 1; c < v.cars; c++) {
-        const trailStep = c * 0.56;
+        const trailStep = c * 0.58;
         let fIdx = v.pathIndex + v.progress * v.direction - trailStep * v.direction;
         fIdx = Math.max(0, Math.min(route.path.length - 1, fIdx));
         const i0 = Math.floor(fIdx);
@@ -1105,6 +1525,44 @@ function drawPakVehicle(
     for (const u of units) {
       drawUnit(u.ux, u.uy, u.dx, u.dy, u.key, u.hl);
     }
+  }
+}
+
+function drawPakAirplane(
+  ctx: CanvasRenderingContext2D,
+  state: GameState,
+  pak: PakAssets,
+  v: Vehicle,
+  isSelected: boolean,
+  nightGlowQueue: SpriteDrawItem[] | null
+): void {
+  const eraTag = ERA_META[v.era].spriteTag;
+  const hVal = sampleHeightAt(state, v.x, v.y);
+  const { sx, sy } = tileToWorld(v.x, v.y, hVal);
+  const dir = vectorToSimDir(v.facingX, v.facingY);
+  const alt = Math.max(0, v.altitude);
+
+  // Soft ground shadow directly beneath the aircraft
+  const shadowScale = Math.max(0.45, 1 - alt / 260);
+  const shadowAlpha = Math.max(0.14, 0.36 - alt / 420);
+  ctx.save();
+  ctx.fillStyle = `rgba(2, 6, 23, ${shadowAlpha.toFixed(2)})`;
+  ctx.beginPath();
+  ctx.ellipse(sx, sy + HH, 28 * shadowScale, 13 * shadowScale, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Elevated aircraft sprite in Sky Layer
+  drawWithNight(ctx, pak.vehicles, `plane_${eraTag}_d${dir}`, sx, sy, nightGlowQueue, 0, -alt);
+
+  if (isSelected) {
+    ctx.save();
+    ctx.strokeStyle = '#818cf8';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.arc(sx, sy + HH - 10 - alt, 34, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
   }
 }
 
@@ -1143,15 +1601,15 @@ function drawTileOverlay(
     }
   } else if (overlay === 'power' && tile.terrain !== 'water') {
     if (tile.powered) {
-      drawIsoDiamond(ctx, sx, sy, 'rgba(250, 204, 21, 0.26)', 'rgba(250, 204, 21, 0.35)', 0.5);
+      drawIsoDiamond(ctx, sx, sy, 'rgba(250, 204, 21, 0.26)', 'rgba(250, 204, 21, 0.35)', 0.7);
     } else if (tile.cityId !== null || tile.industryId !== null) {
-      drawIsoDiamond(ctx, sx, sy, 'rgba(239, 68, 68, 0.42)', '#ef4444', 0.9);
+      drawIsoDiamond(ctx, sx, sy, 'rgba(239, 68, 68, 0.42)', '#ef4444', 1.2);
     }
   } else if (overlay === 'water' && tile.terrain !== 'water') {
     if (tile.watered) {
-      drawIsoDiamond(ctx, sx, sy, 'rgba(56, 189, 248, 0.26)', 'rgba(56, 189, 248, 0.4)', 0.5);
+      drawIsoDiamond(ctx, sx, sy, 'rgba(56, 189, 248, 0.26)', 'rgba(56, 189, 248, 0.4)', 0.7);
     } else if (tile.cityId !== null || tile.industryId !== null) {
-      drawIsoDiamond(ctx, sx, sy, 'rgba(249, 115, 22, 0.42)', '#f97316', 0.9);
+      drawIsoDiamond(ctx, sx, sy, 'rgba(249, 115, 22, 0.42)', '#f97316', 1.2);
     }
   } else if (overlay === 'pollution') {
     const p = tile.pollution / 100;
@@ -1167,9 +1625,16 @@ function drawTileOverlay(
   } else if (overlay === 'civic' && tile.terrain !== 'water') {
     const s = tile.safetyScore / 100;
     if (s >= 0.45) {
-      drawIsoDiamond(ctx, sx, sy, `rgba(59, 130, 246, ${0.18 + s * 0.25})`, 'rgba(96, 165, 250, 0.35)', 0.5);
+      drawIsoDiamond(
+        ctx,
+        sx,
+        sy,
+        `rgba(59, 130, 246, ${0.18 + s * 0.25})`,
+        'rgba(96, 165, 250, 0.35)',
+        0.7
+      );
     } else if (tile.cityId !== null || tile.industryId !== null) {
-      drawIsoDiamond(ctx, sx, sy, 'rgba(239, 68, 68, 0.38)', '#ef4444', 0.8);
+      drawIsoDiamond(ctx, sx, sy, 'rgba(239, 68, 68, 0.38)', '#ef4444', 1.0);
     }
   }
 }
@@ -1191,7 +1656,7 @@ function drawCatchmentPreview(
       if (!inBounds(x, y, state.mapWidth, state.mapHeight)) continue;
       const t = state.tiles[y][x];
       const { sx, sy } = tileToWorld(x, y, t.elevation);
-      drawIsoDiamond(ctx, sx, sy, fill, stroke, 0.6);
+      drawIsoDiamond(ctx, sx, sy, fill, stroke, 0.8);
     }
   }
 }
@@ -1212,15 +1677,17 @@ function drawActiveRoutePaths(
 
     ctx.save();
     ctx.strokeStyle = comp?.color ?? '#38bdf8';
-    ctx.lineWidth = selectedVeh ? 3.2 : 2.0;
-    ctx.globalAlpha = selectedVeh ? 0.9 : 0.6;
-    ctx.setLineDash([6, 4]);
+    ctx.lineWidth = selectedVeh ? 4.2 : 2.8;
+    ctx.globalAlpha = selectedVeh ? 0.92 : 0.65;
+    ctx.setLineDash(r.mode === 'air' ? [12, 8] : [8, 6]);
     ctx.beginPath();
     r.path.forEach((p, idx) => {
       const hVal = sampleHeightAt(state, p.x, p.y);
       const { sx, sy } = tileToWorld(p.x, p.y, hVal);
-      if (idx === 0) ctx.moveTo(sx, sy + HH);
-      else ctx.lineTo(sx, sy + HH);
+      const airLift =
+        r.mode === 'air' ? Math.sin((idx / Math.max(1, r.path.length - 1)) * Math.PI) * 90 : 0;
+      if (idx === 0) ctx.moveTo(sx, sy + HH - airLift);
+      else ctx.lineTo(sx, sy + HH - airLift);
     });
     ctx.stroke();
     ctx.restore();
@@ -1241,30 +1708,30 @@ function drawCityLabel(
   const utilIcons = `${powered ? '⚡' : ''}${watered ? '💧' : ''}${!powered || !watered ? '⚠' : ''}`;
   const text = `${name} · ${pop.toLocaleString('pt-BR')} ${utilIcons}`;
   ctx.save();
-  ctx.font = '700 11px Inter, sans-serif';
+  ctx.font = '700 13px Inter, sans-serif';
   const tw = ctx.measureText(text).width;
-  const padX = 9;
-  const w = tw + padX * 2 + 8;
-  const h = 21;
+  const padX = 11;
+  const w = tw + padX * 2 + 10;
+  const h = 25;
   const rx = sx - w / 2;
   const ry = sy - h / 2;
 
-  ctx.fillStyle = selected ? 'rgba(14, 165, 233, 0.92)' : 'rgba(15, 23, 42, 0.86)';
+  ctx.fillStyle = selected ? 'rgba(14, 165, 233, 0.94)' : 'rgba(15, 23, 42, 0.88)';
   ctx.strokeStyle = selected ? '#facc15' : powered && watered ? accent : '#f87171';
-  ctx.lineWidth = selected ? 1.8 : 1.1;
-  roundRect(ctx, rx, ry, w, h, 10);
+  ctx.lineWidth = selected ? 2.2 : 1.4;
+  roundRect(ctx, rx, ry, w, h, 12);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = accent;
   ctx.beginPath();
-  ctx.arc(rx + 9, sy, 3.2, 0, Math.PI * 2);
+  ctx.arc(rx + 11, sy, 4, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = '#f8fafc';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, rx + 16, sy + 0.5);
+  ctx.fillText(text, rx + 20, sy + 0.5);
   ctx.restore();
 }
 
@@ -1278,17 +1745,17 @@ function drawBorderLabel(
   const bal = `${tradeBalance >= 0 ? '+' : ''}R$${tradeBalance.toLocaleString('pt-BR')}`;
   const text = `🌐 Fronteira Exterior · Balança ${bal}`;
   ctx.save();
-  ctx.font = '700 11px Inter, sans-serif';
+  ctx.font = '700 13px Inter, sans-serif';
   const tw = ctx.measureText(text).width;
-  const w = tw + 20;
-  const h = 22;
+  const w = tw + 24;
+  const h = 26;
   const rx = sx - w / 2;
   const ry = sy - h / 2;
 
   ctx.fillStyle = selected ? 'rgba(16, 185, 129, 0.94)' : 'rgba(15, 23, 42, 0.9)';
   ctx.strokeStyle = '#fbbf24';
-  ctx.lineWidth = 1.6;
-  roundRect(ctx, rx, ry, w, h, 11);
+  ctx.lineWidth = 2;
+  roundRect(ctx, rx, ry, w, h, 13);
   ctx.fill();
   ctx.stroke();
 
@@ -1309,12 +1776,14 @@ function drawStationWaitBadge(
   const color =
     type === 'train_station'
       ? '#10b981'
+      : type === 'airport'
+      ? '#818cf8'
       : type === 'river_port'
       ? '#06b6d4'
       : type === 'bus_terminal'
       ? '#38bdf8'
       : '#f59e0b';
-  drawPillLabel(ctx, sx, sy, `${count}`, 'rgba(15,23,42,0.88)', color);
+  drawPillLabel(ctx, sx, sy, `${count}`, 'rgba(15,23,42,0.9)', color);
 }
 
 function drawPillLabel(
@@ -1326,14 +1795,14 @@ function drawPillLabel(
   border: string
 ): void {
   ctx.save();
-  ctx.font = '700 10px "JetBrains Mono", monospace';
+  ctx.font = '700 12px "JetBrains Mono", monospace';
   const tw = ctx.measureText(text).width;
-  const w = tw + 12;
-  const h = 17;
+  const w = tw + 14;
+  const h = 21;
   ctx.fillStyle = bg;
   ctx.strokeStyle = border;
-  ctx.lineWidth = 1.2;
-  roundRect(ctx, sx - w / 2, sy - h / 2, w, h, 8);
+  ctx.lineWidth = 1.6;
+  roundRect(ctx, sx - w / 2, sy - h / 2, w, h, 10);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = '#f8fafc';

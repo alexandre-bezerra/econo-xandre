@@ -24,9 +24,11 @@ import {
   recomputeWaterGrid,
 } from './mapGen';
 import { findNetworkPath, GridPoint, inBounds, tileHasRail, tileHasRoad } from './pathfinding';
+import { playSimSound } from './sound';
 import {
   CargoType,
   City,
+  CityCar,
   CivicFacilityKind,
   Company,
   FundingRequest,
@@ -132,6 +134,9 @@ function computeVehicleSpeed(state: GameState, v: Vehicle): number {
   if (spec.mode === 'water') {
     return spec.baseSpeed * eraBonus;
   }
+  if (spec.mode === 'air') {
+    return spec.baseSpeed * eraBonus;
+  }
 
   let mult = 1.0;
   if (tile.road === 'highway') mult *= 1.45;
@@ -205,21 +210,26 @@ function stepVehicles(state: GameState, dtSim: number): void {
         break;
       }
 
-      // Check tile effects (traffic load & toll booth)
+      // Check tile effects (traffic load & toll booth) — skip for flying airplanes!
       const pt = route.path[v.pathIndex];
-      const tile = state.tiles[pt.y][pt.x];
-      tile.trafficLoad = Math.min(18, tile.trafficLoad + 1.15);
+      const vMode = VEHICLE_SPECS[v.kind].mode;
+      if (vMode !== 'air') {
+        const tx = clamp(Math.round(pt.x), 0, state.mapWidth - 1);
+        const ty = clamp(Math.round(pt.y), 0, state.mapHeight - 1);
+        const tile = state.tiles[ty][tx];
+        tile.trafficLoad = Math.min(18, tile.trafficLoad + 1.15);
 
-      if (VEHICLE_SPECS[v.kind].mode === 'road' && tile.road === 'toll' && prevIdx !== v.pathIndex) {
-        const fee = state.laws.tollFee;
-        if (fee > 0) {
-          company.cash -= fee;
-          company.monthlyExpense += fee;
-          route.monthlyCost += fee;
-          v.totalProfit -= fee;
-          state.economy.treasury += fee;
-          state.economy.activeBudget.tollRevenue += fee;
-          spawnFloatingText(state, pt.x, pt.y, `+R$${fee}`, '#fbbf24');
+        if (vMode === 'road' && tile.road === 'toll' && prevIdx !== v.pathIndex) {
+          const fee = state.laws.tollFee;
+          if (fee > 0) {
+            company.cash -= fee;
+            company.monthlyExpense += fee;
+            route.monthlyCost += fee;
+            v.totalProfit -= fee;
+            state.economy.treasury += fee;
+            state.economy.activeBudget.tollRevenue += fee;
+            spawnFloatingText(state, pt.x, pt.y, `+R$${fee}`, '#fbbf24');
+          }
         }
       }
 
@@ -241,16 +251,113 @@ function stepVehicles(state: GameState, dtSim: number): void {
       state.economy.activeBudget.fuelTaxRevenue += fuelTax;
     }
 
-    // Interpolate world coordinates
+    // Interpolate world coordinates & flight altitude (smooth takeoff climb -> cruise -> landing descent!)
     const curPt = route.path[v.pathIndex];
     const nextIdx = clamp(v.pathIndex + v.direction, 0, route.path.length - 1);
     const nextPt = route.path[nextIdx];
     v.x = curPt.x + (nextPt.x - curPt.x) * v.progress;
     v.y = curPt.y + (nextPt.y - curPt.y) * v.progress;
     if (nextPt.x !== curPt.x || nextPt.y !== curPt.y) {
-      v.facingX = Math.sign(nextPt.x - curPt.x);
-      v.facingY = Math.sign(nextPt.y - curPt.y);
+      v.facingX = nextPt.x - curPt.x;
+      v.facingY = nextPt.y - curPt.y;
     }
+    if (v.kind === 'airplane') {
+      const total = Math.max(1, route.path.length - 1);
+      const frac = clamp((v.pathIndex + v.progress * v.direction) / total, 0, 1);
+      // Smooth sine arch: 0 on runway -> 85px cruise altitude in sky -> 0 on destination runway!
+      v.altitude = Math.sin(frac * Math.PI) * 92;
+    } else {
+      v.altitude = 0;
+    }
+  }
+}
+
+/**
+ * Steps autonomous Civilian City Cars (Tráfego Civil!) driving in right-hand lanes
+ * across city streets & intercity highways, adding realistic traffic load & paying tolls!
+ */
+function stepCityCars(state: GameState, dtSim: number): void {
+  const speedMult =
+    state.laws.speedLimit === 60 ? 0.82 : state.laws.speedLimit === 110 ? 1.22 : 1.0;
+
+  for (let i = state.cityCars.length - 1; i >= 0; i--) {
+    const car = state.cityCars[i];
+    car.progress += car.speed * speedMult * dtSim;
+
+    while (car.progress >= 1) {
+      car.progress -= 1;
+      car.pathIndex += 1;
+      if (car.pathIndex >= car.path.length - 1) {
+        state.cityCars.splice(i, 1);
+        break;
+      }
+      const pt = car.path[car.pathIndex];
+      const tile = state.tiles[pt.y]?.[pt.x];
+      if (!tile || !tileHasRoad(tile)) {
+        state.cityCars.splice(i, 1);
+        break;
+      }
+      tile.trafficLoad = Math.min(18, tile.trafficLoad + 0.55);
+      // Civilian cars also pay tolls at toll plazas!
+      if (tile.road === 'toll' && state.laws.tollFee > 0) {
+        const fee = Math.max(1, Math.round(state.laws.tollFee * 0.45));
+        state.economy.treasury += fee;
+        state.economy.activeBudget.tollRevenue += fee;
+      }
+    }
+
+    if (i < state.cityCars.length && state.cityCars[i] === car) {
+      const cur = car.path[car.pathIndex];
+      const nxt = car.path[Math.min(car.path.length - 1, car.pathIndex + 1)];
+      car.x = cur.x + (nxt.x - cur.x) * car.progress;
+      car.y = cur.y + (nxt.y - cur.y) * car.progress;
+      if (nxt.x !== cur.x || nxt.y !== cur.y) {
+        car.facingX = Math.sign(nxt.x - cur.x);
+        car.facingY = Math.sign(nxt.y - cur.y);
+      }
+    }
+  }
+}
+
+function spawnCivilianCityCars(state: GameState): void {
+  // Better public transit reduces private car congestion; poor transit sends more civilian cars onto roads!
+  const transitRelief = Math.min(14, state.vehicles.filter((v) => v.cargo === 'passengers').length * 1.5);
+  const targetCars = Math.max(10, Math.min(34, Math.round(state.economy.totalPopulation / 360 - transitRelief)));
+  if (state.cityCars.length >= targetCars) return;
+
+  const toSpawn = Math.min(3, targetCars - state.cityCars.length);
+  // Collect road tiles across the map
+  const roadTiles: GridPoint[] = [];
+  for (let y = 0; y < state.mapHeight; y++) {
+    for (let x = 0; x < state.mapWidth; x++) {
+      const t = state.tiles[y][x];
+      if (t.road !== 'none' && t.station === 'none') roadTiles.push({ x, y });
+    }
+  }
+  if (roadTiles.length < 6) return;
+
+  for (let s = 0; s < toSpawn; s++) {
+    const start = roadTiles[Math.floor(Math.random() * roadTiles.length)];
+    const goal = roadTiles[Math.floor(Math.random() * roadTiles.length)];
+    if (Math.abs(start.x - goal.x) + Math.abs(start.y - goal.y) < 4) continue;
+    const path = findNetworkPath(state.tiles, start, goal, 'road');
+    if (!path || path.length < 4) continue;
+    const nextPt = path[1];
+    const city = state.cities[0];
+    const car: CityCar = {
+      id: nextEntityId(state, 'car'),
+      x: start.x,
+      y: start.y,
+      path,
+      pathIndex: 0,
+      progress: 0,
+      facingX: Math.sign(nextPt.x - start.x),
+      facingY: Math.sign(nextPt.y - start.y),
+      speed: 1.55 + Math.random() * 0.65,
+      variant: Math.floor(Math.random() * 6),
+      cityId: city?.id ?? '',
+    };
+    state.cityCars.push(car);
   }
 }
 
@@ -503,17 +610,24 @@ function runDailyTick(state: GameState): void {
     const paxStations = state.stations.filter(
       (s) =>
         s.cityId === city.id &&
-        (s.type === 'bus_terminal' || s.type === 'train_station' || s.type === 'river_port')
+        (s.type === 'bus_terminal' ||
+          s.type === 'train_station' ||
+          s.type === 'river_port' ||
+          s.type === 'airport')
     );
     if (paxStations.length === 0) continue;
 
     const dailyDemand = (city.population / 320) * fareStimulus * issDrag * (0.7 + city.happiness / 180);
     const perStation = dailyDemand / paxStations.length;
     for (const st of paxStations) {
-      const cap = st.type === 'train_station' || st.type === 'river_port' ? 260 : 110;
-      st.waiting.passengers = Math.min(cap, st.waiting.passengers + perStation);
+      const cap =
+        st.type === 'airport' || st.type === 'train_station' || st.type === 'river_port' ? 280 : 110;
+      st.waiting.passengers = Math.min(cap, st.waiting.passengers + perStation * (st.type === 'airport' ? 1.4 : 1.0));
     }
   }
+
+  // Spawn autonomous civilian city cars on streets & highways!
+  spawnCivilianCityCars(state);
 
   // 2b. External Border Gateway generates international tourists & imported goods!
   const tariffDrag = clamp(1 - state.fiscal.importTariff * 0.016, 0.25, 1.15);
@@ -590,7 +704,9 @@ function runAutonomousCompaniesAI(state: GameState): void {
           : fromSt.waiting[route.cargo];
       const routeVehicles = state.vehicles.filter((v) => v.routeId === route.id);
       const kind: VehicleKind =
-        route.mode === 'water'
+        route.mode === 'air'
+          ? 'airplane'
+          : route.mode === 'water'
           ? route.cargo === 'passengers'
             ? 'ferry'
             : 'cargo_ship'
@@ -603,7 +719,8 @@ function runAutonomousCompaniesAI(state: GameState): void {
           : 'truck';
       const spec = VEHICLE_SPECS[kind];
 
-      const maxVehiclesPerRoute = route.mode === 'rail' || route.mode === 'water' ? 2 : 4;
+      const maxVehiclesPerRoute =
+        route.mode === 'rail' || route.mode === 'water' || route.mode === 'air' ? 2 : 4;
       const profitableOrNew = route.monthlyRevenue >= route.monthlyCost * 0.9 || routeVehicles.length === 0;
 
       if (
@@ -632,6 +749,8 @@ function runAutonomousCompaniesAI(state: GameState): void {
             ? 'Aguardando trilhos e estações ferroviárias'
             : comp.specialty === 'water'
             ? 'Aguardando portos fluviais conectados no rio'
+            : comp.specialty === 'air'
+            ? 'Aguardando aeroportos públicos conectados'
             : 'Aguardando novas vias/terminais rentáveis';
       } else {
         comp.statusNote = `Operando ${myRoutes.length} linha(s) ativa(s)`;
@@ -673,9 +792,27 @@ function runAutonomousCompaniesAI(state: GameState): void {
     addNews(
       state,
       `${comp.name} inaugurou linha ${
-        spec.mode === 'rail' ? 'ferroviária' : spec.mode === 'water' ? 'fluvial' : 'rodoviária'
+        spec.mode === 'rail'
+          ? 'ferroviária'
+          : spec.mode === 'water'
+          ? 'fluvial'
+          : spec.mode === 'air'
+          ? 'aérea'
+          : 'rodoviária'
       }: ${route.name}.`,
       'positive'
+    );
+    playSimSound(
+      spec.mode === 'air'
+        ? 'plane'
+        : spec.mode === 'rail'
+        ? 'train'
+        : spec.mode === 'water'
+        ? 'ship'
+        : bestOpp.kind === 'bus'
+        ? 'bus'
+        : 'truck',
+      0.18
     );
   }
 }
@@ -725,6 +862,7 @@ function buyAndSpawnVehicle(
     progress: 0,
     x: startPt.x,
     y: startPt.y,
+    altitude: 0,
     facingX: Math.sign(nextPt.x - startPt.x),
     facingY: Math.sign(nextPt.y - startPt.y),
     speed: spec.baseSpeed * eraMeta.speedBonus,
@@ -752,6 +890,7 @@ function findBestRouteOpportunity(state: GameState, comp: Company): RouteOpportu
   const allowRoadFreight = comp.specialty === 'truck' || comp.specialty === 'mixed';
   const allowRail = comp.specialty === 'rail' || (!comp.isMicro && comp.specialty === 'mixed');
   const allowWater = comp.specialty === 'water';
+  const allowAir = comp.specialty === 'air';
 
   let best: RouteOpportunity | null = null;
 
@@ -759,7 +898,7 @@ function findBestRouteOpportunity(state: GameState, comp: Company): RouteOpportu
     aId: string,
     bId: string,
     cargo: CargoType,
-    mode: 'road' | 'rail' | 'water'
+    mode: 'road' | 'rail' | 'water' | 'air'
   ) =>
     state.routes.some(
       (r) =>
@@ -776,16 +915,35 @@ function findBestRouteOpportunity(state: GameState, comp: Company): RouteOpportu
     for (let j = i + 1; j < state.stations.length; j++) {
       const stB = state.stations[j];
 
-      // 1. PASSENGER ROUTES (City <-> City, City <-> External Border, OR River Port <-> River Port!)
+      // 1. PASSENGER ROUTES (City <-> City, External Border, River Ports, OR Airports!)
       const isCityPair = Boolean(stA.cityId && stB.cityId && stA.cityId !== stB.cityId);
       const isBorderPaxPair = Boolean(
         (stA.isExternalBorder && stB.cityId) || (stB.isExternalBorder && stA.cityId)
       );
       const bothPort = stA.type === 'river_port' && stB.type === 'river_port';
+      const bothAir = stA.type === 'airport' && stB.type === 'airport';
 
-      if (isCityPair || isBorderPaxPair || bothPort) {
+      if (isCityPair || isBorderPaxPair || bothPort || bothAir) {
         const bothBus = stA.type === 'bus_terminal' && stB.type === 'bus_terminal';
         const bothRail = stA.type === 'train_station' && stB.type === 'train_station';
+
+        if (bothAir && allowAir && !isPairServed(stA.id, stB.id, 'passengers', 'air')) {
+          const path = findNetworkPath(state.tiles, stA, stB, 'air');
+          if (path && path.length >= 6) {
+            const roi = estimateRouteROI(state, path, 'airplane', 'passengers', comp) * 1.25;
+            if (!best || roi > best.roiScore) {
+              best = {
+                from: stA,
+                to: stB,
+                cargo: 'passengers',
+                kind: 'airplane',
+                path,
+                roiScore: roi,
+                label: `Voo ${stA.name.replace('Aeroporto ', '')} ⇄ ${stB.name.replace('Aeroporto ', '')}`,
+              };
+            }
+          }
+        }
 
         if (bothPort && allowWater && !isPairServed(stA.id, stB.id, 'passengers', 'water')) {
           const path = findNetworkPath(state.tiles, stA, stB, 'water');
@@ -1547,6 +1705,8 @@ function runMonthlyTick(state: GameState): void {
       else if (t.station === 'freight_terminal') infraCost += MONTHLY_MAINTENANCE.freight_terminal;
       else if (t.station === 'train_station') infraCost += MONTHLY_MAINTENANCE.train_station;
       else if (t.station === 'river_port') infraCost += MONTHLY_MAINTENANCE.river_port;
+      else if (t.station === 'airport') infraCost += MONTHLY_MAINTENANCE.airport;
+      if (t.isTunnel) infraCost += MONTHLY_MAINTENANCE.tunnel;
     }
   }
   if (state.laws.speedLimit === 110) infraCost *= 1.15;
@@ -1907,7 +2067,17 @@ export function stepSimulation(state: GameState, dtRealSeconds: number): boolean
 
   const dtSim = clampedDt * state.speed;
   stepVehicles(state, dtSim);
+  stepCityCars(state, dtSim);
   updateRailwaySignals(state);
+
+  // Smooth Day/Night Cycle progression (1 full 24h cycle every ~75 sim-seconds when in 'auto' mode!)
+  if (state.dayCycle.mode === 'auto') {
+    state.dayCycle.timeOfDay = (state.dayCycle.timeOfDay + dtSim * 0.32) % 24;
+  } else if (state.dayCycle.mode === 'day') {
+    state.dayCycle.timeOfDay = 12;
+  } else {
+    state.dayCycle.timeOfDay = 23.2;
+  }
 
   // 1 sim day = 2.0 sim-seconds (so 1 month = 60s at 1x, 15s at 4x)
   state.dayProgress += dtSim / 2.0;
@@ -2048,6 +2218,103 @@ export function applyBuildTool(
       totalSpent += cost;
       builtCount += 1;
       spawnFloatingText(state, pt.x, pt.y, `-R$${cost}`, '#f87171');
+    } else if (tool === 'tunnel') {
+      if (tile.terrain === 'water' || tile.building !== 'none' || tile.station !== 'none') {
+        lastError = 'Túneis devem ser perfurados em morros/terra firme livre.';
+        continue;
+      }
+      if (tile.isTunnel) continue;
+      const cost = BUILD_COSTS.tunnel;
+      if (state.economy.treasury < cost) {
+        lastError = 'Caixa público insuficiente para perfurar túnel!';
+        break;
+      }
+      const isEndpoint = idx === 0 || idx === points.length - 1;
+      tile.isTunnel = true;
+      tile.tunnelMode = 'road';
+      tile.road = 'highway';
+      tile.tunnelPortalDir = isEndpoint ? (dragAxis === 'ew' ? (idx === 0 ? 1 : 3) : idx === 0 ? 0 : 2) : null;
+      state.economy.treasury -= cost;
+      totalSpent += cost;
+      builtCount += 1;
+      spawnFloatingText(state, pt.x, pt.y, `-R$${cost}`, '#fbbf24');
+    } else if (tool === 'airport') {
+      if (
+        pt.x < 2 ||
+        pt.y < 2 ||
+        pt.x + 2 >= state.mapWidth - 2 ||
+        pt.y + 1 >= state.mapHeight - 2
+      ) {
+        lastError = 'Aeroporto (3×2) precisa de espaço longe da borda.';
+        continue;
+      }
+      let ok = true;
+      for (let ox = 0; ox < 3 && ok; ox++) {
+        for (let oy = 0; oy < 2 && ok; oy++) {
+          const checkT = state.tiles[pt.y + oy][pt.x + ox];
+          if (
+            checkT.terrain === 'water' ||
+            checkT.building !== 'none' ||
+            checkT.station !== 'none' ||
+            checkT.road !== 'none' ||
+            checkT.rail !== 'none'
+          ) {
+            ok = false;
+          }
+        }
+      }
+      if (!ok) {
+        lastError = 'Aeroporto precisa de área livre 3×2 (pista + torre + terminal)!';
+        continue;
+      }
+      const cost = BUILD_COSTS.airport;
+      if (state.economy.treasury < cost) {
+        lastError = 'Caixa público insuficiente para Aeroporto!';
+        break;
+      }
+      for (let ox = 0; ox < 3; ox++) {
+        for (let oy = 0; oy < 2; oy++) {
+          gradeTileFlat(state.tiles, state.heights, pt.x + ox, pt.y + oy);
+          state.tiles[pt.y + oy][pt.x + ox].terrain = 'grass';
+        }
+      }
+      terrainModified = true;
+      const stId = nextEntityId(state, 'st');
+      const nearCity = findNearestCity(state, pt.x + 1, pt.y, 10);
+      state.tiles[pt.y][pt.x].airportPart = 'runway';
+      state.tiles[pt.y][pt.x + 1].airportPart = 'runway';
+      state.tiles[pt.y][pt.x + 2].airportPart = 'runway';
+      state.tiles[pt.y][pt.x + 1].station = 'airport';
+      state.tiles[pt.y][pt.x + 1].stationId = stId;
+      state.tiles[pt.y + 1][pt.x].airportPart = 'tower';
+      state.tiles[pt.y + 1][pt.x + 1].airportPart = 'terminal';
+
+      const st: Station = {
+        id: stId,
+        name: nearCity ? `Aeroporto ${nearCity.name}` : `Aeroporto Regional #${state.stations.length + 1}`,
+        type: 'airport',
+        x: pt.x + 1,
+        y: pt.y,
+        cityId: nearCity ? nearCity.id : null,
+        linkedIndustryIds: [],
+        waiting: {
+          passengers: nearCity ? 38 : 20,
+          grains: 0,
+          food: 0,
+          ore: 0,
+          steel: 0,
+          goods: 0,
+          timber: 0,
+        },
+        waitingDestinations: {},
+        monthlyThroughput: 0,
+      };
+      state.stations.push(st);
+      state.economy.treasury -= cost;
+      totalSpent += cost;
+      builtCount += 1;
+      spawnFloatingText(state, pt.x + 1, pt.y, `Aeroporto!`, '#6366f1');
+      addNews(state, `Novo Aeroporto Público inaugurado: ${st.name}!`, 'positive');
     } else if (tool === 'toll') {
       if (tile.road !== 'street' && tile.road !== 'highway') {
         lastError = 'Instale o pedágio sobre uma estrada ou rodovia existente.';
@@ -2500,6 +2767,10 @@ export function applyBuildTool(
       tile.signalRed = false;
       tile.isBridge = false;
       tile.bridgeAxis = null;
+      tile.isTunnel = false;
+      tile.tunnelMode = 'none';
+      tile.tunnelPortalDir = null;
+      tile.airportPart = 'none';
       state.economy.treasury -= cost;
       totalSpent += cost;
       builtCount += 1;
@@ -2508,6 +2779,7 @@ export function applyBuildTool(
   }
 
   if (builtCount > 0) {
+    playSimSound(tool === 'bulldoze' ? 'demolish' : 'build', 0.22, 180);
     if (terrainModified) {
       recomputeSlopesFromHeights(state.tiles, state.heights);
     }
@@ -2556,6 +2828,8 @@ export function spawnIndustryAt(
     type,
     x,
     y,
+    width: 1,
+    height: 1,
     cityId,
     produces: meta.produces,
     consumes: meta.consumes,
@@ -2746,6 +3020,7 @@ export function resolveFundingRequest(
 export function issuePublicBond(state: GameState, amount: number): void {
   state.economy.treasury += amount;
   state.economy.publicDebt += amount;
+  playSimSound('cash', 0.24, 250);
   addNews(
     state,
     `Tesouro emitiu R$ ${amount.toLocaleString('pt-BR')} em títulos públicos (Selic ${state.monetary.interestRate.toFixed(1)}%).`,

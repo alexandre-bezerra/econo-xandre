@@ -505,7 +505,7 @@ export function recomputeSlopesFromHeights(tiles: Tile[][], heights: number[][])
           t.climate = 'shore';
           if (t.terrain === 'forest') t.terrain = 'grass';
         } else if (base >= 3) {
-          t.climate = 'rock';
+          t.climate = mask !== 0 ? 'rock' : 'highland';
           t.terrain = 'hill';
         } else if (base === 2) {
           t.climate = mask !== 0 ? 'highland' : 'meadow';
@@ -688,6 +688,10 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
         signalRed: false,
         isBridge: false,
         bridgeAxis: null,
+        isTunnel: false,
+        tunnelMode: 'none',
+        tunnelPortalDir: null,
+        airportPart: 'none',
         station: 'none',
         stationId: null,
         building: 'none',
@@ -695,6 +699,8 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
         buildingVariant: Math.floor(rand() * 6),
         cityId: null,
         industryId: null,
+        industrySubX: 0,
+        industrySubY: 0,
         powerPlantId: null,
         waterPlantId: null,
         civicFacilityId: null,
@@ -845,6 +851,8 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
           type: 'market',
           x,
           y,
+          width: 1,
+          height: 1,
           cityId,
           produces: null,
           consumes: idx % 2 === 0 ? 'food' : 'goods',
@@ -867,33 +875,79 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     }
   });
 
-  // 2. Place Supply-Chain Industries
+  // 2. Place Multi-Tile 2x2 / 2x1 HD Supply-Chain Industries!
+  const findMultiTileSpot = (ax: number, ay: number, fw: number, fh: number, maxR = 8) => {
+    for (let r = 0; r <= maxR; r++) {
+      for (let dy = -r; dy <= r; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          const x0 = ax + dx;
+          const y0 = ay + dy;
+          if (x0 < 2 || y0 < 2 || x0 + fw >= w - 3 || y0 + fh >= h - 3) continue;
+          let ok = true;
+          for (let oy = 0; oy < fh && ok; oy++) {
+            for (let ox = 0; ox < fw && ok; ox++) {
+              const t = tiles[y0 + oy][x0 + ox];
+              if (
+                t.terrain === 'water' ||
+                t.building !== 'none' ||
+                t.station !== 'none' ||
+                t.road !== 'none' ||
+                t.rail !== 'none' ||
+                t.cityId !== null
+              ) {
+                ok = false;
+              }
+            }
+          }
+          if (ok) return { x: x0, y: y0 };
+        }
+      }
+    }
+    return null;
+  };
+
   const industryPlan: Array<{ type: IndustryType; ax: number; ay: number; label: string }> = [
     { type: 'farm', ax: 16, ay: 5, label: 'Fazenda & Moinho Boa Vista' },
-    { type: 'mill', ax: 22, ay: 9, label: 'Alimentos Imperial' },
+    { type: 'mill', ax: 22, ay: 9, label: 'Moinho Alimentos Imperial' },
     { type: 'farm', ax: 6, ay: 22, label: 'AgroVale Grãos' },
     { type: 'mine', ax: 36, ay: 20, label: 'Mineradora Serra Alta' },
-    { type: 'steelworks', ax: 27, ay: 29, label: 'Siderúrgica Nacional' },
-    { type: 'factory', ax: 18, ay: 34, label: 'Montadora Progresso' },
-    { type: 'lumber', ax: 35, ay: 5, label: 'Florestal Pinhal' },
-    { type: 'mill', ax: 14, ay: 27, label: 'Alimentos do Sul' },
+    { type: 'steelworks', ax: 26, ay: 29, label: 'Siderúrgica Nacional' },
+    { type: 'factory', ax: 17, ay: 34, label: 'Montadora Progresso' },
+    { type: 'lumber', ax: 34, ay: 5, label: 'Serraria Florestal Pinhal' },
+    { type: 'mill', ax: 13, ay: 27, label: 'Alimentos do Sul' },
   ];
 
   for (const plan of industryPlan) {
-    const spot = findFlatLandNear(plan.ax, plan.ay, 7, true);
-    if (!spot) continue;
-    const t = tiles[spot.y][spot.x];
     const meta = INDUSTRY_META[plan.type];
+    const spot = findMultiTileSpot(plan.ax, plan.ay, meta.width, meta.height, 8);
+    if (!spot) continue;
     const indId = genId('ind');
-    t.building = 'industry';
-    t.industryId = indId;
-    if (t.terrain === 'forest') t.terrain = 'grass';
+    // Grade the multi-tile footprint cleanly flat!
+    for (let oy = 0; oy < meta.height; oy++) {
+      for (let ox = 0; ox < meta.width; ox++) {
+        gradeTileFlat(tiles, heights, spot.x + ox, spot.y + oy);
+      }
+    }
+    recomputeSlopesFromHeights(tiles, heights);
+
+    for (let oy = 0; oy < meta.height; oy++) {
+      for (let ox = 0; ox < meta.width; ox++) {
+        const t = tiles[spot.y + oy][spot.x + ox];
+        t.building = 'industry';
+        t.industryId = indId;
+        t.industrySubX = ox;
+        t.industrySubY = oy;
+        if (t.terrain === 'forest') t.terrain = 'grass';
+      }
+    }
     industries.push({
       id: indId,
       name: plan.label,
       type: plan.type,
       x: spot.x,
       y: spot.y,
+      width: meta.width,
+      height: meta.height,
       cityId: null,
       produces: meta.produces,
       consumes: meta.consumes,
@@ -1047,6 +1101,68 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
   if (cities.length >= 5) {
     placeStarterRiverPort(cities[2].centerX, cities[2].centerY + 4, `Porto Fluvial ${cities[2].name}`, cities[2].id);
     placeStarterRiverPort(cities[4].centerX, cities[4].centerY - 5, `Porto Fluvial ${cities[4].name}`, cities[4].id);
+  }
+
+  // 3e. Place 2 Starter Airports (Domestic near Nova Esperança + International near Vale do Sol / South-West!)
+  // That way Linhas Aéreas Brasil immediately flies HD BOAC 707 / 747 / Concorde / A320 across the sky!
+  const placeStarterAirport = (ax: number, ay: number, name: string, cityId: string | null, isExt = false) => {
+    for (let r = 0; r <= 7; r++) {
+      for (let dy = -r; dy <= r; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          const x = ax + dx;
+          const y = ay + dy;
+          if (x < 3 || y < 3 || x + 2 >= w - 3 || y + 1 >= h - 3) continue;
+          let ok = true;
+          for (let ox = 0; ox < 3 && ok; ox++) {
+            for (let oy = 0; oy < 2 && ok; oy++) {
+              const t = tiles[y + oy][x + ox];
+              if (t.terrain === 'water' || t.building !== 'none' || t.station !== 'none' || t.road !== 'none' || t.rail !== 'none') ok = false;
+            }
+          }
+          if (!ok) continue;
+          for (let ox = 0; ox < 3; ox++) {
+            for (let oy = 0; oy < 2; oy++) {
+              gradeTileFlat(tiles, heights, x + ox, y + oy);
+            }
+          }
+          recomputeSlopesFromHeights(tiles, heights);
+
+          const stId = genId('st');
+          // 3-tile Runway along (x..x+2, y) + Terminal at (x+1, y+1) + Control Tower at (x, y+1)
+          tiles[y][x].airportPart = 'runway';
+          tiles[y][x + 1].airportPart = 'runway';
+          tiles[y][x + 2].airportPart = 'runway';
+          tiles[y][x + 1].station = 'airport';
+          tiles[y][x + 1].stationId = stId;
+          tiles[y + 1][x].airportPart = 'tower';
+          tiles[y + 1][x + 1].airportPart = 'terminal';
+          for (let ox = 0; ox < 3; ox++) {
+            tiles[y][x + ox].terrain = 'grass';
+            tiles[y + 1][x + ox].terrain = 'grass';
+          }
+          const st: Station = {
+            id: stId,
+            name,
+            type: 'airport',
+            x: x + 1,
+            y,
+            cityId,
+            isExternalBorder: isExt,
+            linkedIndustryIds: [],
+            waiting: { ...emptyWaiting(), passengers: 44 },
+            waitingDestinations: {},
+            monthlyThroughput: 0,
+          };
+          stations.push(st);
+          return st;
+        }
+      }
+    }
+    return null;
+  };
+  if (cities.length >= 4) {
+    placeStarterAirport(cities[0].centerX - 6, cities[0].centerY - 5, `Aeroporto ${cities[0].name}`, cities[0].id);
+    placeStarterAirport(cities[3].centerX - 5, cities[3].centerY + 4, `Aeroporto Internacional ${cities[3].name}`, cities[3].id);
   }
   // Includes: Customs Building + External Bus Terminal + External Freight Terminal + External Train Station
   // plus highway & rail stubs extending to the map edge (x = w - 1)!
@@ -1380,6 +1496,24 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     },
     {
       id: genId('comp'),
+      name: 'Linhas Aéreas Brasil',
+      specialty: 'air',
+      color: '#6366f1',
+      accentColor: '#e0e7ff',
+      cash: 64000,
+      debt: 10000,
+      monthlyRevenue: 0,
+      monthlyExpense: 0,
+      lastMonthProfit: 0,
+      reputation: 84,
+      isMicro: false,
+      foundedMonth: 1,
+      bankrupt: false,
+      aiCooldown: 1,
+      statusNote: 'Preparando voos comerciais entre aeroportos',
+    },
+    {
+      id: genId('comp'),
       name: 'Expresso MicroLog',
       specialty: 'mixed',
       color: '#a855f7',
@@ -1488,6 +1622,8 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     companies,
     routes: [],
     vehicles: [],
+    cityCars: [],
+    dayCycle: { timeOfDay: 10.5, mode: 'auto' },
     fiscal,
     monetary,
     laws,
