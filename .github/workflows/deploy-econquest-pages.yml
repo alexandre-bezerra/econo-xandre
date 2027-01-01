@@ -26,7 +26,9 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-          cache-dependency-path: "econquest-web/package-lock.json"
+          cache-dependency-path: |
+            econquest-web/package-lock.json
+            simupib/package-lock.json
 
       - name: Install EconQuest Web dependencies
         working-directory: econquest-web
@@ -38,6 +40,14 @@ jobs:
 
       - name: Build EconQuest Web
         working-directory: econquest-web
+        run: npm run build
+
+      - name: Install SimuPIB dependencies
+        working-directory: simupib
+        run: npm ci
+
+      - name: Build SimuPIB
+        working-directory: simupib
         run: npm run build
 
       - name: Assemble Multi-Project GitHub Pages Site (_site)
@@ -85,7 +95,11 @@ jobs:
             cp -r eco-workbench-handbook/js _site/eco-workbench-handbook/js
           fi
 
-          ls -la _site _site/econquest-web _site/biblia-da-economia _site/eco-workbench-handbook
+          # 7. SimuPIB — Simulador de Transportes & Macroeconomia (/simupib/)
+          mkdir -p _site/simupib
+          cp -r simupib/dist/. _site/simupib/
+
+          ls -la _site _site/econquest-web _site/simupib _site/biblia-da-economia _site/eco-workbench-handbook
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -436,8 +436,8 @@
 
           <div class="stats-row">
             <div class="stat-box">
-              <div class="stat-num font-display">5 Projetos</div>
-              <div class="stat-label">Apps Web, Handbook &amp; Pesquisas</div>
+              <div class="stat-num font-display">6 Projetos</div>
+              <div class="stat-label">Apps Web, Jogo, Handbook &amp; Pesquisas</div>
             </div>
             <div class="stat-box">
               <div class="stat-num font-display">18 Deptos</div>
@@ -483,6 +483,21 @@
 
       // Para adicionar novas criações no futuro, basta incluir um novo objeto nesta lista!
       const PROJECTS = [
+        {
+          id: 'simupib',
+          category: 'Simulador & Jogo',
+          folder: '/simupib/',
+          title: 'SimuPIB — Transportes & Macroeconomia',
+          subtitle: 'Simulador Isométrico com Agentes Privados Autônomos e Gestão Pública',
+          description:
+            'Releitura macroeconômica inspirada no Simutrans (com sprites reais pak64 e terreno inclinado): você atua como o Poder Público gerenciando infraestrutura (rodovias, ferrovias eletrificadas, portos fluviais, energia, água e esgoto), segurança (Delegacia, Bombeiros, IBAMA), política fiscal/monetária (Selic, ICMS, ISS, Tarifa Aduaneira), fronteira de comércio exterior e eleições a cada 4 anos — enquanto empresas privadas de transporte operam frotas e rotas de forma 100% autônoma.',
+          gradient: 'linear-gradient(135deg, #0284C7, #059669, #0F172A)',
+          tags: ['Canvas Isométrico', 'Agentes IA', 'Macroeconomia', 'Política Fiscal/Selic', '1960→2020+'],
+          primaryAction: { label: 'Jogar SimuPIB →', href: './simupib/' },
+          secondaryActions: [
+            { label: 'Código-Fonte', href: REPO_URL + '/simupib', external: true },
+          ],
+        },
         {
           id: 'econquest-web',
           category: 'Aplicação Web',
