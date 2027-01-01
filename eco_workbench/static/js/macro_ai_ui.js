@@ -323,7 +323,16 @@ window.MacroAiUI = {
       this.fetchMacro(false);
       return;
     }
-    const bcbMap = { selic: "432", ipca12: "13522", ptax: "1", ibcbr: "24363", divida: "13762" };
+    const bcbMap = {
+      selic: "432",
+      ipca12: "13522",
+      ptax: "1",
+      ibcbr: "24363",
+      desoc_bcb: "24369",
+      endiv: "29037",
+      primario: "5793",
+      divida: "13762",
+    };
     document.getElementById("macroSourceMode").value = "bcb";
     this.toggleSourceControls();
     if (bcbMap[key]) document.getElementById("selBcbCode").value = bcbMap[key];

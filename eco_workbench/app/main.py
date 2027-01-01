@@ -14,6 +14,7 @@ from app.core.router import router as core_router
 from app.db import db_session, init_db
 from app.market.router import router as market_router
 from app.market.seed import seed_initial_data
+from app.workstation.router import router as workstation_router
 
 
 @asynccontextmanager
@@ -51,6 +52,7 @@ templates = Jinja2Templates(directory=str(settings.templates_dir))
 app.include_router(core_router)
 app.include_router(market_router)
 app.include_router(ai_router)
+app.include_router(workstation_router)
 
 
 @app.get("/health")

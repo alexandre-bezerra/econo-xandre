@@ -60,6 +60,7 @@ window.EcoApp = {
     }
     if (tabName === "macro") window.MacroAiUI?.loadMacroTab();
     if (tabName === "journal") window.TraderOpsUI?.loadJournal();
+    if (tabName === "workstation") window.WorkstationUI?.openTab();
   },
 
   async updateLakehouseBadge() {
@@ -126,6 +127,7 @@ window.EcoApp = {
         { label: "Abrir Carteira Real (Transações)", hint: "Tab 2", run: () => this.switchTab("portfolio") },
         { label: "Otimização HRP / Quant Lab", hint: "Tab 4", run: () => this.switchTab("quant") },
         { label: "Macro Core (BCB / IBGE / VPL-TIR)", hint: "Tab 5", run: () => this.switchTab("macro") },
+        { label: "Workstation Financeira Quantitativa (5 Motores)", hint: "Tab 7", run: () => this.switchTab("workstation") },
         { label: "Alternar Retorno Real (IPCA) no Gráfico", hint: "Macro-Quant", run: () => {
           const chk = document.getElementById("chkChartRealIpca");
           chk.checked = !chk.checked;
@@ -219,6 +221,7 @@ window.EcoApp = {
     await window.ScreenerQuantUI?.init();
     await window.MacroAiUI?.init();
     await window.TraderOpsUI?.init();
+    window.WorkstationUI?.init();
     await this.updateLakehouseBadge();
     this.connectSse();
   },

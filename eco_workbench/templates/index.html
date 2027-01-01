@@ -68,6 +68,7 @@
     <button class="tab-btn senior-only-hint" data-tab="quant">4. Quant Lab &amp; RRG</button>
     <button class="tab-btn" data-tab="macro">5. Macro Core &amp; Alertas</button>
     <button class="tab-btn" data-tab="journal">6. Diário de Trades &amp; Escola</button>
+    <button class="tab-btn" data-tab="workstation">7. Workstation Quantitativa (5 Motores)</button>
   </nav>
 
   <main class="main-wrap">
@@ -529,8 +530,8 @@
       <div class="panel">
         <div class="panel-head">
           <span class="panel-title">
-            BCB SGS &amp; IBGE SIDRA — Explorador de Trajetórias Macro (28 Séries + Código Livre)
-            <span class="tip" data-tip="Consulte a trajetória completa de 22 séries oficiais do BCB SGS (ou qualquer código livre) e 6 tabelas do IBGE SIDRA, aplique Acum. 12m/YoY/Base 100 e compare 2 séries em eixo duplo.">?</span>
+            BCB SGS &amp; IBGE SIDRA — Explorador de Trajetórias Macro (31 Séries + Código Livre)
+            <span class="tip" data-tip="Consulte a trajetória completa de 25 séries oficiais do BCB SGS (incluindo todos os indicadores do Radar LifeHub) e 6 tabelas do IBGE SIDRA, aplique Acum. 12m/YoY/Base 100 e compare 2 séries em eixo duplo.">?</span>
           </span>
           <span class="badge mono" id="macroSourceBadge">Pronto</span>
         </div>
@@ -538,14 +539,16 @@
         <!-- 1-Click Quick Macro Trajectories -->
         <div class="preset-bar">
           <span class="muted" style="font-size:11px;font-weight:700;">Atalhos Rápidos:</span>
-          <button class="preset-chip" data-macro-quick="selic">📈 Trajetória Selic Meta (432)</button>
-          <button class="preset-chip" data-macro-quick="real_interest">⚖️ Juro Real Ex-Post (Selic × IPCA 12m)</button>
+          <button class="preset-chip" data-macro-quick="selic">📈 Selic Meta (432)</button>
+          <button class="preset-chip" data-macro-quick="real_interest">⚖️ Juro Real Ex-Post</button>
           <button class="preset-chip" data-macro-quick="ipca12">🔥 IPCA 12m (13522)</button>
-          <button class="preset-chip" data-macro-quick="ptax">💵 Dólar PTAX (1)</button>
-          <button class="preset-chip" data-macro-quick="ibcbr">🏭 IBC-Br Atividade (24363)</button>
-          <button class="preset-chip" data-macro-quick="divida">🏛️ Dívida Bruta % PIB (13762)</button>
-          <button class="preset-chip" data-macro-quick="pnad">👷 Desemprego PNAD (IBGE)</button>
-          <button class="preset-chip" data-macro-quick="pib_q">📊 PIB Trimestral (IBGE)</button>
+          <button class="preset-chip" data-macro-quick="ptax">💵 PTAX USD (1)</button>
+          <button class="preset-chip" data-macro-quick="ibcbr">🏭 IBC-Br (24363)</button>
+          <button class="preset-chip" data-macro-quick="desoc_bcb">👷 Desocupação BCB (24369)</button>
+          <button class="preset-chip" data-macro-quick="endiv">💳 Endivid. Famílias (29037)</button>
+          <button class="preset-chip" data-macro-quick="primario">📊 Res. Primário 12m (5793)</button>
+          <button class="preset-chip" data-macro-quick="divida">🏛️ Dívida Bruta (13762)</button>
+          <button class="preset-chip" data-macro-quick="pib_q">🇧🇷 PIB Trim. (IBGE)</button>
         </div>
 
         <!-- Row 1: Source & Series Selector -->
@@ -760,6 +763,75 @@
         </div>
       </div>
     </section>
+
+    <!-- ============================================================ -->
+    <!-- TAB 7: WORKSTATION FINANCEIRA QUANTITATIVA (MIGRADA LIFEHUB) -->
+    <!-- ============================================================ -->
+    <section class="tab-pane" id="tab-workstation">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <span class="panel-title">Workstation Financeira Quantitativa · 5 Motores (NumPy + SciPy)</span>
+            <span class="badge badge-live" style="margin-left:6px;">DU/252 · DC/365 · Excel Paste</span>
+          </div>
+          <div class="filter-bar">
+            <button class="btn btn-blue btn-sm" id="btnWsImportBcb" title="Importa Selic Meta e IPCA 12m ao vivo do BCB para a calculadora atual">↓ Importar Selic/IPCA (BCB)</button>
+            <button class="btn btn-primary btn-sm" id="btnWsSaveScenario">💾 Salvar Cenário</button>
+            <button class="btn btn-sm" id="btnWsCopy">📋 Copiar</button>
+            <button class="btn btn-sm" id="btnWsCsv">↓ CSV</button>
+            <button class="btn btn-sm" id="btnWsJson">↓ JSON</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="wsModuleTabs" style="margin-bottom:8px;"></div>
+        <div class="preset-bar" id="wsOpPills" style="margin-bottom:0;"></div>
+      </div>
+
+      <!-- Saved Scenarios View -->
+      <div class="panel" id="wsSavedWrap" style="display:none;">
+        <div class="panel-head"><span class="panel-title">Cenários Quantitativos Salvos (SQLite Local)</span></div>
+        <div id="wsSavedList"></div>
+      </div>
+
+      <!-- Active Calculator Workspace -->
+      <div class="grid-2" id="wsWorkGrid" style="grid-template-columns: 0.9fr 1.35fr;">
+        <!-- Left: Inputs -->
+        <div class="panel" style="margin-bottom:0;">
+          <div class="panel-head">
+            <span class="panel-title" id="wsFormTitle">Calculadora</span>
+          </div>
+          <form id="wsForm"></form>
+          <button class="btn btn-primary" id="btnWsRun" type="button" style="width:100%;justify-content:center;padding:8px;margin-top:6px;">
+            ⚡ Calcular (NumPy / SciPy)
+          </button>
+          <div id="wsErrorBox" class="guardrail guardrail-danger" style="display:none;margin-top:8px;"></div>
+        </div>
+
+        <!-- Right: KPIs, Transparency, Visualization & Series Table -->
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-head">
+              <span class="panel-title">Resultado Principal &amp; KPIs</span>
+              <span class="badge badge-delayed" id="wsWarnBadge" style="display:none;"></span>
+            </div>
+            <div class="kpi-strip" id="wsKpiGrid" style="margin-bottom:0;"></div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-head"><span class="panel-title">Transparência — Fórmula &amp; Premissas</span></div>
+            <div id="wsFormulaBox" class="mono" style="background:#060c17;border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:11.5px;color:#6ee7b7;overflow-x:auto;"></div>
+            <div id="wsPremissasBox" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-head"><span class="panel-title">Visualização, Sensibilidade &amp; Série Completa</span></div>
+            <div id="wsChartBox" style="width:100%;height:260px;"></div>
+            <div id="wsSensitivityWrap" style="display:none;overflow:auto;"></div>
+            <div id="wsTableWrap" class="table-wrap" style="max-height:240px;margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Command Palette (Ctrl+K) -->
@@ -813,5 +885,6 @@
   <script src="/static/js/screener_quant_ui.js?v={{ asset_v }}"></script>
   <script src="/static/js/macro_ai_ui.js?v={{ asset_v }}"></script>
   <script src="/static/js/trader_ops_ui.js?v={{ asset_v }}"></script>
+  <script src="/static/js/workstation_ui.js?v={{ asset_v }}"></script>
 </body>
 </html>

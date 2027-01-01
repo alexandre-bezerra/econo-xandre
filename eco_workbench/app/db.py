@@ -69,6 +69,7 @@ def init_db(target_engine: Engine | None = None) -> None:
     """Additive schema creation — never drops or alters existing tables destructively."""
     from app.core import models as _core_models  # noqa: F401
     from app.market import models as _market_models  # noqa: F401
+    from app.workstation import models as _ws_models  # noqa: F401
 
     eng = target_engine or engine
     with sqlite_write_lock:

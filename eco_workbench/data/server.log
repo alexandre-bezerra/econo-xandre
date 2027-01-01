@@ -111,3 +111,240 @@ INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 INFO:     127.0.0.1:54816 - "GET /health HTTP/1.1" 200 OK
 INFO:     127.0.0.1:54819 - "PATCH /api/market/assets/ELET3.SA HTTP/1.1" 200 OK
 INFO:     127.0.0.1:54819 - "GET / HTTP/1.1" 200 OK
+INFO:     Started server process [2800]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51421 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59683 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET /static/css/terminal.css?v=1798573948 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53438 - "GET /static/js/market_grid.js?v=1798573948 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58869 - "GET /static/js/app.js?v=1798573948 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54186 - "GET /static/js/market_charts.js?v=1798573948 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51476 - "GET /static/js/portfolio_ui.js?v=1798573948 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50998 - "GET /static/js/screener_quant_ui.js?v=1798573948 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51476 - "GET /static/js/trader_ops_ui.js?v=1798573948 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET /static/js/macro_ai_ui.js?v=1798573948 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58869 - "GET /static/vendor/chart.umd.min.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54186 - "GET /static/vendor/echarts.min.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53438 - "GET /static/vendor/lightweight-charts.standalone.production.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:51476 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64612 - "GET /api/market/portfolios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET /api/market/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET /api/market/history/PETR4.SA?interval=1d&adjusted=true&real_ipca=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET /api/market/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET /api/core/presets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET /api/market/regime HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET /api/market/diagnosis/PETR4.SA HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET /api/market/lakehouse/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64612 - "GET /api/market/stream?interval=30&auto_fetch=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54504 - "POST /api/market/refresh HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54504 - "GET /api/market/lakehouse/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54504 - "GET /api/market/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54504 - "GET /api/market/history/PETR4.SA?interval=1d&adjusted=true&real_ipca=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54504 - "GET /api/market/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54504 - "GET /api/market/regime HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54504 - "GET /api/market/diagnosis/PETR4.SA HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65109 - "GET /api/market/portfolios/1/transactions HTTP/1.1" 200 OK
+C:\Users\alexa\ProjetosGIT\econo-xandre\eco_workbench\app\market\portfolio_engine.py:362: FutureWarning: The default fill_method='pad' in DataFrame.pct_change is deprecated and will be removed in a future version. Either fill in any non-leading NA values prior to calling pct_change or specify 'fill_method=None' to not fill NA values.
+  corr_df = prices_adj[corr_tickers].pct_change() if len(corr_tickers) >= 2 else pd.DataFrame()
+INFO:     127.0.0.1:54369 - "GET /api/market/portfolios/1/performance?real_ipca=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54751 - "POST /api/market/screener HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59427 - "GET /api/market/rrg?benchmark=%5EBVSP&group_by=sector&trail_weeks=5 HTTP/1.1" 200 OK
+C:\Users\alexa\ProjetosGIT\econo-xandre\eco_workbench\app\market\quant_lab.py:95: FutureWarning: The default fill_method='pad' in DataFrame.pct_change is deprecated and will be removed in a future version. Either fill in any non-leading NA values prior to calling pct_change or specify 'fill_method=None' to not fill NA values.
+  rets = conv.pct_change().dropna(how="all").ffill().dropna()
+INFO:     127.0.0.1:59427 - "POST /api/market/quant/optimize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61725 - "GET /api/market/yield-curve HTTP/1.1" 200 OK
+C:\Users\alexa\ProjetosGIT\econo-xandre\eco_workbench\app\market\quant_lab.py:192: FutureWarning: The default fill_method='pad' in DataFrame.pct_change is deprecated and will be removed in a future version. Either fill in any non-leading NA values prior to calling pct_change or specify 'fill_method=None' to not fill NA values.
+  rets = prices[[target_ticker.upper()] + avail_factors].pct_change().dropna()
+INFO:     127.0.0.1:55654 - "POST /api/market/quant/macro-factors HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60542 - "GET /api/market/yield-curve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60542 - "GET /api/market/alerts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60542 - "GET /api/core/macro-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56877 - "GET /api/core/bcb/432?start_date=2020-01-01&transform=raw&force_refresh=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55198 - "GET /api/market/journal HTTP/1.1" 200 OK
+INFO:     Started server process [16928]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started server process [7212]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60700 - "GET /api/health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60700 - "GET /api/health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60701 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60998 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60998 - "GET /static/css/terminal.css?v=1798660133 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54512 - "GET /static/vendor/lightweight-charts.standalone.production.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49286 - "GET /static/vendor/echarts.min.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58923 - "GET /static/vendor/chart.umd.min.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63070 - "GET /static/js/app.js?v=1798660133 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64918 - "GET /static/js/market_grid.js?v=1798660133 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60998 - "GET /static/js/market_charts.js?v=1798660133 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63070 - "GET /static/js/portfolio_ui.js?v=1798660133 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64918 - "GET /static/js/screener_quant_ui.js?v=1798660133 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60998 - "GET /static/js/macro_ai_ui.js?v=1798660133 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63070 - "GET /static/js/trader_ops_ui.js?v=1798660133 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63070 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49286 - "GET /api/market/portfolios HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49286 - "GET /api/market/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49286 - "GET /api/market/history/PETR4.SA?interval=1d&adjusted=true&real_ipca=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49286 - "GET /api/market/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49286 - "GET /api/core/presets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49286 - "GET /api/market/regime HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49286 - "GET /api/market/diagnosis/PETR4.SA HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49286 - "GET /api/market/lakehouse/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49286 - "GET /api/market/stream?interval=30&auto_fetch=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60537 - "POST /api/market/refresh HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60537 - "GET /api/market/lakehouse/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60537 - "GET /api/market/snapshot HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60537 - "GET /api/market/history/PETR4.SA?interval=1d&adjusted=true&real_ipca=false HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60537 - "GET /api/market/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60537 - "GET /api/market/regime HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60537 - "GET /api/market/diagnosis/PETR4.SA HTTP/1.1" 200 OK
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['BZ=F', 'ZS=F', 'GC=F', 'CL=F', 'ZC=F']: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['BZ=F', 'ZS=F', 'CL=F', 'ZC=F', 'GC=F']: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['ZS=F', 'BZ=F', 'GC=F', 'ZC=F', 'CL=F']: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['ZS=F', 'BZ=F', 'CL=F', 'GC=F', 'ZC=F']: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['ZS=F', 'BZ=F', 'CL=F', 'GC=F', 'ZC=F']: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['ZS=F', 'BZ=F', 'CL=F', 'GC=F', 'ZC=F']: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['ZS=F', 'BZ=F', 'GC=F', 'ZC=F', 'CL=F']: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['ZS=F', 'BZ=F', 'CL=F', 'ZC=F', 'GC=F']: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['ZS=F', 'BZ=F', 'CL=F', 'GC=F', 'ZC=F']: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['BZ=F', 'ZS=F', 'CL=F', 'GC=F', 'ZC=F']: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['ZS=F', 'BZ=F', 'GC=F', 'CL=F', 'ZC=F']: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['BZ=F', 'ZS=F', 'ZC=F', 'GC=F', 'CL=F']: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['BZ=F', 'ZS=F', 'GC=F', 'ZC=F', 'CL=F']: possibly delisted; no price data found  (period=5d)
+INFO:     127.0.0.1:58155 - "GET /api/health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58155 - "GET /api/health HTTP/1.1" 404 Not Found
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['BZ=F', 'ZS=F', 'GC=F', 'CL=F', 'ZC=F']: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['BZ=F', 'ZS=F', 'CL=F', 'ZC=F', 'GC=F']: possibly delisted; no price data found  (period=5d)
+INFO:     127.0.0.1:51075 - "GET /api/health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51075 - "GET /api/health HTTP/1.1" 404 Not Found
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['ZS=F', 'BZ=F', 'ZC=F', 'CL=F', 'GC=F']: possibly delisted; no price data found  (period=5d)
+$BZ=F: possibly delisted; no price data found  (period=5d)
+$ZS=F: possibly delisted; no price data found  (period=5d)
+$CL=F: possibly delisted; no price data found  (period=5d)
+$GC=F: possibly delisted; no price data found  (period=5d)
+$ZC=F: possibly delisted; no price data found  (period=5d)
+
+5 Failed downloads:
+['BZ=F', 'ZS=F', 'CL=F', 'GC=F', 'ZC=F']: possibly delisted; no price data found  (period=5d)
+INFO:     Started server process [10088]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
