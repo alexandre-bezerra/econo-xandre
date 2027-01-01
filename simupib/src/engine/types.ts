@@ -28,7 +28,52 @@ export type IndustryType =
   | 'lumber'
   | 'market';
 
-export type PowerPlantKind = 'coal' | 'wind' | 'solar';
+export type PowerPlantKind = 'coal' | 'gas' | 'wind' | 'solar';
+
+export type RoadStyleId = 'dirt' | 'cobble' | 'city_road' | 'highway' | 'concrete';
+export type RailStyleId = 'wood' | 'concrete' | 'high_speed';
+export type BridgeStyleId =
+  | 'road_wood'
+  | 'road_brick'
+  | 'road_concrete'
+  | 'road_truss'
+  | 'rail_brick'
+  | 'rail_steel'
+  | 'rail_hs';
+export type TunnelStyleId =
+  | 'road_stone'
+  | 'road_brick'
+  | 'road_concrete'
+  | 'rail_stone'
+  | 'rail_concrete';
+export type BusStationStyleId = 'old' | 'standard' | 'modern';
+export type FreightStationStyleId = 'small' | 'standard' | 'large';
+export type TrainStationStyleId = 'wood' | 'classic' | 'modern';
+export type StationStyleId = BusStationStyleId | FreightStationStyleId | TrainStationStyleId;
+
+export interface BuildVariantSelection {
+  street: 'dirt' | 'cobble' | 'city_road';
+  highway: 'highway' | 'concrete';
+  roadBridge: 'road_wood' | 'road_brick' | 'road_concrete' | 'road_truss';
+  rail: 'wood' | 'concrete' | 'high_speed';
+  railBridge: 'rail_brick' | 'rail_steel' | 'rail_hs';
+  tunnel: TunnelStyleId;
+  bus_terminal: BusStationStyleId;
+  freight_terminal: FreightStationStyleId;
+  train_station: TrainStationStyleId;
+  power_plant: PowerPlantKind;
+}
+
+export interface MapConfig {
+  mapSize: 40 | 52 | 68 | 84;
+  cityCount: number;
+  industryDensity: 'low' | 'medium' | 'high';
+  terrainRelief: 'flat' | 'hills' | 'mountainous';
+  startYear: number;
+  startingTreasury: number;
+  sandboxMode: boolean;
+  seed?: number;
+}
 
 export type BuildingKind =
   | 'none'
@@ -52,7 +97,9 @@ export interface Tile {
   terrain: TerrainType;
   treeSeed: number;
   road: RoadType;
+  roadStyle?: RoadStyleId;
   rail: RailType;
+  railStyle?: RailStyleId;
   powerline: boolean;
   powered: boolean;
   waterPipe: boolean; // water distribution pipeline
@@ -62,12 +109,15 @@ export interface Tile {
   signalRed: boolean;
   isBridge: boolean;
   bridgeAxis: 'ns' | 'ew' | null;
+  bridgeStyle?: BridgeStyleId;
   isTunnel: boolean; // underground road/rail bore inside hill
   tunnelMode: 'none' | 'road' | 'rail';
   tunnelPortalDir: number | null; // 0..3 hillside portal entrance
+  tunnelStyle?: TunnelStyleId;
   airportPart: 'none' | 'runway' | 'terminal' | 'tower';
   station: StationType;
   stationId: string | null;
+  stationStyle?: StationStyleId;
   building: BuildingKind;
   buildingLevel: number;
   buildingVariant: number;
@@ -230,6 +280,7 @@ export interface Station {
   id: string;
   name: string;
   type: Exclude<StationType, 'none'>;
+  style?: StationStyleId;
   x: number;
   y: number;
   cityId: string | null;

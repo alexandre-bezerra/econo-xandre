@@ -8,10 +8,13 @@ import {
   Factory,
   FastForward,
   Flame,
+  FolderOpen,
   Globe,
+  Grid3X3,
   HandCoins,
   Landmark,
   Layers,
+  Map as MapIcon,
   Moon,
   Mountain,
   MousePointer2,
@@ -21,6 +24,7 @@ import {
   PlugZap,
   RotateCcw,
   Route as RouteIcon,
+  Save,
   Scale,
   Shield,
   ShieldAlert,
@@ -42,11 +46,27 @@ import { GameCanvas } from './components/GameCanvas';
 import { GameWindows, WindowId } from './components/GameWindows';
 import { InspectorCard } from './components/InspectorCard';
 import { Minimap } from './components/Minimap';
-import { ERA_META, getEraFromYear, TOOL_LIST } from './engine/constants';
+import { StartMenuModal } from './components/StartMenuModal';
+import { VariantBar } from './components/VariantBar';
+import {
+  DEFAULT_BUILD_VARIANTS,
+  DEFAULT_MAP_CONFIG,
+  ERA_META,
+  getEraFromYear,
+  TOOL_LIST,
+} from './engine/constants';
 import { generateWorld } from './engine/mapGen';
+import { downloadSaveFile, parseSaveFile } from './engine/saveLoad';
 import { advanceHistoricalEra, getMonthLabel, resolveElection } from './engine/simulation';
 import { isSoundEnabled, playSimSound, setSoundEnabled } from './engine/sound';
-import { GameState, OverlayMode, SelectionTarget, ToolId } from './engine/types';
+import {
+  BuildVariantSelection,
+  GameState,
+  MapConfig,
+  OverlayMode,
+  SelectionTarget,
+  ToolId,
+} from './engine/types';
 import { CameraState, tileToWorld } from './renderer/isoRenderer';
 
 function getToolIcon(id: ToolId) {
@@ -97,8 +117,17 @@ function getToolIcon(id: ToolId) {
 }
 
 export const App: React.FC = () => {
-  const stateRef = useRef<GameState>(generateWorld());
+  const [mapConfig, setMapConfig] = useState<MapConfig>(() => ({ ...DEFAULT_MAP_CONFIG }));
+  const stateRef = useRef<GameState>(generateWorld(DEFAULT_MAP_CONFIG));
   const cameraRef = useRef<CameraState>({ x: 0, y: 0, zoom: 0.72 });
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [showStartMenu, setShowStartMenu] = useState(true);
+  const [hasStartedGame, setHasStartedGame] = useState(false);
+  const [showGrid, setShowGrid] = useState(false);
+  const [buildVariants, setBuildVariants] = useState<BuildVariantSelection>(() => ({
+    ...DEFAULT_BUILD_VARIANTS,
+  }));
 
   const [syncTick, setSyncTick] = useState(0);
   const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
@@ -142,6 +171,11 @@ export const App: React.FC = () => {
         setSelection(null);
         return;
       }
+      if (e.key === '#') {
+        setShowGrid((g) => !g);
+        playSimSound('click', 0.14, 80);
+        return;
+      }
       if (e.key === ' ') {
         e.preventDefault();
         stateRef.current.speed = stateRef.current.speed === 0 ? 1 : 0;
@@ -165,14 +199,74 @@ export const App: React.FC = () => {
   const activeToolMeta = TOOL_LIST.find((t) => t.id === activeTool)!;
   const latestNews = state.news[0];
 
-  const handleNewMap = () => {
-    playSimSound('click', 0.16);
-    stateRef.current = generateWorld();
-    cameraRef.current = { x: 0, y: 0, zoom: 0.72 };
+  const startCustomWorld = (cfg: MapConfig) => {
+    playSimSound('click', 0.18);
+    setMapConfig(cfg);
+    const nextState = generateWorld(cfg);
+    stateRef.current = nextState;
+    const mid = tileToWorld(nextState.mapWidth * 0.48, nextState.mapHeight * 0.34, 1);
+    cameraRef.current = { x: mid.sx, y: mid.sy, zoom: 0.72 };
     setSelection(null);
     setActiveWindow(null);
+    setShowStartMenu(false);
+    setHasStartedGame(true);
     forceSync();
-    showToast('Novo mapa HD gerado! Frotas aéreas, ferroviárias e civis ativas.', 'success');
+    showToast(
+      `Território ${nextState.mapWidth}×${nextState.mapHeight} criado (${nextState.cities.length} cidades, ano ${nextState.simYear})!`,
+      'success'
+    );
+  };
+
+  const handleSaveGame = () => {
+    try {
+      playSimSound('cash', 0.18);
+      const name = downloadSaveFile(stateRef.current, cameraRef.current);
+      showToast(`Jogo salvo em "${name}"!`, 'success');
+    } catch (err) {
+      showToast(`Erro ao salvar jogo: ${(err as Error).message}`, 'error');
+    }
+  };
+
+  const triggerLoadFile = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleLoadFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const text = String(reader.result ?? '');
+        const { state: loadedState, camera: loadedCam } = parseSaveFile(text);
+        stateRef.current = loadedState;
+        if (loadedCam) {
+          cameraRef.current = { ...loadedCam };
+        } else {
+          const mid = tileToWorld(loadedState.mapWidth * 0.48, loadedState.mapHeight * 0.34, 1);
+          cameraRef.current = { x: mid.sx, y: mid.sy, zoom: 0.72 };
+        }
+        setSelection(null);
+        setActiveWindow(null);
+        setShowStartMenu(false);
+        setHasStartedGame(true);
+        forceSync();
+        playSimSound('cash', 0.2);
+        showToast(
+          `Mandato carregado: ${getMonthLabel(loadedState)} · ${loadedState.cities.length} cidades · Pop. ${loadedState.economy.totalPopulation.toLocaleString('pt-BR')}!`,
+          'success'
+        );
+      } catch (err) {
+        showToast(`Não foi possível carregar o save: ${(err as Error).message}`, 'error');
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const handleOpenMapMenu = () => {
+    playSimSound('click', 0.16);
+    setShowStartMenu(true);
   };
 
   const cycleDayNightMode = () => {
@@ -204,17 +298,40 @@ export const App: React.FC = () => {
 
   return (
     <div style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden' }}>
+      {/* Hidden local file input for loading saved games */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".json,.simupib.json"
+        style={{ display: 'none' }}
+        onChange={handleLoadFileChange}
+      />
+
       {/* Fullscreen Living Isometric World */}
       <GameCanvas
         stateRef={stateRef}
         cameraRef={cameraRef}
         activeTool={activeTool}
+        buildVariants={buildVariants}
         overlay={overlay}
+        showGrid={showGrid}
         selection={selection}
         onSelect={setSelection}
         onStateSync={forceSync}
         onToast={showToast}
       />
+
+      {/* START / CUSTOM MAP CREATION & LOAD MENU */}
+      {showStartMenu && (
+        <StartMenuModal
+          config={mapConfig}
+          canResume={hasStartedGame}
+          onChangeConfig={setMapConfig}
+          onStartNewGame={startCustomWorld}
+          onTriggerLoadSave={triggerLoadFile}
+          onResume={() => setShowStartMenu(false)}
+        />
+      )}
 
       {/* TOP GAME BAR */}
       <header
@@ -402,8 +519,8 @@ export const App: React.FC = () => {
           <button
             className="hud-btn"
             style={{ padding: '5px 7px' }}
-            title="Gerar Novo Mapa"
-            onClick={handleNewMap}
+            title="Menu Inicial & Novo Mapa Personalizado"
+            onClick={handleOpenMapMenu}
           >
             <RotateCcw size={13} />
           </button>
@@ -518,6 +635,37 @@ export const App: React.FC = () => {
             </strong>
           )}
         </div>
+        <button
+          className={`hud-btn ${showGrid ? 'active' : ''}`}
+          title="Alternar Malha do Terreno com Relevo 3D (Tecla #)"
+          onClick={() => {
+            playSimSound('click', 0.14, 80);
+            setShowGrid((g) => !g);
+          }}
+        >
+          <Grid3X3 size={14} color={showGrid ? '#fde047' : '#94a3b8'} /> Malha
+        </button>
+        <button
+          className="hud-btn"
+          title="Salvar partida atual em arquivo local (.simupib.json)"
+          onClick={handleSaveGame}
+        >
+          <Save size={14} color="#34d399" /> Salvar
+        </button>
+        <button
+          className="hud-btn"
+          title="Carregar partida salva de um arquivo local (.simupib.json)"
+          onClick={triggerLoadFile}
+        >
+          <FolderOpen size={14} color="#c084fc" /> Carregar
+        </button>
+        <button
+          className="hud-btn"
+          title="Abrir Menu Inicial para criar mapa personalizado"
+          onClick={handleOpenMapMenu}
+        >
+          <MapIcon size={14} color="#38bdf8" /> Novo Mapa
+        </button>
       </div>
 
       {/* FLOATING POLICY / AI WINDOWS (Left side when toggled) */}
@@ -723,6 +871,13 @@ export const App: React.FC = () => {
           zIndex: 35,
         }}
       >
+        {/* Contextual Build Variant Selector (Roads, Bridges, Rails, Tunnels, Stations, Power Plants) */}
+        <VariantBar
+          activeTool={activeTool}
+          variants={buildVariants}
+          onChange={setBuildVariants}
+        />
+
         {/* Tabs + Active Tool Contextual Tip */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           <div

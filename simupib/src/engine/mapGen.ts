@@ -2,8 +2,8 @@ import {
   CITY_COLORS,
   CITY_NAMES,
   CIVIC_META,
+  DEFAULT_MAP_CONFIG,
   INDUSTRY_META,
-  MAP_SIZE,
   POWER_CATCHMENT_RADIUS,
   POWER_PLANT_META,
   STATION_CATCHMENT_RADIUS,
@@ -23,6 +23,7 @@ import {
   Industry,
   IndustryType,
   MacroEconomy,
+  MapConfig,
   MonetaryPolicy,
   PowerPlant,
   PowerPlantKind,
@@ -597,13 +598,20 @@ export function flattenPatch(
   }
 }
 
-export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000): GameState {
+export function generateWorld(customConfig?: Partial<MapConfig>): GameState {
+  const cfg: MapConfig = { ...DEFAULT_MAP_CONFIG, ...customConfig };
+  const seed =
+    cfg.seed && Number.isFinite(cfg.seed) && cfg.seed > 0
+      ? Math.floor(cfg.seed)
+      : Math.floor(Math.random() * 900000) + 100000;
   const rand = mulberry32(seed);
-  const w = MAP_SIZE;
-  const h = MAP_SIZE;
+  const w = cfg.mapSize;
+  const h = cfg.mapSize;
+  const startYear = Math.max(1960, Math.min(2025, Math.round(cfg.startYear)));
+  const shortYear = String(startYear).slice(-2);
 
-  const coarse = 7;
-  const gridN = Math.ceil((w + 2) / coarse) + 2;
+  const coarse = Math.max(6, Math.round(w / 7));
+  const gridN = Math.ceil((w + 2) / coarse) + 3;
   const noiseGrid: number[][] = Array.from({ length: gridN }, () =>
     Array.from({ length: gridN }, () => rand())
   );
@@ -625,7 +633,12 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
 
   const riverPhase = rand() * Math.PI * 2;
   const riverCenterY = (x: number) =>
-    Math.floor(h * 0.56 + Math.sin(x * 0.15 + riverPhase) * 4.2 + (x - w * 0.5) * 0.1);
+    Math.floor(h * 0.56 + Math.sin(x * (6.6 / w) + riverPhase) * (h * 0.095) + (x - w * 0.5) * 0.1);
+
+  const hillThresh2 =
+    cfg.terrainRelief === 'flat' ? 0.84 : cfg.terrainRelief === 'mountainous' ? 0.46 : 0.62;
+  const hillThresh3 =
+    cfg.terrainRelief === 'flat' ? 0.96 : cfg.terrainRelief === 'mountainous' ? 0.65 : 0.79;
 
   const heights: number[][] = [];
   for (let vy = 0; vy <= h; vy++) {
@@ -635,11 +648,11 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
       const distRiver = Math.abs(vy - rCy);
       const n = sampleNoise(vx, vy);
       let vh = 1;
-      if (distRiver <= 2.1) {
+      if (distRiver <= 2.15) {
         vh = 0;
-      } else if (n > 0.79 && distRiver > 5) {
+      } else if (n > hillThresh3 && distRiver > 4.5) {
         vh = 3;
-      } else if (n > 0.62 && distRiver > 3.5) {
+      } else if (n > hillThresh2 && distRiver > 3.2) {
         vh = 2;
       }
       row.push(vh);
@@ -647,20 +660,30 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     heights.push(row);
   }
 
-  // City anchors + External Border Gateway anchor on the North-East border (x=41, y=10)
-  const cityAnchors = [
-    { x: 10, y: 11 },
-    { x: 30, y: 11 },
-    { x: 20, y: 21 },
-    { x: 11, y: 34 },
-    { x: 33, y: 34 },
+  // Dynamically scaled City Anchors based on mapSize & cityCount (3..10)
+  const relAnchors: Array<{ rx: number; ry: number }> = [
+    { rx: 0.22, ry: 0.24 }, // City 0 (North-West capital)
+    { rx: 0.68, ry: 0.24 }, // City 1 (North-East)
+    { rx: 0.45, ry: 0.46 }, // City 2 (Center-North of river)
+    { rx: 0.24, ry: 0.78 }, // City 3 (South-West)
+    { rx: 0.74, ry: 0.78 }, // City 4 (South-East)
+    { rx: 0.48, ry: 0.16 }, // City 5
+    { rx: 0.16, ry: 0.50 }, // City 6
+    { rx: 0.80, ry: 0.50 }, // City 7
+    { rx: 0.50, ry: 0.82 }, // City 8
+    { rx: 0.36, ry: 0.30 }, // City 9
   ];
+  const wantCities = Math.max(3, Math.min(10, Math.round(cfg.cityCount)));
+  const cityAnchors = relAnchors.slice(0, wantCities).map((a) => ({
+    x: Math.max(6, Math.min(w - 8, Math.round(a.rx * w))),
+    y: Math.max(6, Math.min(h - 7, Math.round(a.ry * h))),
+  }));
   for (const anc of cityAnchors) {
     flattenPatch(heights, anc.x, anc.y, 4, 1);
   }
-  // Flatten the International Border Gateway zone on the East edge (x=39..43, y=8..14)
-  const gatewayX = w - 2; // x=42
-  const gatewayY = 11;
+  // Flatten the International Border Gateway zone on the East edge
+  const gatewayX = w - 2;
+  const gatewayY = Math.max(8, Math.min(h - 10, Math.round(h * 0.24)));
   flattenPatch(heights, gatewayX - 1, gatewayY, 3, 1);
 
   const tiles: Tile[][] = [];
@@ -906,16 +929,29 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     return null;
   };
 
-  const industryPlan: Array<{ type: IndustryType; ax: number; ay: number; label: string }> = [
-    { type: 'farm', ax: 16, ay: 5, label: 'Fazenda & Moinho Boa Vista' },
-    { type: 'mill', ax: 22, ay: 9, label: 'Moinho Alimentos Imperial' },
-    { type: 'farm', ax: 6, ay: 22, label: 'AgroVale Grãos' },
-    { type: 'mine', ax: 36, ay: 20, label: 'Mineradora Serra Alta' },
-    { type: 'steelworks', ax: 26, ay: 29, label: 'Siderúrgica Nacional' },
-    { type: 'factory', ax: 17, ay: 34, label: 'Montadora Progresso' },
-    { type: 'lumber', ax: 34, ay: 5, label: 'Serraria Florestal Pinhal' },
-    { type: 'mill', ax: 13, ay: 27, label: 'Alimentos do Sul' },
+  const allIndustryPlans: Array<{ type: IndustryType; rx: number; ry: number; label: string }> = [
+    { type: 'farm', rx: 0.36, ry: 0.13, label: 'Fazenda & Moinho Boa Vista' },
+    { type: 'mill', rx: 0.50, ry: 0.21, label: 'Moinho Alimentos Imperial' },
+    { type: 'mine', rx: 0.80, ry: 0.45, label: 'Mineradora Serra Alta' },
+    { type: 'steelworks', rx: 0.58, ry: 0.67, label: 'Siderúrgica Nacional' },
+    { type: 'factory', rx: 0.38, ry: 0.77, label: 'Montadora Progresso' },
+    { type: 'farm', rx: 0.14, ry: 0.48, label: 'AgroVale Grãos' },
+    { type: 'lumber', rx: 0.76, ry: 0.12, label: 'Serraria Florestal Pinhal' },
+    { type: 'mill', rx: 0.30, ry: 0.64, label: 'Alimentos do Sul' },
+    { type: 'farm', rx: 0.84, ry: 0.66, label: 'Fazenda Horizonte' },
+    { type: 'mine', rx: 0.16, ry: 0.82, label: 'Extração Pedra Branca' },
+    { type: 'steelworks', rx: 0.62, ry: 0.36, label: 'Usina Metalúrgica Leste' },
+    { type: 'factory', rx: 0.78, ry: 0.84, label: 'Indústria Eletromecânica' },
+    { type: 'lumber', rx: 0.22, ry: 0.12, label: 'Madeireira Vale Verde' },
   ];
+  const indLimit =
+    cfg.industryDensity === 'low' ? 5 : cfg.industryDensity === 'high' ? allIndustryPlans.length : 8;
+  const industryPlan = allIndustryPlans.slice(0, indLimit).map((p) => ({
+    type: p.type,
+    ax: Math.max(4, Math.min(w - 6, Math.round(p.rx * w))),
+    ay: Math.max(4, Math.min(h - 6, Math.round(p.ry * h))),
+    label: p.label,
+  }));
 
   for (const plan of industryPlan) {
     const meta = INDUSTRY_META[plan.type];
@@ -988,19 +1024,26 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     return pp;
   };
 
-  const coalPP = addStarterPowerPlant(15, 16, 'coal', 'Usina Termelétrica Central');
-  addStarterPowerPlant(26, 4, 'wind', 'Parque Eólico da Serra');
+  const coalPP = addStarterPowerPlant(
+    Math.round(w * 0.34),
+    Math.round(h * 0.36),
+    startYear >= 2000 ? 'gas' : 'coal',
+    startYear >= 2000 ? 'Usina a Gás Central' : 'Usina Termelétrica Central'
+  );
+  addStarterPowerPlant(Math.round(w * 0.59), Math.round(h * 0.11), 'wind', 'Parque Eólico da Serra');
 
   // 3b. Place Starter Water Treatment Plant (ETA) near the river!
   let starterETA: WaterPlant | null = null;
   {
-    // Search for a flat spot near water close to center
     let bestSpot: { x: number; y: number } | null = null;
-    for (let y = 14; y <= 30 && !bestSpot; y++) {
-      for (let x = 14; x <= 26 && !bestSpot; x++) {
+    const minY = Math.round(h * 0.32);
+    const maxY = Math.round(h * 0.7);
+    const minX = Math.round(w * 0.3);
+    const maxX = Math.round(w * 0.62);
+    for (let y = minY; y <= maxY && !bestSpot; y++) {
+      for (let x = minX; x <= maxX && !bestSpot; x++) {
         const t = tiles[y][x];
         if (t.terrain === 'water' || t.slopeMask !== 0 || t.building !== 'none' || t.cityId !== null) continue;
-        // Check if within 3 tiles of river
         let nearWater = false;
         for (let dy = -3; dy <= 3 && !nearWater; dy++) {
           for (let dx = -3; dx <= 3 && !nearWater; dx++) {
@@ -1010,7 +1053,7 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
         if (nearWater) bestSpot = { x, y };
       }
     }
-    const spot = bestSpot ?? findFlatLandNear(18, 24, 8, true);
+    const spot = bestSpot ?? findFlatLandNear(Math.round(w * 0.42), Math.round(h * 0.55), 8, true);
     if (spot) {
       const t = tiles[spot.y][spot.x];
       const id = genId('wp');
@@ -1055,7 +1098,7 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
   if (cities.length >= 1) {
     addStarterCivic(cities[0].centerX - 3, cities[0].centerY + 1, 'police', `Delegacia ${cities[0].name}`);
     addStarterCivic(cities[0].centerX + 2, cities[0].centerY - 3, 'fire_station', `Bombeiros ${cities[0].name}`);
-    addStarterCivic(20, 16, 'ibama', 'Base IBAMA Central');
+    addStarterCivic(Math.round(w * 0.46), Math.round(h * 0.36), 'ibama', 'Base IBAMA Central');
   }
 
   // 3d. Place 2 Starter River Ports on the riverbanks (near Serra Dourada & near South-East river bend!)
@@ -1098,9 +1141,10 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     }
     return null;
   };
-  if (cities.length >= 5) {
+  if (cities.length >= 3) {
     placeStarterRiverPort(cities[2].centerX, cities[2].centerY + 4, `Porto Fluvial ${cities[2].name}`, cities[2].id);
-    placeStarterRiverPort(cities[4].centerX, cities[4].centerY - 5, `Porto Fluvial ${cities[4].name}`, cities[4].id);
+    const secondPortCity = cities[4] ?? cities[cities.length - 1];
+    placeStarterRiverPort(secondPortCity.centerX, secondPortCity.centerY - 5, `Porto Fluvial ${secondPortCity.name}`, secondPortCity.id);
   }
 
   // 3e. Place 2 Starter Airports (Domestic near Nova Esperança + International near Vale do Sol / South-West!)
@@ -1160,9 +1204,10 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     }
     return null;
   };
-  if (cities.length >= 4) {
-    placeStarterAirport(cities[0].centerX - 6, cities[0].centerY - 5, `Aeroporto ${cities[0].name}`, cities[0].id);
-    placeStarterAirport(cities[3].centerX - 5, cities[3].centerY + 4, `Aeroporto Internacional ${cities[3].name}`, cities[3].id);
+  if (cities.length >= 2) {
+    const destApCity = cities[3] ?? cities[cities.length - 1];
+    placeStarterAirport(cities[0].centerX - 5, cities[0].centerY - 4, `Aeroporto ${cities[0].name}`, cities[0].id);
+    placeStarterAirport(destApCity.centerX - 4, destApCity.centerY + 4, `Aeroporto Internacional ${destApCity.name}`, destApCity.id);
   }
   // Includes: Customs Building + External Bus Terminal + External Freight Terminal + External Train Station
   // plus highway & rail stubs extending to the map edge (x = w - 1)!
@@ -1559,9 +1604,10 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     ibamaRigor: 'medium',
   };
 
+  const initialTreasury = Math.max(50000, cfg.startingTreasury);
   const initialGdp = totalPop * 42;
   const economy: MacroEconomy = {
-    treasury: 165000,
+    treasury: initialTreasury,
     publicDebt: 30000,
     gdp: initialGdp,
     gdpGrowth: 1.4,
@@ -1577,10 +1623,10 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     history: [
       {
         monthIndex: 0,
-        label: 'Jan/60',
+        label: `Jan/${shortYear}`,
         gdp: initialGdp,
         inflation: 4.2,
-        treasury: 165000,
+        treasury: initialTreasury,
         population: totalPop,
         approval: 72,
       },
@@ -1608,10 +1654,10 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     },
     election: {
       termNumber: 1,
-      nextElectionYear: 1964,
+      nextElectionYear: startYear + 4,
       projectedVotePct: 62,
       pendingResult: null,
-      sandboxMode: false,
+      sandboxMode: cfg.sandboxMode,
     },
     activeCrises: [],
     efficiencyFactor: 1.0,
@@ -1633,14 +1679,14 @@ export function generateWorld(seed = Math.floor(Math.random() * 900000) + 100000
     news: [
       {
         id: nextId++,
-        monthLabel: 'Jan/60',
-        text: '1960: Conecte linhas elétricas às cidades/indústrias e amplie as vias até a Fronteira Exterior para impulsionar exportações e turismo!',
+        monthLabel: `Jan/${shortYear}`,
+        text: `${startYear}: Novo território criado (${w}×${h}, ${cities.length} cidades)! Conecte infraestrutura, escolha estilos de vias/pontes/estações e conduza a macroeconomia.`,
         tone: 'neutral',
       },
     ],
     simDay: 1,
     simMonth: 1,
-    simYear: 1960,
+    simYear: startYear,
     dayProgress: 0,
     speed: 1,
     seed,

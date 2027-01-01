@@ -1,14 +1,23 @@
 import {
+  BridgeStyleId,
+  BuildVariantSelection,
+  BusStationStyleId,
   CargoType,
   CivicFacilityKind,
   EraId,
+  FreightStationStyleId,
   IndustryType,
+  MapConfig,
   PowerPlantKind,
+  RailStyleId,
+  RoadStyleId,
   ToolId,
+  TrainStationStyleId,
+  TunnelStyleId,
   VehicleKind,
 } from './types';
 
-export const MAP_SIZE = 44;
+export const MAP_SIZE = 52;
 export const TILE_WIDTH = 128; // Official Simutrans pak128.Britain HD!
 export const TILE_HEIGHT = 64;
 export const ELEVATION_STEP = 16; // Smooth pak128.Britain half-height slopes!
@@ -122,11 +131,323 @@ export const CIVIC_META: Record<
 
 export const POWER_PLANT_META: Record<
   PowerPlantKind,
-  { label: string; capacityMW: number; monthlyCost: number; clean: boolean }
+  { label: string; short: string; buildCost: number; capacityMW: number; monthlyCost: number; clean: boolean; desc: string }
 > = {
-  coal: { label: 'Usina Termelétrica', capacityMW: 120, monthlyCost: 420, clean: false },
-  wind: { label: 'Parque Eólico', capacityMW: 65, monthlyCost: 190, clean: true },
-  solar: { label: 'Usina Solar Fotovoltaica', capacityMW: 80, monthlyCost: 210, clean: true },
+  coal: {
+    label: 'Termelétrica a Carvão',
+    short: 'Carvão',
+    buildCost: 16500,
+    capacityMW: 120,
+    monthlyCost: 420,
+    clean: false,
+    desc: '120 MW · Alta geração, gera poluição',
+  },
+  gas: {
+    label: 'Usina a Gás Natural',
+    short: 'Gás Nat.',
+    buildCost: 15000,
+    capacityMW: 95,
+    monthlyCost: 310,
+    clean: false,
+    desc: '95 MW · Custo equilibrado, baixa poluição',
+  },
+  wind: {
+    label: 'Parque Eólico',
+    short: 'Eólica',
+    buildCost: 13500,
+    capacityMW: 65,
+    monthlyCost: 190,
+    clean: true,
+    desc: '65 MW · 100% limpa e renovável',
+  },
+  solar: {
+    label: 'Usina Solar Fotovoltaica',
+    short: 'Solar',
+    buildCost: 15500,
+    capacityMW: 80,
+    monthlyCost: 210,
+    clean: true,
+    desc: '80 MW · 100% limpa, ideal p/ planícies',
+  },
+};
+
+export const DEFAULT_MAP_CONFIG: MapConfig = {
+  mapSize: 52,
+  cityCount: 5,
+  industryDensity: 'medium',
+  terrainRelief: 'hills',
+  startYear: 1960,
+  startingTreasury: 165000,
+  sandboxMode: false,
+};
+
+export const DEFAULT_BUILD_VARIANTS: BuildVariantSelection = {
+  street: 'city_road',
+  highway: 'highway',
+  roadBridge: 'road_concrete',
+  rail: 'concrete',
+  railBridge: 'rail_steel',
+  tunnel: 'road_brick',
+  bus_terminal: 'standard',
+  freight_terminal: 'standard',
+  train_station: 'classic',
+  power_plant: 'coal',
+};
+
+export const ROAD_VARIANTS: Record<
+  RoadStyleId,
+  { label: string; cost: number; speedMult: number; sprite: string; desc: string }
+> = {
+  dirt: {
+    label: 'Estrada de Terra',
+    cost: 180,
+    speedMult: 0.72,
+    sprite: 'dirt_road',
+    desc: 'Econômica · 50 km/h',
+  },
+  cobble: {
+    label: 'Paralelepípedo',
+    cost: 320,
+    speedMult: 0.88,
+    sprite: 'cobble',
+    desc: 'Histórica · 60 km/h',
+  },
+  city_road: {
+    label: 'Rua Asfaltada',
+    cost: 420,
+    speedMult: 1.0,
+    sprite: 'city_road',
+    desc: 'Urbana · 70 km/h',
+  },
+  highway: {
+    label: 'Rodovia Asfaltada',
+    cost: 900,
+    speedMult: 1.42,
+    sprite: 'highway',
+    desc: 'Rápida · 100 km/h',
+  },
+  concrete: {
+    label: 'Autoestrada Concreto',
+    cost: 1450,
+    speedMult: 1.68,
+    sprite: 'concrete_road',
+    desc: 'Expressa · 130 km/h',
+  },
+};
+
+export const RAIL_VARIANTS: Record<
+  RailStyleId,
+  { label: string; cost: number; speedMult: number; electrified: boolean; sprite: string; desc: string }
+> = {
+  wood: {
+    label: 'Trilho de Madeira',
+    cost: 850,
+    speedMult: 0.92,
+    electrified: false,
+    sprite: 'rail_wood',
+    desc: 'Diesel · Econômico',
+  },
+  concrete: {
+    label: 'Concreto Eletrificado',
+    cost: 1200,
+    speedMult: 1.12,
+    electrified: true,
+    sprite: 'rail_concrete',
+    desc: '25kV · Padrão Moderno',
+  },
+  high_speed: {
+    label: 'Alta Velocidade (TGV)',
+    cost: 2100,
+    speedMult: 1.38,
+    electrified: true,
+    sprite: 'rail_hs',
+    desc: '25kV · +38% Velocidade',
+  },
+};
+
+export const BRIDGE_VARIANTS: Record<
+  BridgeStyleId,
+  { label: string; mode: 'road' | 'rail'; surcharge: number; speedMult: number; sprite: string; desc: string }
+> = {
+  road_wood: {
+    label: 'Ponte de Madeira',
+    mode: 'road',
+    surcharge: 900,
+    speedMult: 0.85,
+    sprite: 'bridge_road_wood',
+    desc: 'Barata · 60 km/h',
+  },
+  road_brick: {
+    label: 'Viaduto de Tijolos',
+    mode: 'road',
+    surcharge: 1300,
+    speedMult: 1.0,
+    sprite: 'bridge_road_brick',
+    desc: 'Clássico · 80 km/h',
+  },
+  road_concrete: {
+    label: 'Ponte de Concreto',
+    mode: 'road',
+    surcharge: 1650,
+    speedMult: 1.15,
+    sprite: 'bridge_road_concrete',
+    desc: 'Moderna · 110 km/h',
+  },
+  road_truss: {
+    label: 'Ponte Metálica Treliça',
+    mode: 'road',
+    surcharge: 2200,
+    speedMult: 1.3,
+    sprite: 'bridge_road_truss',
+    desc: 'Expressa · 130 km/h',
+  },
+  rail_brick: {
+    label: 'Viaduto Ferrov. Tijolos',
+    mode: 'rail',
+    surcharge: 1350,
+    speedMult: 0.95,
+    sprite: 'bridge_rail_brick',
+    desc: 'Clássico · Econômico',
+  },
+  rail_steel: {
+    label: 'Ponte de Aço Treliça',
+    mode: 'rail',
+    surcharge: 1750,
+    speedMult: 1.1,
+    sprite: 'bridge_rail_steel',
+    desc: 'Pesada · Padrão',
+  },
+  rail_hs: {
+    label: 'Viaduto Alta Veloc.',
+    mode: 'rail',
+    surcharge: 2500,
+    speedMult: 1.32,
+    sprite: 'bridge_rail_hs',
+    desc: 'TGV · Máx. Velocidade',
+  },
+};
+
+export const TUNNEL_VARIANTS: Record<
+  TunnelStyleId,
+  { label: string; mode: 'road' | 'rail'; cost: number; speedMult: number; electrified: boolean; sprite: string; desc: string }
+> = {
+  road_stone: {
+    label: 'Rodoviário de Pedra',
+    mode: 'road',
+    cost: 2200,
+    speedMult: 0.95,
+    electrified: false,
+    sprite: 'tunnel_road_stone',
+    desc: 'Econômico · 70 km/h',
+  },
+  road_brick: {
+    label: 'Rodoviário de Tijolos',
+    mode: 'road',
+    cost: 2800,
+    speedMult: 1.15,
+    electrified: false,
+    sprite: 'tunnel_road_brick',
+    desc: 'Padrão · 95 km/h',
+  },
+  road_concrete: {
+    label: 'Rodoviário de Concreto',
+    mode: 'road',
+    cost: 3600,
+    speedMult: 1.4,
+    electrified: false,
+    sprite: 'tunnel_road_concrete',
+    desc: 'Expresso · 120 km/h',
+  },
+  rail_stone: {
+    label: 'Ferroviário de Pedra',
+    mode: 'rail',
+    cost: 2900,
+    speedMult: 1.0,
+    electrified: false,
+    sprite: 'tunnel_rail_stone',
+    desc: 'Trilhos Diesel',
+  },
+  rail_concrete: {
+    label: 'Ferroviário Concreto 25kV',
+    mode: 'rail',
+    cost: 3900,
+    speedMult: 1.28,
+    electrified: true,
+    sprite: 'tunnel_rail_concrete',
+    desc: 'Eletrificado Alta Veloc.',
+  },
+};
+
+export const BUS_STATION_VARIANTS: Record<
+  BusStationStyleId,
+  { label: string; cost: number; spritePrefix: string; desc: string }
+> = {
+  old: {
+    label: 'Abrigo Clássico',
+    cost: 2400,
+    spritePrefix: 'st_bus_old',
+    desc: 'Econômico · Bairro',
+  },
+  standard: {
+    label: 'Ponto Coberto Urbano',
+    cost: 3500,
+    spritePrefix: 'st_bus',
+    desc: 'Padrão · Boa vazão',
+  },
+  modern: {
+    label: 'Terminal Rodoviário HD',
+    cost: 5400,
+    spritePrefix: 'st_bus_modern',
+    desc: 'Grande fluxo metropolitano',
+  },
+};
+
+export const FREIGHT_STATION_VARIANTS: Record<
+  FreightStationStyleId,
+  { label: string; cost: number; spritePrefix: string; desc: string }
+> = {
+  small: {
+    label: 'Pátio Compacto',
+    cost: 3200,
+    spritePrefix: 'st_freight_small',
+    desc: 'Econômico · Carga leve',
+  },
+  standard: {
+    label: 'Galpão Logístico',
+    cost: 4500,
+    spritePrefix: 'st_freight',
+    desc: 'Padrão · Carga geral',
+  },
+  large: {
+    label: 'Hub de Cargas Pesadas',
+    cost: 6800,
+    spritePrefix: 'st_freight_large',
+    desc: 'Alto volume industrial',
+  },
+};
+
+export const TRAIN_STATION_VARIANTS: Record<
+  TrainStationStyleId,
+  { label: string; cost: number; spritePrefix: string; desc: string }
+> = {
+  wood: {
+    label: 'Plataforma de Madeira',
+    cost: 5800,
+    spritePrefix: 'st_rail_wood',
+    desc: 'Econômica · Interior',
+  },
+  classic: {
+    label: 'Estação Vitoriana',
+    cost: 8500,
+    spritePrefix: 'st_rail_classic',
+    desc: 'Tijolos & arcos · Padrão',
+  },
+  modern: {
+    label: 'Estação Vidro & Aço',
+    cost: 12200,
+    spritePrefix: 'st_rail_modern',
+    desc: 'Alta velocidade · Moderna',
+  },
 };
 
 export const BUILD_COSTS: Record<Exclude<ToolId, 'inspect'>, number> = {
@@ -362,9 +683,26 @@ export const CITY_NAMES = [
   'Vale do Sol',
   'Ribeirão Claro',
   'Monte Azul',
+  'Vila Real',
+  'Campos Belos',
+  'Santa Brisa',
+  'Lagoa Nova',
+  'Pedra Alta',
+  'Bela Vista',
 ];
 
-export const CITY_COLORS = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#fb923c'];
+export const CITY_COLORS = [
+  '#38bdf8',
+  '#34d399',
+  '#fbbf24',
+  '#f472b6',
+  '#a78bfa',
+  '#fb923c',
+  '#2dd4bf',
+  '#818cf8',
+  '#f87171',
+  '#a3e635',
+];
 
 export const MONTH_NAMES = [
   'Jan',

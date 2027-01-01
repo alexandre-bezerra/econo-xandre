@@ -1,16 +1,24 @@
 import {
   BRIDGE_SURCHARGE,
+  BRIDGE_VARIANTS,
   BUILD_COSTS,
+  BUS_STATION_VARIANTS,
   CARGO_META,
   CIVIC_META,
+  DEFAULT_BUILD_VARIANTS,
   ERA_META,
   ERA_VEHICLE_NAMES,
+  FREIGHT_STATION_VARIANTS,
   getEraFromYear,
   INDUSTRY_META,
   MONTH_NAMES,
   MONTHLY_MAINTENANCE,
   POWER_PLANT_META,
+  RAIL_VARIANTS,
+  ROAD_VARIANTS,
   STATION_CATCHMENT_RADIUS,
+  TRAIN_STATION_VARIANTS,
+  TUNNEL_VARIANTS,
   VEHICLE_SPECS,
 } from './constants';
 import {
@@ -26,6 +34,7 @@ import {
 import { findNetworkPath, GridPoint, inBounds, tileHasRail, tileHasRoad } from './pathfinding';
 import { playSimSound } from './sound';
 import {
+  BuildVariantSelection,
   CargoType,
   City,
   CityCar,
@@ -129,7 +138,18 @@ function computeVehicleSpeed(state: GameState, v: Vehicle): number {
 
   if (spec.mode === 'rail') {
     const powerBoost = tile.electrified && tile.powered && !state.power.blackoutRisk ? 1.15 : 0.94;
-    return spec.baseSpeed * eraBonus * powerBoost * (state.laws.greenRailIncentive ? 1.12 : 1.0);
+    const styleMult = tile.railStyle ? RAIL_VARIANTS[tile.railStyle].speedMult : 1.0;
+    const bridgeMult = tile.isBridge && tile.bridgeStyle ? BRIDGE_VARIANTS[tile.bridgeStyle].speedMult : 1.0;
+    const tunnelMult = tile.isTunnel && tile.tunnelStyle ? TUNNEL_VARIANTS[tile.tunnelStyle].speedMult : 1.0;
+    return (
+      spec.baseSpeed *
+      eraBonus *
+      powerBoost *
+      styleMult *
+      bridgeMult *
+      tunnelMult *
+      (state.laws.greenRailIncentive ? 1.12 : 1.0)
+    );
   }
   if (spec.mode === 'water') {
     return spec.baseSpeed * eraBonus;
@@ -139,8 +159,16 @@ function computeVehicleSpeed(state: GameState, v: Vehicle): number {
   }
 
   let mult = 1.0;
-  if (tile.road === 'highway') mult *= 1.45;
-  else if (tile.road === 'toll') mult *= 0.72;
+  if (tile.roadStyle) {
+    mult *= ROAD_VARIANTS[tile.roadStyle].speedMult;
+  } else if (tile.road === 'highway') {
+    mult *= 1.45;
+  } else if (tile.road === 'toll') {
+    mult *= 0.72;
+  }
+  if (tile.road === 'toll') mult *= 0.72;
+  if (tile.isBridge && tile.bridgeStyle) mult *= BRIDGE_VARIANTS[tile.bridgeStyle].speedMult;
+  if (tile.isTunnel && tile.tunnelStyle) mult *= TUNNEL_VARIANTS[tile.tunnelStyle].speedMult;
 
   // Traffic law speed limit
   if (state.laws.speedLimit === 60) mult *= 0.82;
@@ -2135,7 +2163,8 @@ export function revalidateAllRoutes(state: GameState): void {
 export function applyBuildTool(
   state: GameState,
   tool: ToolId,
-  points: GridPoint[]
+  points: GridPoint[],
+  variants: BuildVariantSelection = DEFAULT_BUILD_VARIANTS
 ): { ok: boolean; spent: number; message?: string } {
   if (tool === 'inspect') return { ok: true, spent: 0 };
 
@@ -2200,18 +2229,34 @@ export function applyBuildTool(
         lastError = 'Estrada e ferrovia não podem se sobrepor — apenas cruzar perpendicularmente!';
         continue;
       }
-      if (tile.road === tool) continue;
+      const chosenStyle = tool === 'street' ? variants.street : variants.highway;
+      const roadMeta = ROAD_VARIANTS[chosenStyle];
+      const bridgeMeta = BRIDGE_VARIANTS[variants.roadBridge];
       const isWater = tile.terrain === 'water';
-      const cost = BUILD_COSTS[tool] + (isWater && !tile.isBridge ? BRIDGE_SURCHARGE : 0);
+      if (
+        tile.road === tool &&
+        tile.roadStyle === chosenStyle &&
+        (!isWater || tile.bridgeStyle === variants.roadBridge)
+      ) {
+        continue;
+      }
+      const bridgeCost = isWater
+        ? tile.isBridge && tile.bridgeStyle === variants.roadBridge
+          ? 0
+          : bridgeMeta.surcharge
+        : 0;
+      const cost = roadMeta.cost + bridgeCost;
       if (state.economy.treasury < cost) {
         lastError = 'Caixa público insuficiente! Emita títulos no Ministério da Fazenda.';
         break;
       }
       tile.road = tool;
+      tile.roadStyle = chosenStyle;
       ensureCleanWayGrade(pt.x, pt.y);
       if (isWater) {
         tile.isBridge = true;
         tile.bridgeAxis = dragAxis;
+        tile.bridgeStyle = variants.roadBridge;
       }
       if (tile.terrain === 'forest') tile.terrain = 'grass';
       state.economy.treasury -= cost;
@@ -2223,16 +2268,25 @@ export function applyBuildTool(
         lastError = 'Túneis devem ser perfurados em morros/terra firme livre.';
         continue;
       }
-      if (tile.isTunnel) continue;
-      const cost = BUILD_COSTS.tunnel;
+      const tMeta = TUNNEL_VARIANTS[variants.tunnel];
+      if (tile.isTunnel && tile.tunnelStyle === variants.tunnel) continue;
+      const cost = tMeta.cost;
       if (state.economy.treasury < cost) {
         lastError = 'Caixa público insuficiente para perfurar túnel!';
         break;
       }
       const isEndpoint = idx === 0 || idx === points.length - 1;
       tile.isTunnel = true;
-      tile.tunnelMode = 'road';
-      tile.road = 'highway';
+      tile.tunnelMode = tMeta.mode;
+      tile.tunnelStyle = variants.tunnel;
+      if (tMeta.mode === 'rail') {
+        tile.rail = 'rail';
+        tile.electrified = tMeta.electrified;
+        tile.railStyle = tMeta.electrified ? 'high_speed' : 'wood';
+      } else {
+        tile.road = 'highway';
+        tile.roadStyle = variants.tunnel === 'road_concrete' ? 'concrete' : 'highway';
+      }
       tile.tunnelPortalDir = isEndpoint ? (dragAxis === 'ew' ? (idx === 0 ? 1 : 3) : idx === 0 ? 0 : 2) : null;
       state.economy.treasury -= cost;
       totalSpent += cost;
@@ -2343,15 +2397,29 @@ export function applyBuildTool(
         lastError = 'Ferrovia e estrada não podem se sobrepor — apenas cruzar perpendicularmente!';
         continue;
       }
-      if (tile.rail === 'rail') continue;
+      const railMeta = RAIL_VARIANTS[variants.rail];
+      const bridgeMeta = BRIDGE_VARIANTS[variants.railBridge];
       const isWater = tile.terrain === 'water';
-      const cost = BUILD_COSTS.rail + (isWater && !tile.isBridge ? BRIDGE_SURCHARGE : 0);
+      if (
+        tile.rail === 'rail' &&
+        tile.railStyle === variants.rail &&
+        (!isWater || tile.bridgeStyle === variants.railBridge)
+      ) {
+        continue;
+      }
+      const bridgeCost = isWater
+        ? tile.isBridge && tile.bridgeStyle === variants.railBridge
+          ? 0
+          : bridgeMeta.surcharge
+        : 0;
+      const cost = railMeta.cost + bridgeCost;
       if (state.economy.treasury < cost) {
         lastError = 'Caixa público insuficiente!';
         break;
       }
       tile.rail = 'rail';
-      tile.electrified = true;
+      tile.railStyle = variants.rail;
+      tile.electrified = railMeta.electrified;
       ensureCleanWayGrade(pt.x, pt.y);
       if (idx > 0 && idx % 5 === 0 && !isWater && tile.slopeMask === 0 && tile.road === 'none') {
         tile.hasSignal = true;
@@ -2359,6 +2427,7 @@ export function applyBuildTool(
       if (isWater) {
         tile.isBridge = true;
         tile.bridgeAxis = dragAxis;
+        tile.bridgeStyle = variants.railBridge;
       }
       if (tile.terrain === 'forest') tile.terrain = 'grass';
       state.economy.treasury -= cost;
@@ -2376,7 +2445,9 @@ export function applyBuildTool(
         lastError = 'Escolha um terreno livre para construir a Usina Geradora.';
         continue;
       }
-      const cost = BUILD_COSTS.power_plant;
+      const kind: PowerPlantKind = variants.power_plant;
+      const meta = POWER_PLANT_META[kind];
+      const cost = meta.buildCost;
       if (state.economy.treasury < cost) {
         lastError = 'Caixa público insuficiente para Usina Geradora!';
         break;
@@ -2385,10 +2456,6 @@ export function applyBuildTool(
         gradeTileFlat(state.tiles, state.heights, pt.x, pt.y);
         terrainModified = true;
       }
-      const era = getEraFromYear(state.simYear);
-      const kind: PowerPlantKind =
-        tile.elevation >= 2 ? 'wind' : era >= 2 ? 'solar' : 'coal';
-      const meta = POWER_PLANT_META[kind];
       const id = nextEntityId(state, 'pp');
       tile.building = 'power_plant';
       tile.powerPlantId = id;
@@ -2610,7 +2677,18 @@ export function applyBuildTool(
         lastError = 'Terminal rodoviário não pode ficar sobre trilhos.';
         continue;
       }
-      const cost = BUILD_COSTS[tool];
+      const stationStyle =
+        tool === 'bus_terminal'
+          ? variants.bus_terminal
+          : tool === 'freight_terminal'
+          ? variants.freight_terminal
+          : variants.train_station;
+      const cost =
+        tool === 'bus_terminal'
+          ? BUS_STATION_VARIANTS[variants.bus_terminal].cost
+          : tool === 'freight_terminal'
+          ? FREIGHT_STATION_VARIANTS[variants.freight_terminal].cost
+          : TRAIN_STATION_VARIANTS[variants.train_station].cost;
       if (state.economy.treasury < cost) {
         lastError = 'Caixa público insuficiente!';
         break;
@@ -2630,10 +2708,12 @@ export function applyBuildTool(
 
       tile.station = tool as Exclude<StationType, 'none'>;
       tile.stationId = stId;
+      tile.stationStyle = stationStyle;
       tile.terrain = 'grass';
       if (tool === 'train_station') {
         tile.rail = 'rail';
-        tile.electrified = true;
+        tile.electrified = variants.train_station !== 'wood';
+        tile.railStyle = variants.train_station === 'modern' ? 'high_speed' : variants.train_station === 'wood' ? 'wood' : 'concrete';
       } else {
         tile.road = tile.road === 'none' ? 'street' : tile.road;
       }
@@ -2642,6 +2722,7 @@ export function applyBuildTool(
         id: stId,
         name: nearCity ? `${labelPrefix} ${nearCity.name}` : `${labelPrefix} #${state.stations.length + 1}`,
         type: tool,
+        style: stationStyle,
         x: pt.x,
         y: pt.y,
         cityId: nearCity ? nearCity.id : null,

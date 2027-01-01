@@ -398,11 +398,14 @@ function extractWays() {
   const atlas = new DualAtlas('ways', 2048, true);
 
   const waySpecs = [
+    { key: 'dirt_road', file: 'way.dirt_road.pak' },
     { key: 'cobble', file: 'way.cobblestone_road.pak' },
     { key: 'city_road', file: 'way.city_road.pak' },
     { key: 'highway', file: 'way.tarmac_road.pak' },
+    { key: 'concrete_road', file: 'way.concrete_road.pak' },
     { key: 'rail_wood', file: 'way.wssr.pak' },
     { key: 'rail_concrete', file: 'way.cssr.pak' },
+    { key: 'rail_hs', file: 'way.tgv.pak' },
     { key: 'runway', file: 'way.runway.pak' },
     { key: 'powerline', file: 'way.Powerline.pak' },
   ];
@@ -444,15 +447,25 @@ function extractWays() {
     }
   }
 
-  // Bridges (Road, Classic Road, Steel Rail, PowerBridge)
+  // Bridges (Multiple selectable Road & Rail Bridge styles + PowerBridge)
   const bridgeSpecs = [
+    { key: 'bridge_road_wood', file: 'bridge.WoodTrestleRoad.pak' },
+    { key: 'bridge_road_brick', file: 'bridge.BrickViaductRoad.pak' },
+    { key: 'bridge_road_concrete', file: 'bridge.ConcreteBeamRoad.pak' },
+    { key: 'bridge_road_truss', file: 'bridge.ConcreteSteelTrussRoad.pak' },
     { key: 'bridge_road', file: 'bridge.ConcreteBeamRoad.pak' },
     { key: 'bridge_classic_road', file: 'bridge.MasonryViaductRoad.pak' },
+    { key: 'bridge_rail_brick', file: 'bridge.BrickViaduct.pak' },
+    { key: 'bridge_rail_steel', file: 'bridge.SteelTruss.pak' },
+    { key: 'bridge_rail_hs', file: 'bridge.ConcreteViaductHS.pak' },
     { key: 'bridge_rail', file: 'bridge.SteelTruss.pak' },
   ];
   for (const bs of bridgeSpecs) {
     const root = parsePak(bs.file);
-    if (!root) continue;
+    if (!root) {
+      console.warn('Missing bridge:', bs.file);
+      continue;
+    }
     const img1s = root.children[0].children.filter((c) => c.type === 'IMG1');
     if (img1s[0]) {
       for (const idx of [0, 1]) atlas.addImg(`${bs.key}_b${idx}`, decodeImgNode(img1s[0].children[idx]));
@@ -471,14 +484,22 @@ function extractWays() {
     }
   }
 
-  // TUNNEL PORTALS (RoadTunnelBrick & RailTunnelConcrete — BACK + FRONT arch layers!)
+  // TUNNEL PORTALS (Multiple Road & Rail styles — BACK + FRONT arch layers!)
   const tunnelSpecs = [
+    { key: 'tunnel_road_stone', file: 'tunnel.RoadTunnelStone.pak' },
+    { key: 'tunnel_road_brick', file: 'tunnel.RoadTunnelBrick.pak' },
+    { key: 'tunnel_road_concrete', file: 'tunnel.RoadTunnelConcrete.pak' },
+    { key: 'tunnel_rail_stone', file: 'tunnel.RailTunnelStone.pak' },
+    { key: 'tunnel_rail_concrete', file: 'tunnel.RailTunnelConcrete.pak' },
     { key: 'tunnel_road', file: 'tunnel.RoadTunnelBrick.pak' },
     { key: 'tunnel_rail', file: 'tunnel.RailTunnelConcrete.pak' },
   ];
   for (const ts of tunnelSpecs) {
     const root = parsePak(ts.file);
-    if (!root) continue;
+    if (!root) {
+      console.warn('Missing tunnel:', ts.file);
+      continue;
+    }
     const img1s = root.children[0].children.filter((c) => c.type === 'IMG1');
     for (let d = 0; d < 4; d++) {
       if (img1s[0]?.children[d]) atlas.addImg(`${ts.key}_b${d}`, decodeImgNode(img1s[0].children[d]));
@@ -632,11 +653,23 @@ function extractMultiTileFactory(atlas, keyPrefix, fileName, wantW, wantH) {
 function extractBuildingsAndTrees() {
   const atlas = new DualAtlas('buildings', 2048, true);
 
-  // Stations (2-layer BACK + FRONT!)
+  // Stations (2-layer BACK + FRONT, multiple architectural styles!)
   for (let d = 0; d < 2; d++) {
+    const busOld = extractStationLayers('building.OldBusShelter.pak', d);
+    if (busOld.back) atlas.addImg(`st_bus_old_${d}_b`, busOld.back);
+    if (busOld.front) atlas.addImg(`st_bus_old_${d}_f`, busOld.front);
+
     const bus = extractStationLayers('building.BusStop.pak', d);
     if (bus.back) atlas.addImg(`st_bus_${d}_b`, bus.back);
     if (bus.front) atlas.addImg(`st_bus_${d}_f`, bus.front);
+
+    const busModern = extractStationLayers('building.ModernBusTerminal.pak', d);
+    if (busModern.back) atlas.addImg(`st_bus_modern_${d}_b`, busModern.back);
+    if (busModern.front) atlas.addImg(`st_bus_modern_${d}_f`, busModern.front);
+
+    const railWood = extractStationLayers('building.WoodenPlatformTrainStop.pak', d);
+    if (railWood.back) atlas.addImg(`st_rail_wood_${d}_b`, railWood.back);
+    if (railWood.front) atlas.addImg(`st_rail_wood_${d}_f`, railWood.front);
 
     const railClassic = extractStationLayers('building.BrickPlatformOverallTrainStop.pak', d);
     if (railClassic.back) atlas.addImg(`st_rail_classic_${d}_b`, railClassic.back);
@@ -647,9 +680,17 @@ function extractBuildingsAndTrees() {
     if (railModern.front) atlas.addImg(`st_rail_modern_${d}_f`, railModern.front);
   }
   for (let d = 0; d < 4; d++) {
+    const frSmall = extractStationLayers('building.TruckStopSmall1920.pak', d);
+    if (frSmall.back) atlas.addImg(`st_freight_small_${d}_b`, frSmall.back);
+    if (frSmall.front) atlas.addImg(`st_freight_small_${d}_f`, frSmall.front);
+
     const fr = extractStationLayers('building.GoodsShedModern.pak', d % 2);
     if (fr.back) atlas.addImg(`st_freight_${d}_b`, fr.back);
     if (fr.front) atlas.addImg(`st_freight_${d}_f`, fr.front);
+
+    const frLarge = extractStationLayers('building.TruckStopLarge1969.pak', d);
+    if (frLarge.back) atlas.addImg(`st_freight_large_${d}_b`, frLarge.back);
+    if (frLarge.front) atlas.addImg(`st_freight_large_${d}_f`, frLarge.front);
   }
 
   // River Port & Airport Buildings!

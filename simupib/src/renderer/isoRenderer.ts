@@ -1,14 +1,22 @@
 import {
   BRIDGE_SURCHARGE,
+  BRIDGE_VARIANTS,
   BUILD_COSTS,
+  BUS_STATION_VARIANTS,
   CIVIC_META,
+  DEFAULT_BUILD_VARIANTS,
   ELEVATION_STEP,
   ERA_META,
+  FREIGHT_STATION_VARIANTS,
   getEraFromYear,
   POWER_CATCHMENT_RADIUS,
+  RAIL_VARIANTS,
+  ROAD_VARIANTS,
   STATION_CATCHMENT_RADIUS,
   TILE_HEIGHT,
   TILE_WIDTH,
+  TRAIN_STATION_VARIANTS,
+  TUNNEL_VARIANTS,
   WATER_CATCHMENT_RADIUS,
 } from '../engine/constants';
 import {
@@ -20,12 +28,16 @@ import {
   tileHasWaterNode,
 } from '../engine/pathfinding';
 import {
+  BuildVariantSelection,
+  BusStationStyleId,
   CityCar,
+  FreightStationStyleId,
   GameState,
   OverlayMode,
   SelectionTarget,
   Tile,
   ToolId,
+  TrainStationStyleId,
   Vehicle,
 } from '../engine/types';
 import {
@@ -47,7 +59,9 @@ export interface RenderOptions {
   hoverTile: GridPoint | null;
   dragPath: GridPoint[];
   activeTool: ToolId;
+  buildVariants?: BuildVariantSelection;
   overlay: OverlayMode;
+  showGrid?: boolean;
   selection: SelectionTarget;
   timeSec: number;
 }
@@ -297,7 +311,17 @@ export function renderIsometricWorld(
   canvasH: number,
   opts: RenderOptions
 ): void {
-  const { camera, hoverTile, dragPath, activeTool, overlay, selection, timeSec } = opts;
+  const {
+    camera,
+    hoverTile,
+    dragPath,
+    activeTool,
+    buildVariants = DEFAULT_BUILD_VARIANTS,
+    overlay,
+    showGrid = false,
+    selection,
+    timeSec,
+  } = opts;
   const pak = getLoadedPak();
 
   const { nightFactor, sunsetFactor } = computeDayLighting(state.dayCycle.timeOfDay);
@@ -456,29 +480,24 @@ export function renderIsometricWorld(
           activeTool === 'tunnel' || overlay === 'logistics'
         );
       } else if (tile.isBridge) {
-        // 1F. Bridge Back Deck
+        // 1F. Bridge Back Deck (respecting player-chosen bridge variant!)
         const bridgePos = tileToWorld(x, y, 1);
         const axisIdx = tile.bridgeAxis === 'ew' ? 1 : 0;
-        if (tile.rail !== 'none') {
-          drawWithNight(
-            ctx,
-            pak.ways,
-            `bridge_rail_b${axisIdx}`,
-            bridgePos.sx,
-            bridgePos.sy,
-            nightGlowQueue
-          );
-        } else if (tile.road !== 'none') {
-          const brKey = era === 0 ? 'bridge_classic_road' : 'bridge_road';
-          drawWithNight(
-            ctx,
-            pak.ways,
-            `${brKey}_b${axisIdx}`,
-            bridgePos.sx,
-            bridgePos.sy,
-            nightGlowQueue
-          );
-        }
+        const brSprite = tile.bridgeStyle
+          ? BRIDGE_VARIANTS[tile.bridgeStyle].sprite
+          : tile.rail !== 'none'
+          ? 'bridge_rail'
+          : era === 0
+          ? 'bridge_classic_road'
+          : 'bridge_road';
+        drawWithNight(
+          ctx,
+          pak.ways,
+          `${brSprite}_b${axisIdx}`,
+          bridgePos.sx,
+          bridgePos.sy,
+          nightGlowQueue
+        );
       } else {
         // 1G. Surface Roads, Rail Beds & Level Crossings
         const isCrossing = tile.road !== 'none' && tile.rail !== 'none' && tile.station === 'none';
@@ -552,6 +571,11 @@ export function renderIsometricWorld(
     }
   }
 
+  // Optional 3D Terrain Relief Mesh Grid (follows exact heights[vy][vx] vertices!)
+  if (showGrid) {
+    drawTerrainReliefGrid(ctx, state, minWx, maxWx, minWy, maxWy);
+  }
+
   // Airport 3x2 placement footprint preview
   if (hoverTile && activeTool === 'airport') {
     for (let oy = 0; oy < 2; oy++) {
@@ -586,7 +610,11 @@ export function renderIsometricWorld(
 
       // 2A. Tunnel Portals, Bridge Front Trusses, Crossings, Catenary, Signals & Traffic Lights
       if (tile.isTunnel && tile.tunnelPortalDir !== null) {
-        const prefix = tile.tunnelMode === 'rail' ? 'tunnel_rail' : 'tunnel_road';
+        const prefix = tile.tunnelStyle
+          ? TUNNEL_VARIANTS[tile.tunnelStyle].sprite
+          : tile.tunnelMode === 'rail'
+          ? 'tunnel_rail'
+          : 'tunnel_road';
         drawWithNight(
           ctx,
           pak.ways,
@@ -604,22 +632,19 @@ export function renderIsometricWorld(
       } else if (tile.isBridge) {
         const bridgePos = tileToWorld(x, y, 1);
         const axisIdx = tile.bridgeAxis === 'ew' ? 1 : 0;
-        if (tile.rail !== 'none') {
-          frontQueue.push({
-            atlas: pak.ways,
-            key: `bridge_rail_f${axisIdx}`,
-            sx: bridgePos.sx,
-            sy: bridgePos.sy,
-          });
-        } else if (tile.road !== 'none') {
-          const brKey = era === 0 ? 'bridge_classic_road' : 'bridge_road';
-          frontQueue.push({
-            atlas: pak.ways,
-            key: `${brKey}_f${axisIdx}`,
-            sx: bridgePos.sx,
-            sy: bridgePos.sy,
-          });
-        }
+        const brSprite = tile.bridgeStyle
+          ? BRIDGE_VARIANTS[tile.bridgeStyle].sprite
+          : tile.rail !== 'none'
+          ? 'bridge_rail'
+          : era === 0
+          ? 'bridge_classic_road'
+          : 'bridge_road';
+        frontQueue.push({
+          atlas: pak.ways,
+          key: `${brSprite}_f${axisIdx}`,
+          sx: bridgePos.sx,
+          sy: bridgePos.sy,
+        });
       } else if (!tile.isTunnel) {
         const isCrossing = tile.road !== 'none' && tile.rail !== 'none' && tile.station === 'none';
         if (isCrossing) {
@@ -964,7 +989,7 @@ export function renderIsometricWorld(
     ctx.restore();
   }
 
-  // Drag build cost tooltip
+  // Drag build cost tooltip (exact cost based on selected build variants!)
   if (dragPath.length > 0 && activeTool !== 'inspect') {
     const last = dragPath[dragPath.length - 1];
     const lt = state.tiles[last.y][last.x];
@@ -972,16 +997,121 @@ export function renderIsometricWorld(
     let estCost = 0;
     for (const p of dragPath) {
       const tile = state.tiles[p.y][p.x];
-      const base = BUILD_COSTS[activeTool];
-      const bridgeAdd =
-        (activeTool === 'street' || activeTool === 'highway' || activeTool === 'rail') &&
-        tile.terrain === 'water' &&
-        !tile.isBridge
-          ? BRIDGE_SURCHARGE
-          : 0;
+      let base = BUILD_COSTS[activeTool];
+      let bridgeAdd = 0;
+      if (activeTool === 'street') {
+        base = ROAD_VARIANTS[buildVariants.street].cost;
+        if (tile.terrain === 'water' && (!tile.isBridge || tile.bridgeStyle !== buildVariants.roadBridge)) {
+          bridgeAdd = BRIDGE_VARIANTS[buildVariants.roadBridge].surcharge;
+        }
+      } else if (activeTool === 'highway') {
+        base = ROAD_VARIANTS[buildVariants.highway].cost;
+        if (tile.terrain === 'water' && (!tile.isBridge || tile.bridgeStyle !== buildVariants.roadBridge)) {
+          bridgeAdd = BRIDGE_VARIANTS[buildVariants.roadBridge].surcharge;
+        }
+      } else if (activeTool === 'rail') {
+        base = RAIL_VARIANTS[buildVariants.rail].cost;
+        if (tile.terrain === 'water' && (!tile.isBridge || tile.bridgeStyle !== buildVariants.railBridge)) {
+          bridgeAdd = BRIDGE_VARIANTS[buildVariants.railBridge].surcharge;
+        }
+      } else if (activeTool === 'tunnel') {
+        base = TUNNEL_VARIANTS[buildVariants.tunnel].cost;
+      } else if (tile.terrain === 'water' && !tile.isBridge) {
+        bridgeAdd = BRIDGE_SURCHARGE;
+      }
       estCost += base + bridgeAdd;
     }
     drawPillLabel(ctx, sx, sy - 44, `R$ ${estCost.toLocaleString('pt-BR')}`, '#0f172a', '#38bdf8');
+  }
+
+  ctx.restore();
+}
+
+function drawTerrainReliefGrid(
+  ctx: CanvasRenderingContext2D,
+  state: GameState,
+  minWx: number,
+  maxWx: number,
+  minWy: number,
+  maxWy: number
+): void {
+  const w = state.mapWidth;
+  const h = state.mapHeight;
+  const heights = state.heights;
+
+  const vtxPos = (vx: number, vy: number) => {
+    const vh = heights[vy][vx];
+    return {
+      x: (vx - vy) * HW,
+      y: (vx + vy) * HH - vh * ELEVATION_STEP,
+      vh,
+    };
+  };
+
+  ctx.save();
+  ctx.lineWidth = 1.15;
+
+  // Flat grid lines (batched for 60fps performance)
+  ctx.beginPath();
+  for (let vy = 0; vy <= h; vy++) {
+    for (let vx = 0; vx <= w; vx++) {
+      const p0 = vtxPos(vx, vy);
+      if (p0.x < minWx - 130 || p0.x > maxWx + 130 || p0.y < minWy - 80 || p0.y > maxWy + 80) continue;
+      if (vx < w) {
+        const p1 = vtxPos(vx + 1, vy);
+        if (p0.vh === p1.vh) {
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        }
+      }
+      if (vy < h) {
+        const p2 = vtxPos(vx, vy + 1);
+        if (p0.vh === p2.vh) {
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p2.x, p2.y);
+        }
+      }
+    }
+  }
+  ctx.strokeStyle = 'rgba(226, 232, 240, 0.34)';
+  ctx.stroke();
+
+  // Sloped relief edges highlighted in golden amber so slopes/hills pop out clearly!
+  ctx.beginPath();
+  for (let vy = 0; vy <= h; vy++) {
+    for (let vx = 0; vx <= w; vx++) {
+      const p0 = vtxPos(vx, vy);
+      if (p0.x < minWx - 130 || p0.x > maxWx + 130 || p0.y < minWy - 80 || p0.y > maxWy + 80) continue;
+      if (vx < w) {
+        const p1 = vtxPos(vx + 1, vy);
+        if (p0.vh !== p1.vh) {
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p1.x, p1.y);
+        }
+      }
+      if (vy < h) {
+        const p2 = vtxPos(vx, vy + 1);
+        if (p0.vh !== p2.vh) {
+          ctx.moveTo(p0.x, p0.y);
+          ctx.lineTo(p2.x, p2.y);
+        }
+      }
+    }
+  }
+  ctx.lineWidth = 1.65;
+  ctx.strokeStyle = 'rgba(250, 204, 21, 0.68)';
+  ctx.stroke();
+
+  // Subtle contour vertex dots on elevated hills (vh >= 2)
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.72)';
+  for (let vy = 0; vy <= h; vy++) {
+    for (let vx = 0; vx <= w; vx++) {
+      const vh = heights[vy][vx];
+      if (vh < 2) continue;
+      const p0 = vtxPos(vx, vy);
+      if (p0.x < minWx || p0.x > maxWx || p0.y < minWy || p0.y > maxWy) continue;
+      ctx.fillRect(p0.x - 1.8, p0.y - 1.8, 3.6, 3.6);
+    }
   }
 
   ctx.restore();
@@ -1111,9 +1241,15 @@ function drawPakRoadSurface(
   }
   const slopeIdx = getWaySlopeIndex(tile.slopeMask, ribi);
   let style = 'city_road';
-  if (tile.road === 'highway') style = 'highway';
-  else if (tile.cityId !== null) style = 'city_road';
-  else style = era === 0 ? 'cobble' : 'highway';
+  if (tile.roadStyle) {
+    style = ROAD_VARIANTS[tile.roadStyle].sprite;
+  } else if (tile.road === 'highway') {
+    style = 'highway';
+  } else if (tile.cityId !== null) {
+    style = 'city_road';
+  } else {
+    style = era === 0 ? 'cobble' : 'highway';
+  }
 
   if (slopeIdx !== null) {
     drawWithNight(ctx, pak.ways, `${style}_slope${slopeIdx}`, sx, sy, nightGlowQueue);
@@ -1162,7 +1298,11 @@ function drawPakRailSurface(
     ribi = isEW ? 10 : 5;
   }
   const slopeIdx = getWaySlopeIndex(tile.slopeMask, ribi);
-  const style = era === 0 ? 'rail_wood' : 'rail_concrete';
+  const style = tile.railStyle
+    ? RAIL_VARIANTS[tile.railStyle].sprite
+    : era === 0
+    ? 'rail_wood'
+    : 'rail_concrete';
 
   if (slopeIdx !== null) {
     drawWithNight(ctx, pak.ways, `${style}_slope${slopeIdx}`, sx, sy, nightGlowQueue);
@@ -1211,8 +1351,12 @@ function drawPakStation(
   if (tile.station === 'bus_terminal') {
     const ribi = getWayRibi(state, tile.x, tile.y, 'road');
     const dir = (ribi & 10) !== 0 && (ribi & 5) === 0 ? 1 : 0;
-    drawWithNight(ctx, pak.buildings, `st_bus_${dir}_b`, sx, sy, nightGlowQueue);
-    frontQueue.push({ atlas: pak.buildings, key: `st_bus_${dir}_f`, sx, sy });
+    const prefix =
+      tile.stationStyle && tile.stationStyle in BUS_STATION_VARIANTS
+        ? BUS_STATION_VARIANTS[tile.stationStyle as BusStationStyleId].spritePrefix
+        : 'st_bus';
+    drawWithNight(ctx, pak.buildings, `${prefix}_${dir}_b`, sx, sy, nightGlowQueue);
+    frontQueue.push({ atlas: pak.buildings, key: `${prefix}_${dir}_f`, sx, sy });
   } else if (tile.station === 'freight_terminal') {
     const ribi = getWayRibi(state, tile.x, tile.y, 'road');
     let dir = 0;
@@ -1220,12 +1364,21 @@ function drawPakStation(
     else if (ribi & 2) dir = 1;
     else if (ribi & 1) dir = 2;
     else if (ribi & 8) dir = 3;
-    drawWithNight(ctx, pak.buildings, `st_freight_${dir}_b`, sx, sy, nightGlowQueue);
-    frontQueue.push({ atlas: pak.buildings, key: `st_freight_${dir}_f`, sx, sy });
+    const prefix =
+      tile.stationStyle && tile.stationStyle in FREIGHT_STATION_VARIANTS
+        ? FREIGHT_STATION_VARIANTS[tile.stationStyle as FreightStationStyleId].spritePrefix
+        : 'st_freight';
+    drawWithNight(ctx, pak.buildings, `${prefix}_${dir}_b`, sx, sy, nightGlowQueue);
+    frontQueue.push({ atlas: pak.buildings, key: `${prefix}_${dir}_f`, sx, sy });
   } else if (tile.station === 'train_station') {
     const ribi = getWayRibi(state, tile.x, tile.y, 'rail');
     const dir = (ribi & 10) !== 0 && (ribi & 5) === 0 ? 1 : 0;
-    const style = era >= 2 ? 'st_rail_modern' : 'st_rail_classic';
+    const style =
+      tile.stationStyle && tile.stationStyle in TRAIN_STATION_VARIANTS
+        ? TRAIN_STATION_VARIANTS[tile.stationStyle as TrainStationStyleId].spritePrefix
+        : era >= 2
+        ? 'st_rail_modern'
+        : 'st_rail_classic';
     drawWithNight(ctx, pak.buildings, `${style}_${dir}_b`, sx, sy, nightGlowQueue);
     frontQueue.push({ atlas: pak.buildings, key: `${style}_${dir}_f`, sx, sy });
   } else if (tile.station === 'river_port') {
@@ -1295,6 +1448,15 @@ function drawPakPowerPlant(
     drawWithNight(ctx, pak.buildings, `power_wind_f${windFrame}`, sx, sy, nightGlowQueue);
   } else if (pp.kind === 'solar') {
     drawWithNight(ctx, pak.buildings, 'power_solar', sx, sy, nightGlowQueue);
+  } else if (pp.kind === 'gas') {
+    drawWithNight(ctx, pak.buildings, 'power_gas', sx, sy, nightGlowQueue);
+    const puff = (timeSec * 12 + tile.x * 5) % 28;
+    ctx.save();
+    ctx.fillStyle = `rgba(226, 232, 240, ${Math.max(0, 0.35 - puff / 52)})`;
+    ctx.beginPath();
+    ctx.arc(sx + 6 + puff * 0.4, sy - 40 - puff, 3.5 + puff * 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   } else {
     drawWithNight(ctx, pak.buildings, 'power_coal', sx, sy, nightGlowQueue);
     const puff = (timeSec * 14 + tile.x * 7) % 34;

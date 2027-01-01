@@ -1,8 +1,13 @@
 import React, { useEffect, useRef } from 'react';
-import { MAP_SIZE } from '../engine/constants';
 import { buildDragLine, GridPoint } from '../engine/pathfinding';
 import { applyBuildTool, stepSimulation } from '../engine/simulation';
-import { GameState, OverlayMode, SelectionTarget, ToolId } from '../engine/types';
+import {
+  BuildVariantSelection,
+  GameState,
+  OverlayMode,
+  SelectionTarget,
+  ToolId,
+} from '../engine/types';
 import {
   CameraState,
   pickTileAtScreen,
@@ -16,7 +21,9 @@ interface GameCanvasProps {
   stateRef: React.MutableRefObject<GameState>;
   cameraRef: React.MutableRefObject<CameraState>;
   activeTool: ToolId;
+  buildVariants: BuildVariantSelection;
   overlay: OverlayMode;
+  showGrid: boolean;
   selection: SelectionTarget;
   onSelect: (target: SelectionTarget) => void;
   onStateSync: () => void;
@@ -37,7 +44,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   stateRef,
   cameraRef,
   activeTool,
+  buildVariants,
   overlay,
+  showGrid,
   selection,
   onSelect,
   onStateSync,
@@ -52,8 +61,26 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   const keysDownRef = useRef<Set<string>>(new Set());
 
   // Latest props in refs so RAF loop stays smooth at 60fps without rebinding
-  const propsRef = useRef({ activeTool, overlay, selection, onSelect, onStateSync, onToast });
-  propsRef.current = { activeTool, overlay, selection, onSelect, onStateSync, onToast };
+  const propsRef = useRef({
+    activeTool,
+    buildVariants,
+    overlay,
+    showGrid,
+    selection,
+    onSelect,
+    onStateSync,
+    onToast,
+  });
+  propsRef.current = {
+    activeTool,
+    buildVariants,
+    overlay,
+    showGrid,
+    selection,
+    onSelect,
+    onStateSync,
+    onToast,
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -99,7 +126,11 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
 
     // Center camera initially on the middle of the starter corridor
     if (cameraRef.current.x === 0 && cameraRef.current.y === 0) {
-      const mid = tileToWorld(MAP_SIZE * 0.48, MAP_SIZE * 0.32, 1);
+      const mid = tileToWorld(
+        stateRef.current.mapWidth * 0.48,
+        stateRef.current.mapHeight * 0.34,
+        1
+      );
       cameraRef.current.x = mid.sx;
       cameraRef.current.y = mid.sy;
     }
@@ -128,7 +159,9 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
         hoverTile: hoverTileRef.current,
         dragPath: dragPathRef.current,
         activeTool: propsRef.current.activeTool,
+        buildVariants: propsRef.current.buildVariants,
         overlay: propsRef.current.overlay,
+        showGrid: propsRef.current.showGrid,
         selection: propsRef.current.selection,
         timeSec: now / 1000,
       });
@@ -220,7 +253,7 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
       dragStartTileRef.current = pt;
       dragPathRef.current = [pt];
     } else {
-      const res = applyBuildTool(state, tool, [pt]);
+      const res = applyBuildTool(state, tool, [pt], propsRef.current.buildVariants);
       if (!res.ok && res.message) {
         propsRef.current.onToast(res.message, 'error');
       } else if (res.ok) {
@@ -264,7 +297,12 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
     }
 
     if (dragStartTileRef.current && dragPathRef.current.length > 0) {
-      const res = applyBuildTool(stateRef.current, propsRef.current.activeTool, dragPathRef.current);
+      const res = applyBuildTool(
+        stateRef.current,
+        propsRef.current.activeTool,
+        dragPathRef.current,
+        propsRef.current.buildVariants
+      );
       if (!res.ok && res.message) {
         propsRef.current.onToast(res.message, 'error');
       } else if (res.ok) {
